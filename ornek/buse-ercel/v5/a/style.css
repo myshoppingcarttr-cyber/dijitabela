@@ -145,3 +145,12 @@ details.q p{padding:0 0 20px;color:var(--soft);max-width:42em}
  .rail .pol{flex-basis:62vw}
  .alt .demo{margin-left:0;width:100%}
 }
+/* memnun müşteriler modülü */
+.mem{padding:8vh 0 9vh;background:var(--paper2)}
+.mem .sec{padding-top:0}
+.onc{width:var(--w);margin:14px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.onc .ph{padding:8px 8px 4px;background:#fffaf0}
+.onc .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center}
+.onc figcaption{text-align:center;padding:4px 0 6px}
+.onc .ph:nth-child(1){transform:rotate(-1.6deg)}.onc .ph:nth-child(2){transform:rotate(1.4deg) translateY(14px)}.onc .ph:nth-child(3){transform:rotate(-1deg)}
+@media (max-width:860px){.onc{display:flex;overflow-x:auto;gap:16px;padding:10px max(4vw,16px) 18px;width:auto;scroll-snap-type:x mandatory}.onc .ph{flex:0 0 66vw;scroll-snap-align:center}}

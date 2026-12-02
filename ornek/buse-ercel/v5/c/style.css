@@ -132,3 +132,12 @@ details.q p{padding:0 16px 16px}
  .hv{max-width:100%}.sticker{width:84px;height:84px}.s2{width:88px;height:88px}
  .harita-k{grid-template-columns:1fr}
 }
+/* memnun müşteriler modülü */
+.mem{background:var(--cream);padding-bottom:6vh;border-top:2px solid var(--esp)}
+.mem .sec{padding-top:6vh}
+.mem .sec small{max-width:34em;font-weight:500;opacity:.8}
+.onc{max-width:var(--w);margin:6px auto 0;padding:0 max(4vw,14px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.onc figure{border:3px solid var(--esp);box-shadow:5px 5px 0 var(--esp);background:#fff8ea}
+.onc img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.onc figcaption{padding:8px 10px;font:700 .8rem 'DM Sans'}
+@media (max-width:760px){.onc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px}.onc figure{flex:0 0 68vw;scroll-snap-align:start}}

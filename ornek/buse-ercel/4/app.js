@@ -80,7 +80,7 @@ $('#svNext').addEventListener('click',next);$('#svPrev').addEventListener('click
 $('#svBook').addEventListener('click',function(){var k=SV[cur].k;closeStory();openSheet(k)});
 
 var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}})},{threshold:.35});
-function vidEl(n,cls){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='none';v.poster='assets/video/'+n+'.jpg';v.src='assets/video/'+n+'.mp4';if(cls)v.className=cls;vio.observe(v);return v}
+function vidEl(n,cls){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='none';v.poster='../v5/assets/video/'+n+'.jpg';v.src='../v5/assets/video/'+n+'.mp4';if(cls)v.className=cls;vio.observe(v);return v}
 /* ---------- hizmet feed ---------- */
 var feed=$('#feed');var SVVID={sac:'sac-spa-yikama',cilt:'cilt-led-maske',tirnak:'tirnak-uzman',vucut:'lpg-bolgesel-incelme'};
 SV.forEach(function(s,i){
@@ -129,7 +129,7 @@ posts.forEach(function(m){
 });
 grid.parentNode.insertBefore(pr,$('.reel-foot'));
 var lb=$('#lb'),lbBody=$('#lbBody'),lbIg=$('#lbIg'),lbLast=null;
-function openLb(m){lbLast=document.activeElement;lbBody.innerHTML=m.v?'<video src="assets/video/'+m.v+'.mp4" poster="assets/video/'+m.v+'.jpg" controls autoplay loop playsinline muted></video><p>'+m.t+'</p>':'<img src="assets/media/'+m.f+'" alt="'+m.t+'"><p>'+m.t+'</p>';lbIg.href=m.u||IGURL;lb.hidden=false;document.body.classList.add('lock');$('#lbClose').focus()}
+function openLb(m){lbLast=document.activeElement;lbBody.innerHTML=m.v?'<video src="../v5/assets/video/'+m.v+'.mp4" poster="../v5/assets/video/'+m.v+'.jpg" controls autoplay loop playsinline muted></video><p>'+m.t+'</p>':'<img src="assets/media/'+m.f+'" alt="'+m.t+'"><p>'+m.t+'</p>';lbIg.href=m.u||IGURL;lb.hidden=false;document.body.classList.add('lock');$('#lbClose').focus()}
 function closeLb(){lbBody.innerHTML='';lb.hidden=true;document.body.classList.remove('lock');if(lbLast&&lbLast.focus)lbLast.focus()}
 $('#lbClose').addEventListener('click',closeLb);lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbBody)closeLb()});
 

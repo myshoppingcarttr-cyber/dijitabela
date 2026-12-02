@@ -1,6 +1,6 @@
 /* Gerçek görüntü videoları: [data-vid] kapsayıcılarına sessiz döngü video ekler; görünürken oynar, kaybolunca durur. */
 (function(){
-  var base=(document.currentScript&&document.currentScript.getAttribute('data-base'))||'assets/video/';
+  var base=(document.currentScript&&document.currentScript.getAttribute('data-base'))||'../v5/assets/video/';
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}else if(v.pause){v.pause()}})},{threshold:.3}):null;
   function make(n){var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');v.preload='none';v.poster=base+n+'.jpg';v.src=base+n+'.mp4';v.className='vidx';if(io)io.observe(v);return v}
   window.BuseVid={make:make};

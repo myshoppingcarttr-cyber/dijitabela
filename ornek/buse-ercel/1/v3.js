@@ -22,17 +22,17 @@ export function setupV3({ reduce, isMobile, goTo }) {
   $$('[data-bg]').forEach(el => el.style.setProperty('--bg', `url(${el.dataset.bg})`));
 
   /* ---- video yuvaları: dosya yoksa fotoğrafa düşer ---- */
-  const hasVideo = async name => { try { const r = await fetch(`assets/video/${name}.mp4`, { method: 'HEAD' }); return r.ok; } catch (e) { return false; } };
+  const hasVideo = async name => { try { const r = await fetch(`../v5/assets/video/${name}.mp4`, { method: 'HEAD' }); return r.ok; } catch (e) { return false; } };
   $$('video[data-video]').forEach(async v => {
     if (!(await hasVideo(v.dataset.video))) return;
-    v.poster = `assets/video/${v.dataset.video}.jpg`; v.src = `assets/video/${v.dataset.video}.mp4`; v.closest('section').classList.add('has-vid');
+    v.poster = `../v5/assets/video/${v.dataset.video}.jpg`; v.src = `../v5/assets/video/${v.dataset.video}.mp4`; v.closest('section').classList.add('has-vid');
     if (reduce) return;
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); })).observe(v);
   });
   const vc = $('#vcard'), dlg = $('#vmodal'), mv = $('#vmv');
   if (vc) {
     hasVideo(vc.dataset.video).then(ok => { if (!ok) { vc.classList.add('novid'); vc.disabled = true; vc.setAttribute('aria-label', 'Karşılama videosu yakında'); } });
-    vc.addEventListener('click', () => { mv.src = `assets/video/${vc.dataset.video}.mp4`; if (dlg.showModal) dlg.showModal(); mv.play().catch(() => {}); });
+    vc.addEventListener('click', () => { mv.src = `../v5/assets/video/${vc.dataset.video}.mp4`; if (dlg.showModal) dlg.showModal(); mv.play().catch(() => {}); });
     const close = () => { mv.pause(); mv.removeAttribute('src'); dlg.close(); };
     $('#vclose').addEventListener('click', close); dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   }
