@@ -79,8 +79,10 @@ function closeStory(){clearTimeout(tm);markSeen();sv.hidden=true;document.body.c
 $('#svNext').addEventListener('click',next);$('#svPrev').addEventListener('click',prev);$('#svClose').addEventListener('click',closeStory);
 $('#svBook').addEventListener('click',function(){var k=SV[cur].k;closeStory();openSheet(k)});
 
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}})},{threshold:.35});
+function vidEl(n,cls){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='none';v.poster='assets/video/'+n+'.jpg';v.src='assets/video/'+n+'.mp4';if(cls)v.className=cls;vio.observe(v);return v}
 /* ---------- hizmet feed ---------- */
-var feed=$('#feed');
+var feed=$('#feed');var SVVID={sac:'sac-spa-yikama',cilt:'cilt-led-maske',tirnak:'tirnak-uzman',vucut:'lpg-bolgesel-incelme'};
 SV.forEach(function(s,i){
   var p=el('article','post');
   p.innerHTML='<div class="post-h"><span class="ring"><img src="assets/favicon.jpg" alt="" width="34" height="34"></span><div><b>buseercelbeautywellness</b><small>Kepez, Antalya</small></div></div>'
@@ -92,6 +94,7 @@ SV.forEach(function(s,i){
    +'<div class="post-btns"><button class="btn btn-main" type="button" data-svc="'+s.k+'">'+ico('wa')+'Randevu al</button></div></div>';
   var tg=$('.tog',p);tg.addEventListener('click',function(){var o=p.classList.toggle('open');tg.setAttribute('aria-expanded',o);tg.firstChild.nodeValue=o?'Daha az göster ':'Ayrıntıları gör '});
   $('[data-svc]',p).addEventListener('click',function(){openSheet(s.k)});
+  if(SVVID[s.k]){var pi=$('.post-img',p);var vv=vidEl(SVVID[s.k],'post-vid');pi.insertBefore(vv,pi.firstChild);pi.classList.add('has-vid');var tagv=document.createElement('span');tagv.className='post-live';tagv.textContent='Gerçek görüntü';pi.appendChild(tagv)}
   feed.appendChild(p);
 });
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -99,12 +102,25 @@ $$('.post,.sec-h,.steps li,.tier,.gift,.qa,.meter,.phone').forEach(function(n){i
 
 /* ---------- reels + gönderiler ---------- */
 var M=window.MEDIA||[];
-var reels=M.filter(function(m){return /^reel-ekip/.test(m.f)});
+var VIDS=[
+ {v:'sac-spa-yikama',t:'Saç yıkama ve bakım ritüeli',u:'https://www.instagram.com/buseercelbeautywellness/reel/DeZV04jo9qU/'},
+ {v:'lpg-bolgesel-incelme',t:'LPG ile bölgesel incelme: cihaz ve uygulama',u:'https://www.instagram.com/buseercelbeautywellness/reel/Ddof9uAqGYa/'},
+ {v:'tirnak-uzman',t:'Tırnak uzmanımız iş başında',u:'https://www.instagram.com/buseercelbeautyb/reel/DgNZgS8IruY/'},
+ {v:'cilt-led-maske',t:'LED maske ile cilt bakımı',u:'https://www.instagram.com/buseercelbeautyb/reel/DgFHsvLIBZH/'},
+ {v:'tirnak-tasarim-kolaj',t:'Tırnak tasarımlarından seçmeler',u:'https://www.instagram.com/buseercelbeautyb/reel/Df7RA7vIxX_/'},
+ {v:'hijyen-sterilizasyon',t:'Her işlemde sterilizasyon',u:'https://www.instagram.com/buseercelbeautywellness/reel/DgZ8AkcIJm7/'},
+ {v:'ekip-magaza-onu',t:'Ekibimiz: Buse Ercel ailesi',u:'https://www.instagram.com/buseercelbeautywellness/reel/DdOMhzhCmba/'},
+ {v:'alanya-acilis',t:'Alanya şubemiz açıldı',u:'https://www.instagram.com/buseercelbeautywellness/reel/Df0IH19CIr6/'},
+ {v:'tarsus-acilis',t:'Tarsus şubemiz açıldı',u:'https://www.instagram.com/buseercelbeautywellness/reel/DfjnuKesW5j/'},
+ {v:'urfa-karsilama',t:'Şanlıurfa: biz geldik',u:'https://www.instagram.com/buseercelbeautywellness/reel/DgAZKTRoAel/'},
+ {v:'mekan-giris',t:'Merkezimize hoş geldiniz',u:'https://www.instagram.com/buseercelbeautywellness/reel/DdKABeniaCe/'}
+];
+var reels=[];
 var posts=M.filter(function(m){return !/^reel-ekip/.test(m.f)});
 var grid=$('#reelGrid');
-reels.forEach(function(m){
-  var b=el('button','reel','<img src="assets/media/'+m.f+'" alt="'+m.t+'" loading="lazy" decoding="async"><span class="pl">'+ico('play')+'</span><span class="cap">'+m.t+'<small>Instagram’da izle</small></span>');
-  b.type='button';b.addEventListener('click',function(){openLb(m)});grid.appendChild(b);
+VIDS.forEach(function(m){
+  var b=el('button','reel','<span class="pl">'+ico('play')+'</span><span class="cap">'+m.t+'<small>Gerçek görüntü · dokun, büyüt</small></span>');
+  b.type='button';b.insertBefore(vidEl(m.v),b.firstChild);b.addEventListener('click',function(){openLb({v:m.v,t:m.t,u:m.u})});grid.appendChild(b);
 });
 var pr=el('div','hscroll');pr.id='postRow';pr.setAttribute('tabindex','0');pr.setAttribute('aria-label','Gönderiler ve duyurular');pr.style.paddingInline='0';pr.style.marginTop='18px';
 posts.forEach(function(m){
@@ -113,8 +129,8 @@ posts.forEach(function(m){
 });
 grid.parentNode.insertBefore(pr,$('.reel-foot'));
 var lb=$('#lb'),lbBody=$('#lbBody'),lbIg=$('#lbIg'),lbLast=null;
-function openLb(m){lbLast=document.activeElement;lbBody.innerHTML='<img src="assets/media/'+m.f+'" alt="'+m.t+'"><p>'+m.t+'</p>';lbIg.href=m.u||IGURL;lb.hidden=false;document.body.classList.add('lock');$('#lbClose').focus()}
-function closeLb(){lb.hidden=true;document.body.classList.remove('lock');if(lbLast&&lbLast.focus)lbLast.focus()}
+function openLb(m){lbLast=document.activeElement;lbBody.innerHTML=m.v?'<video src="assets/video/'+m.v+'.mp4" poster="assets/video/'+m.v+'.jpg" controls autoplay loop playsinline muted></video><p>'+m.t+'</p>':'<img src="assets/media/'+m.f+'" alt="'+m.t+'"><p>'+m.t+'</p>';lbIg.href=m.u||IGURL;lb.hidden=false;document.body.classList.add('lock');$('#lbClose').focus()}
+function closeLb(){lbBody.innerHTML='';lb.hidden=true;document.body.classList.remove('lock');if(lbLast&&lbLast.focus)lbLast.focus()}
 $('#lbClose').addEventListener('click',closeLb);lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbBody)closeLb()});
 
 /* ---------- ekip ---------- */
