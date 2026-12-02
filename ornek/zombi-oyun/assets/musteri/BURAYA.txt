@@ -1,1 +1,0 @@
-Müşteri sprite sheet'leri bu klasöre (bkz. README).
