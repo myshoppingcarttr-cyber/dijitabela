@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ekstre Çevirmen</title>
+<meta name="description" content="Banka ekstresi PDF'ini muhasebe fişi Excel'ine (Luca, Zirve) çevirir. Dosyanız tarayıcınızdan dışarı çıkmaz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316181D'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h10' stroke='%23FFB000' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>window.DJ_FILIGRAN=false;window.DJ_WA_BUTON=false;window.DJ_REHBER=false; /* çalışan araç: örnek filigranı, WhatsApp çubuğu ve konuşan tabela eklenmesin */</script>
+<style>
+:root{--bg:#F4F3EF;--card:#fff;--fg:#16181D;--fg2:#3A404B;--mute:#646A75;--line:#E3E0D8;--led:#FFB000;--led-ink:#8A5A00;--ok:#17803f;--err:#b3261e;--warn-bg:#FFF3D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.kap{max-width:980px;margin:0 auto;padding:0 16px}
+header.ust{background:var(--fg);color:#fff}
+header.ust .kap{display:flex;align-items:center;gap:12px;height:60px}
+header.ust b{font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+header.ust span{margin-left:auto;font-family:"Space Mono",monospace;font-size:.72rem;color:var(--led);letter-spacing:.06em;text-transform:uppercase}
+main{padding:34px 0 48px}
+.etiket{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--led-ink);background:var(--warn-bg);display:inline-block;padding:4px 10px;margin-bottom:14px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.giris{color:var(--fg2);margin:12px 0 22px;max-width:680px;font-size:1.04rem}
+.gizlilik{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ok);padding:12px 14px;margin-bottom:22px;font-size:.95rem}
+.gizlilik svg{flex:none;margin-top:2px}
+.kart{background:var(--card);border:1px solid var(--line);padding:20px;margin-bottom:18px}
+.kart h2{font-size:1.1rem;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.birakma{display:block;border:2px dashed #b9b4a6;background:#fbfaf7;padding:30px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.birakma:hover,.birakma.surukle,.birakma:focus-within{border-color:var(--fg);background:#fff}
+.birakma input{position:absolute;opacity:0;width:1px;height:1px}
+.birakma strong{display:block;font-size:1.05rem}
+.birakma small{color:var(--mute)}
+.dosyaadi{margin-top:12px;font-family:"Space Mono",monospace;font-size:.85rem;word-break:break-all}
+.satir{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--fg);background:#fff;color:var(--fg);padding:11px 20px;cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover:not(:disabled),.btn:hover{background:var(--fg);color:#fff}
+button.ana{background:var(--led);border-color:var(--led);color:var(--fg)}
+button.ana:hover:not(:disabled){background:var(--fg);border-color:var(--fg);color:var(--led)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+.ornekler{font-size:.9rem;color:var(--mute);margin-top:14px}
+.ornekler button{border:0;background:none;padding:0;min-height:0;font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px;display:inline}
+.ornekler button:hover{background:none;color:var(--led-ink)}
+details.gelismis{margin-top:16px;font-size:.9rem;color:var(--fg2)}
+details.gelismis summary{cursor:pointer;font-weight:600}
+details.gelismis label{display:block;margin-top:10px}
+details.gelismis input{font:inherit;padding:8px 10px;border:1px solid var(--line);width:160px;margin-left:8px}
+.durum{margin-top:14px;font-size:.95rem;color:var(--fg2)}
+.hata{background:#fdecea;border:1px solid #f0b8b3;border-left:4px solid var(--err);padding:14px 16px;margin-bottom:18px;color:#5c1511}
+.hata b{display:block;margin-bottom:2px}
+.uyari{background:var(--warn-bg);border:1px solid #f0d9a0;border-left:4px solid var(--led);padding:14px 16px;margin-bottom:18px;color:#4a3300}
+.uyari ul{margin:6px 0 0 18px;font-size:.9rem}
+.ozet{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ozet div{background:#fbfaf7;border:1px solid var(--line);padding:12px}
+.ozet b{display:block;font-size:1.35rem;letter-spacing:-.01em}
+.ozet span{font-size:.78rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-family:"Space Mono",monospace}
+.ok{color:var(--ok);font-weight:700}
+.tablosar{overflow-x:auto;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:720px}
+th{background:var(--fg);color:#fff;text-align:left;padding:8px 10px;font-weight:700;white-space:nowrap}
+td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+td.sayi,th.sayi{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.kontrol td{background:var(--warn-bg)}
+.rozet-k{font-size:.68rem;font-weight:800;background:var(--led);padding:1px 6px;margin-left:6px;white-space:nowrap}
+.tabloalt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:.85rem;color:var(--mute)}
+.tabloalt button{min-height:36px;padding:6px 14px;font-size:.85rem}
+.not{font-size:.85rem;color:var(--mute);margin-top:14px}
+footer{padding:0 0 36px;font-size:.85rem;color:var(--mute)}
+footer a{color:var(--fg);font-weight:700}
+.gizle{display:none!important}
+@media(max-width:640px){
+  .ozet{grid-template-columns:repeat(2,1fr)}
+  main{padding-top:24px}
+  .satir button,.satir .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="ust"><div class="kap"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#FFB000"/><path d="M8 9h16M8 16h16M8 23h10" stroke="#16181D" stroke-width="3"/></svg><b>Dijitabela</b><span>Ekstre Çevirmen · Prototip</span></div></header>
+
+<main class="kap">
+  <span class="etiket">Muhasebe için</span>
+  <h1>Banka ekstresini muhasebe fişine çevirin</h1>
+  <p class="giris">Ziraat Bankası veya İş Bankası ekstre PDF'inizi yükleyin; hesap kodları eşlenmiş, Luca ve Zirve'ye aktarmaya hazır fiş Excel'i dakikalar yerine saniyeler içinde elinizde olsun.</p>
+
+  <div class="gizlilik" role="note">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17803f" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <div><b>Dosyanız tarayıcınızdan dışarı çıkmaz.</b> Ekstre bu sayfada, kendi cihazınızda işlenir; hiçbir sunucuya gönderilmez ve saklanmaz.</div>
+  </div>
+
+  <div id="hata" class="hata gizle" role="alert"></div>
+
+  <section class="kart" aria-labelledby="y1">
+    <h2 id="y1">1. Ekstreyi seçin</h2>
+    <label class="birakma" id="birakma" for="dosya">
+      <input type="file" id="dosya" accept="application/pdf,.pdf">
+      <strong>PDF dosyasını seçin ya da buraya sürükleyin</strong>
+      <small>Metin katmanlı banka ekstresi (PDF)</small>
+    </label>
+    <div class="dosyaadi" id="dosyaadi" aria-live="polite"></div>
+    <p class="ornekler">Elinizde ekstre yok mu? Örnek (sahte veri) ile deneyin:
+      <button type="button" data-ornek="ornekler/ziraat_ornek.pdf">Ziraat örneği</button> ·
+      <button type="button" data-ornek="ornekler/isbank_ornek.pdf">İş Bankası örneği</button></p>
+    <details class="gelismis">
+      <summary>Gelişmiş ayar</summary>
+      <label>Banka hesap kodu <input id="bankahesap" value="102.01" maxlength="20" inputmode="decimal" autocomplete="off"></label>
+    </details>
+    <div class="satir"><button type="button" class="ana" id="isle" disabled>İşle</button></div>
+    <div class="durum" id="durum" aria-live="polite"></div>
+  </section>
+
+  <section id="sonuc" class="gizle" aria-labelledby="y2">
+    <div id="uyari" class="uyari gizle" role="status"></div>
+    <div class="kart">
+      <h2 id="y2">2. Sonuç</h2>
+      <div class="ozet">
+        <div><b id="o-banka">-</b><span>Banka</span></div>
+        <div><b id="o-islem">0</b><span>İşlem</span></div>
+        <div><b id="o-fis">0</b><span>Fiş satırı</span></div>
+        <div><b id="o-kontrol">0</b><span>Kontrol gereken</span></div>
+      </div>
+      <p id="bakiye-ok" class="ok gizle">✓ Bakiye zinciri tutuyor: her satırda önceki bakiye + tutar = ekstredeki bakiye.</p>
+      <div class="tablosar" style="margin-top:14px"><table id="tablo"><thead><tr>
+        <th>Fiş</th><th>Tarih</th><th>Hesap</th><th>Hesap adı</th><th>Açıklama</th><th class="sayi">Borç</th><th class="sayi">Alacak</th></tr></thead><tbody></tbody></table></div>
+      <div class="tabloalt"><span id="tabloinfo"></span><button type="button" id="tumu" class="gizle">Tüm satırları göster</button></div>
+      <p class="not">Sarı satırlar insan kontrolü gerektirir (cari hesap tahmini veya vergi/SGK/gider ayrımı). Hesap kodları Tekdüzen Hesap Planı'na göre <b>öneridir</b>; mükellefe göre mali müşavir onaylar. Excel sütun düzenleri örnek şablondur; resmî Luca/Zirve şablonuyla doğrulanacaktır.</p>
+    </div>
+    <div class="kart">
+      <h2>3. Excel'i indirin</h2>
+      <div class="satir" style="margin-top:0">
+        <button type="button" class="ana" id="dl-luca">Luca Excel indir</button>
+        <button type="button" class="ana" id="dl-zirve">Zirve Excel indir</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="not">Şu an yalnız <b>Ziraat Bankası</b> ve <b>İş Bankası</b> (metin katmanlı PDF) destekleniyor; diğer bankalar yakında.</p>
+</main>
+<footer><div class="kap">Dijitabela · Sorunuz ya da başka banka isteğiniz mi var? <a href="https://wa.me/905019452184?text=Merhaba%2C%20Ekstre%20%C3%87evirmen%20hakk%C4%B1nda%20yazıyorum" rel="noopener">WhatsApp'tan yazın</a></div><p data-dt-kredi style="margin:10px 0 0;font-size:12px;opacity:.75;text-align:center">Web tasarım: <a href="https://dijitabela.com/" style="color:inherit;text-decoration:underline">Dijitabela</a></p></footer>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="ekstre.js"></script>
+<script>
+(function () {
+  "use strict";
+  var M = window.EkstreMotoru;
+  var $ = function (id) { return document.getElementById(id); };
+  var secili = null;   // {ad, bayt}
+  var sonuc = null;
+  var tumGoster = false;
+
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "lib/pdf.worker.min.js";
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function hataGoster(baslik, metin) {
+    var h = $("hata"); h.innerHTML = "<b>" + esc(baslik) + "</b>" + esc(metin); h.classList.remove("gizle");
+  }
+  function hataKapat() { $("hata").classList.add("gizle"); }
+  function sonucKapat() { $("sonuc").classList.add("gizle"); sonuc = null; }
+
+  function dosyaAyarla(ad, bayt) {
+    secili = { ad: ad, bayt: bayt };
+    $("dosyaadi").textContent = "Seçilen: " + ad;
+    $("isle").disabled = false;
+    hataKapat(); sonucKapat(); $("durum").textContent = "";
+  }
+
+  function dosyaOku(file) {
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
+      secili = null; $("isle").disabled = true; $("dosyaadi").textContent = "";
+      hataGoster("Bu dosya PDF değil.", " Lütfen bankanızdan indirdiğiniz ekstrenin PDF halini seçin. (Excel ve resim dosyaları şimdilik desteklenmiyor.)");
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function () { dosyaAyarla(file.name, new Uint8Array(fr.result)); };
+    fr.onerror = function () { hataGoster("Dosya okunamadı.", " Lütfen dosyayı yeniden seçin."); };
+    fr.readAsArrayBuffer(file);
+  }
+
+  $("dosya").addEventListener("change", function (e) { dosyaOku(e.target.files[0]); });
+  var br = $("birakma");
+  ["dragenter", "dragover"].forEach(function (t) { br.addEventListener(t, function (e) { e.preventDefault(); br.classList.add("surukle"); }); });
+  ["dragleave", "drop"].forEach(function (t) { br.addEventListener(t, function (e) { e.preventDefault(); br.classList.remove("surukle"); }); });
+  br.addEventListener("drop", function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; dosyaOku(f); });
+
+  document.querySelectorAll("[data-ornek]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var yol = b.getAttribute("data-ornek");
+      $("durum").textContent = "Örnek yükleniyor…";
+      fetch(yol).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(function (buf) { dosyaAyarla(yol.split("/").pop(), new Uint8Array(buf)); $("durum").textContent = ""; })
+        .catch(function () { $("durum").textContent = ""; hataGoster("Örnek dosya açılamadı.", " Sayfayı yenileyip tekrar deneyin."); });
+    });
+  });
+
+  function satirHtml(f) {
+    return "<tr" + (f.kontrol ? ' class="kontrol"' : "") + "><td>" + f.fisNo + "</td><td>" + M.fmtTarih(f.tarih) + "</td><td>" + esc(f.hesap) +
+      "</td><td>" + esc(f.hesapAdi) + (f.kontrol ? '<span class="rozet-k">KONTROL</span>' : "") + "</td><td>" + esc(f.aciklama) +
+      '</td><td class="sayi">' + (f.borc ? M.fmtTutar(f.borc) : "") + '</td><td class="sayi">' + (f.alacak ? M.fmtTutar(f.alacak) : "") + "</td></tr>";
+  }
+  function tabloCiz() {
+    var f = sonuc.fisler, n = tumGoster ? f.length : Math.min(10, f.length);
+    $("tablo").querySelector("tbody").innerHTML = f.slice(0, n).map(satirHtml).join("");
+    $("tabloinfo").textContent = n + " / " + f.length + " fiş satırı gösteriliyor";
+    $("tumu").classList.toggle("gizle", f.length <= 10);
+    $("tumu").textContent = tumGoster ? "İlk 10 satırı göster" : "Tüm satırları göster";
+  }
+  $("tumu").addEventListener("click", function () { tumGoster = !tumGoster; tabloCiz(); });
+
+  function anlasilirHata(e) {
+    if (e && e.bankaTaninamadi) return ["Bu bankayı henüz tanıyamadık.", " Şu an yalnız Ziraat Bankası ve İş Bankası ekstreleri destekleniyor; diğer bankalar yakında. İsterseniz WhatsApp'tan bize yazın, bankanızı sıraya alalım."];
+    if (e && e.hareketYok) return ["PDF'te hesap hareketi bulunamadı.", " Banka tanındı ancak işlem satırı okunamadı. Ekstrenin hareket dökümünü içeren PDF'i (özet sayfası değil) yükleyin; yine olmazsa bize WhatsApp'tan yazın."];
+    if (e && e.name === "TaranmisPdfHatasi") return ["Bu PDF'ten yazı okunamadı.", " Dosya taranmış (fotoğraf gibi) olabilir. Bankanızın internet şubesinden indirilen, metin katmanlı PDF'i yükleyin."];
+    if (e && (e.name === "PasswordException")) return ["PDF şifreli.", " Lütfen şifresiz (şifresi kaldırılmış) bir PDF yükleyin."];
+    if (e && (e.name === "InvalidPDFException" || e.name === "MissingPDFException" || e.name === "FormatError")) return ["Bu dosya geçerli bir PDF gibi görünmüyor.", " Dosyayı bankanızdan yeniden indirip deneyin."];
+    return ["Ekstre işlenirken bir sorun oluştu.", " Dosyayı yeniden indirip deneyin; sorun sürerse bize WhatsApp'tan yazın. (" + ((e && e.message) || "bilinmeyen hata") + ")"];
+  }
+
+  $("isle").addEventListener("click", async function () {
+    if (!secili) return;
+    var btn = $("isle");
+    hataKapat(); sonucKapat();
+    btn.disabled = true; $("durum").textContent = "İşleniyor…";
+    try {
+      if (!window.pdfjsLib) throw new Error("PDF okuyucu yüklenemedi; sayfayı yenileyin.");
+      var hesap = ($("bankahesap").value || "").trim() || "102.01";
+      var satirlar = await M.pdfSatirlari(window.pdfjsLib, secili.bayt.slice());
+      var r = M.isle(satirlar, hesap);
+      if (!r.islemler.length) {
+        var e0 = new Error("hareket yok"); e0.hareketYok = true; throw e0;
+      }
+      sonuc = r; tumGoster = false;
+      $("o-banka").textContent = r.banka; $("o-islem").textContent = r.islemler.length;
+      $("o-fis").textContent = r.fisler.length; $("o-kontrol").textContent = r.kontrolGereken;
+      var u = $("uyari");
+      if (r.uyarilar.length) {
+        u.innerHTML = "<b>Dikkat: ekstre ile hesap tutmuyor olabilir.</b> Aşağıdaki satırları ekstrenizle karşılaştırın:<ul>" +
+          r.uyarilar.slice(0, 8).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+          (r.uyarilar.length > 8 ? "<li>… ve " + (r.uyarilar.length - 8) + " uyarı daha</li>" : "") + "</ul>";
+        u.classList.remove("gizle"); $("bakiye-ok").classList.add("gizle");
+      } else { u.classList.add("gizle"); $("bakiye-ok").classList.remove("gizle"); }
+      tabloCiz();
+      $("sonuc").classList.remove("gizle");
+      $("durum").textContent = "";
+      $("sonuc").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      var m = anlasilirHata(e); hataGoster(m[0], m[1]); $("durum").textContent = "";
+      if (window.console) console.warn(e);
+    } finally { btn.disabled = false; }
+  });
+
+  function indir(bayt, ad) {
+    var blob = new Blob([bayt], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = ad; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function ekAdi(tur) {
+    var temel = (secili.ad || "ekstre").replace(/\.pdf$/i, "").replace(/[^\p{L}\p{N}_-]+/gu, "_").slice(0, 40) || "ekstre";
+    return temel + "_" + tur + "_fis.xlsx";
+  }
+  function dugme(id, tur, uretici) {
+    $(id).addEventListener("click", function () {
+      if (!sonuc) return;
+      try { indir(uretici(window.XLSX, sonuc.fisler), ekAdi(tur)); }
+      catch (e) { hataGoster("Excel oluşturulamadı.", " Sayfayı yenileyip yeniden deneyin. (" + e.message + ")"); }
+    });
+  }
+  dugme("dl-luca", "luca", M.lucaExcel);
+  dugme("dl-zirve", "zirve", M.zirveExcel);
+})();
+</script>
+<script src="/ornek/_dijitabela/izle.js" defer></script><script src="/ornek/_dijitabela/wa-buton.js" defer></script></body>
+</html>
