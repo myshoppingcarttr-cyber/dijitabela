@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VDK İncelemeye Hazırlık Dosyası Excel · Dijitabela Araçlar</title>
+<meta name="description" content="VDK İncelemeye Hazırlık Dosyası için e-Fatura ve e-İrsaliye XML'lerinden S2 alış faturası, S3 iade ve S6 sevk irsaliyesi Excel sayfalarını hazırlayın. Metin biçimi korunur, VKN sıfırı silinmez. Dosyalar cihazınızdan çıkmaz.">
+<link rel="canonical" href="https://dijitabela.com/araclar/vdk-ihd/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VDK İncelemeye Hazırlık Dosyası Excel · Dijitabela Araçlar">
+<meta property="og:description" content="e-Fatura ve e-İrsaliye XML'lerinden VDK şablonlarına uygun Excel. VKN sıfırı ve tarih bozulmadan. Dosyalar cihazınızdan çıkmaz.">
+<meta property="og:url" content="https://dijitabela.com/araclar/vdk-ihd/">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../ortak/arac.css">
+<link rel="stylesheet" href="vdk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VDK İncelemeye Hazırlık Dosyası Excel Hazırlayıcı","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"publisher":{"@type":"Organization","name":"Dijitabela","url":"https://dijitabela.com/"}}</script>
+</head>
+<body>
+<header class="ust"><div class="w">
+<nav aria-label="Üst menü"><a href="https://dijitabela.com/">DİJİTABELA</a><a href="../">Tüm araçlar</a></nav>
+<span class="et">Ücretsiz araç · mali müşavir · inceleme hazırlığı</span>
+<h1>VDK inceleme dosyası Excel</h1>
+<p>Fatura ve e-İrsaliye XML'lerinizi yükleyin. S2 alış faturaları, S3 iade faturaları ve S6 sevk irsaliyeleri Excel sayfalarına, kılavuzdaki sütun sırasıyla dökülsün. VKN'nin baştaki sıfırı ve tarihler metin olarak kalsın.</p>
+</div></header>
+<main><div class="w">
+<section class="bolum" id="arac" aria-label="VDK inceleme dosyası">
+<noscript><p class="uyari">Bu araç için JavaScript gerekir.</p></noscript>
+<p class="uyari"><b>Gizlilik:</b> Dosyalarınız tarayıcınızda işlenir; sunucuya gönderilmez, saklanmaz. Sayfayı kapatınca hepsi silinir.</p>
+<div class="ef-adim">
+<div>
+<span class="et">1 · Kendi vergi numaranız</span>
+<div class="ef-ayar" style="margin-top:10px">
+<label class="alan"><span class="et">Kendi VKN (isteğe bağlı)</span><input id="kendi-vkn" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="Örn. 1234567894"><small>Girerseniz faturalar alış/satış diye ayrılır: kendi VKN'nizin alıcı olduğu faturalar S2'ye girer.</small></label>
+</div>
+</div>
+<div>
+<span class="et">2 · Dosyaları seçin</span>
+<div class="ef-yukle" id="yukle" style="margin-top:10px">
+<p>Fatura ve irsaliye XML dosyalarını ya da içinde XML olan ZIP'i buraya bırakın veya seçin.<br><small class="kucuk">Fatura ve irsaliyeleri karıştırabilirsiniz; araç türünü kendisi anlar.</small></p>
+<input id="dosya" type="file" multiple accept=".xml,.zip,application/xml,text/xml,application/zip" aria-label="Fatura ve irsaliye XML veya ZIP dosyaları">
+<button class="btn iki" type="button" id="b-ornek">ÖRNEK dosyalarla dene</button>
+</div>
+<div class="ef-durum" id="durum" role="status" aria-live="polite"></div>
+<p class="uyari sonuc-hata" id="hata" hidden role="alert"></p>
+</div>
+<div id="sonuc" hidden aria-live="polite">
+<div>
+<span class="et">3 · Sonuç</span>
+<div class="ef-kutular" id="kutular" style="margin-top:10px"></div>
+<p><button class="btn" type="button" id="b-excel">Excel dosyasını indir (.xlsx)</button></p>
+<p class="kucuk">Excel'de S2, S3, S6 ve Kontrol sayfaları bulunur. Kontrol sayfasındaki her bulguyu mali müşavirinizle gözden geçirin. Bu araç yalnızca sayfaları hazırlar; beyan ya da inceleme dosyasını siz onaylar ve gönderirsiniz.</p>
+<h2 style="margin-top:18px">Kontrol bulguları</h2>
+<p class="kucuk" id="kontrol-not"></p>
+<div class="tablo-kay" tabindex="0"><table class="ef-kural" id="kontrol-tablo"></table></div>
+<h2 style="margin-top:18px">S2 önizleme</h2>
+<p class="kucuk" id="s2-not"></p>
+<div class="tablo-kay" tabindex="0"><table class="ef-kural" id="tablo-s2"></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bolum">
+<span class="et">Kapsam</span>
+<h2>Hangi sayfalar hazırlanır, hangileri yapılmaz</h2>
+<div class="tablo-kay" tabindex="0"><table class="ef-kural">
+<thead><tr><th>Sayfa</th><th>Kaynak</th><th>Durum</th></tr></thead>
+<tbody>
+<tr><td>S2 Alış Faturaları Listesi</td><td>e-Fatura / e-Arşiv XML</td><td>Kolon 1–7 dolu. Kolon 8–9 (yevmiye ve hesap kodu) e-Defter gerektirir; kolon 10 (beyana yansıtma) elle doldurulur. Bu sürümde boş bırakılır.</td></tr>
+<tr><td>S3 İade Edilen Faturalar</td><td>İade (IADE) faturası ve asıl fatura referansı</td><td>Dolu. Asıl fatura yüklenmediyse uyarı verilir.</td></tr>
+<tr><td>S6 Sevk İrsaliyeleri</td><td>e-İrsaliye XML, ters eşleme ile fatura</td><td>Dolu. Her şoför ayrı satır. Bağlı fatura yoksa uyarı.</td></tr>
+<tr><td>S8, S10, S11</td><td>Beyan ve ödeme bilgisi</td><td>Bu sürümde yok; kılavuzun kapsamı dışında bırakıldı.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="bolum">
+<span class="et">Kontrol kuralları</span>
+<h2>Kılavuzdan uygulananlar</h2>
+<div class="tablo-kay" tabindex="0"><table class="ef-kural">
+<thead><tr><th>Kod</th><th>Kontrol</th><th>Önem</th></tr></thead>
+<tbody>
+<tr><td>C-02</td><td>İade faturasının asıl faturası S2 (alış) listesinde olmalı.</td><td>Uyarı</td></tr>
+<tr><td>C-05</td><td>İade edilen KDV hariç tutar, asıl faturanın KDV hariç tutarını aşamaz.</td><td>Hata / Uyarı</td></tr>
+<tr><td>C-06</td><td>Her irsaliyeye bağlı bir fatura olmalı ve bu fatura alış listesinde bulunmalı.</td><td>Uyarı</td></tr>
+<tr><td>C-07</td><td>İrsaliye tarihi, bağlı faturanın tarihinden en fazla 7 gün sonra olabilir (kılavuz: VUK sevk-fatura süresi).</td><td>Uyarı</td></tr>
+<tr><td>U-01</td><td>Alış listesinde aynı fatura numarası birden fazla kez (kılavuz yükleme öncesi kontrol listesi).</td><td>Hata</td></tr>
+<tr><td>U-02</td><td>Satıcı VKN/TCKN'nin kontrol hanesi tutmuyor (GİB sağlama algoritması).</td><td>Uyarı</td></tr>
+<tr><td>U-03</td><td>Fatura numarası kılavuzdaki biçime uymuyor: 16 karakter, 3 alfanumerik + 13 hane.</td><td>Uyarı</td></tr>
+<tr><td>U-04 · U-05</td><td>Dosya okunamadı (bozuk XML, metin dosyası) · zorunlu alan eksik ya da sayısal değil.</td><td>Hata</td></tr>
+</tbody></table></div>
+<p class="kucuk">Bu araç VDK'nın inceleme yazılımı değildir; yüklemeden önce kendi kontrollerinizi yapmanın yerine geçmez. Kılavuz sürüm 1.0 (Temmuz 2026) esas alındı. GİB şema ve şematron doğrulaması, e-imza ve zarf kontrolü yapılmaz.</p>
+<ul class="kaynak" style="margin-top:14px">
+<li><a href="https://www.esmmmo.org/storage/file/4a2a7866c74448a89f832b570068ee96.pdf" rel="noopener">İHD · Sahte Belge Kullanımı · SBK Teknik Kılavuzu (VDK, Sürüm 1.0, Temmuz 2026)</a></li>
+<li><a href="https://vdk.hmb.gov.tr/incelemeye-hazirlik-dosyasi" rel="noopener">Vergi Denetim Kurulu Başkanlığı: İncelemeye Hazırlık Dosyası</a></li>
+</ul>
+</section>
+
+<section class="cta">
+<span class="et">Muhasebe ofisi misiniz</span>
+<h2>İnceleme dosyasını ofisinizde toplu hazırlayalım</h2>
+<p>Bu araç ücretsizdir. Mükelleflerinizin fatura ve irsaliyelerini toplayıp inceleme dosyasını otomatik hazırlamayı konuşmak isterseniz yazın.</p>
+<div class="sira"><a class="btn" href="https://wa.me/905019452184?text=Merhaba%2C%20VDK%20inceleme%20dosyas%C4%B1%20arac%C4%B1ndan%20geliyorum.%20Muhasebe%20ofisim%20i%C3%A7in%20toplu%20haz%C4%B1rl%C4%B1k%20konu%C5%9Fmak%20istiyorum.">WhatsApp ile yazın</a><a class="btn iki" href="https://dijitabela.com/">dijitabela.com</a></div>
+</section>
+<p class="yasal">Bilgi amaçlıdır; resmi işlem, mali müşavirlik veya hukuki danışmanlık yerine geçmez. İnceleme dosyasının içeriğinden ve gönderiminden sorumlu olan mükellef ve mali müşaviridir.</p>
+</div></main>
+<footer class="alt"><div class="w">Dijitabela · Antalya · <a href="https://dijitabela.com/">dijitabela.com</a> · <a href="../gizlilik/">Gizlilik</a> · <a href="../destek/">Destek</a> · <a href="tel:+905019452184">0501 945 21 84</a></div></footer>
+<script src="../ortak/lib/ubl-xml.js"></script>
+<script src="../ortak/lib/zip.js"></script>
+<script src="../ortak/lib/xlsx.js"></script>
+<script src="js/vdk.js"></script>
+<script src="js/ui.js"></script>
+<script src="/ornek/_dijitabela/filigran.js" defer></script>
+</body>
+</html>
