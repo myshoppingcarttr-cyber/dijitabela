@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Partner dashboard — VisitKos (demo)</title>
+<meta name="description" content="Business dashboard demo: views, clicks, WhatsApp taps, AI visibility and Google review QR.">
+<meta name="robots" content="noindex,nofollow"><!-- prototype: remove on launch -->
+<link rel="canonical" href="https://visitkos.com/partner/"><link rel="alternate" hreflang="en" href="https://visitkos.com/partner/"><link rel="alternate" hreflang="x-default" href="https://visitkos.com/partner/">
+<meta property="og:type" content="website"><meta property="og:title" content="Partner dashboard — VisitKos (demo)"><meta property="og:description" content="Business dashboard demo: views, clicks, WhatsApp taps, AI visibility and Google review QR."><meta property="og:image" content="https://visitkos.com/img/kastri.webp"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' font-style='italic' fill='%23d6a85c' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="has-proto " data-root="../" data-lang="en" data-page="partner">
+
+<main id="main">
+<div class="dash">
+<aside><a class="logo" href="../" style="padding:6px 14px 20px"><b>Visit<i>·</i>Kos</b></a>
+  <a href="#overview" class="on"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Overview</a><a href="#listing"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Listing</a><a href="#bookings"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 9h14M9 3v4M15 3v4"/></svg>Bookings</a><a href="#reviews"><svg viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg>Reviews</a><a href="#ai-visibility"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>AI visibility</a><a href="#plan-billing"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18"/></svg>Plan & billing</a>
+  <span class="spacer" style="flex:1"></span><a href="../">← Back to site</a></aside>
+<main>
+  <div class="proto" style="margin:-30px calc(-1*clamp(18px,3vw,44px)) 24px">Demo dashboard · sample data for the design concept</div>
+  <div class="dash-top" id="overview"><div><span class="eyebrow">Partner · Premium</span><h1>Thalassa Harbour Grill</h1></div><span class="sp" style="flex:1"></span><select class="field" style="width:auto" data-range aria-label="Range"><option value="30">Last 30 days</option><option value="14">Last 14 days</option><option value="7">Last 7 days</option></select><a class="btn sm ghost" href="../where-to-eat/thalassa-harbour-grill/">View listing</a></div>
+  <div class="kpis"><div class="kpi"><small>Listing views</small><b data-kpi="views">—</b><span class="up" data-kpi-d="views"></span></div><div class="kpi"><small>Website & menu clicks</small><b data-kpi="clicks">—</b><span class="up" data-kpi-d="clicks"></span></div><div class="kpi"><small>WhatsApp taps</small><b data-kpi="wa">—</b><span class="up" data-kpi-d="wa"></span></div><div class="kpi"><small>Direction requests</small><b data-kpi="dir">—</b><span class="up" data-kpi-d="dir"></span></div></div>
+  <div class="panels">
+    <div class="pnl"><h3>Traffic & bookings</h3><div class="sub">Daily listing views and WhatsApp booking taps</div><div class="chart" style="position:relative" data-chart></div><div class="legend"><span><i style="background:#d6a85c"></i>Views</span><span><i style="background:#4fb3bf"></i>WhatsApp taps</span></div></div>
+    <div class="pnl"><h3>Visitors by language</h3><div class="sub">Where your guests read about you</div><div class="bars" data-langbars></div>
+      <h3 style="margin-top:26px">Listing strength</h3><div class="sub">Complete profiles get up to 3× more taps</div><div class="prog"><i style="width:86%"></i></div><small class="muted">86% · add a menu PDF and 3 more photos to reach 100%</small></div>
+  </div>
+  <div class="panels" style="margin-top:14px">
+    <div class="pnl" id="ai-visibility"><h3>AI visibility check</h3><div class="sub">Do AI assistants recommend you? Sample questions, checked weekly (demo results)</div>
+      <ul class="ai-check"><li><span>“Best seafood restaurant in Kos Town harbour”<small>ChatGPT</small></span><b class="yes">Mentioned</b></li><li><span>“Where to eat fresh fish in Kos with a castle view”<small>Google AI Overviews</small></span><b class="yes">Mentioned</b></li><li><span>“Romantic dinner Kos old town”<small>Gemini</small></span><b class="no-y">Not yet</b></li><li><span>“Fischrestaurant Kos Hafen”<small>ChatGPT (German)</small></span><b class="yes">Mentioned</b></li><li><span>“Kos limanında balık restoranı”<small>Perplexity (Turkish)</small></span><b class="no-y">Not yet</b></li></ul>
+      <p class="note" style="margin:14px 0 0">Your GEO profile (schema.org + AI-readable summary in 5 languages) was refreshed 3 days ago. Next step: answer 4 common guest questions to improve “Not yet” results.</p></div>
+    <div class="pnl" id="reviews"><h3>Google review QR</h3><div class="sub">Print for tables, menus and receipts. Every guest gets the same link — no filtering.</div>
+      <div class="qr-card"><div class="qr" data-qr="https://search.google.com/local/writereview?placeid=SAMPLE-PLACE-ID"></div><div><p style="margin:0 0 12px;font-size:15px">Scans this month: <b style="font:400 26px var(--serif);color:var(--gold-2)" data-scans>—</b></p><button class="btn sm" data-print-tent>Print table card</button></div></div>
+      <div class="tent" data-tent><div class="qr" data-qr="https://search.google.com/local/writereview?placeid=SAMPLE-PLACE-ID" style="width:90px;height:90px;padding:5px"></div><div><b>Enjoyed your evening?</b><br><small>Scan to leave us a Google review · Σας ευχαριστούμε!</small></div></div></div>
+  </div>
+  <div class="panels" style="margin-top:14px">
+    <div class="pnl" id="bookings"><h3>Latest WhatsApp requests</h3><div class="sub">Sent from the booking button on your listing (sample names)</div>
+      <ul class="enq"><li><span class="av">MS</span><span>Table for 4 · Sat 20:30<br><small class="muted">from Germany</small></span><small class="muted">2 min ago</small></li><li><span class="av">JV</span><span>Table for 2 · sea view · Fri 21:00<br><small class="muted">from the Netherlands</small></span><small class="muted">1 h ago</small></li><li><span class="av">AK</span><span>Table for 6 · birthday<br><small class="muted">from Türkiye</small></span><small class="muted">3 h ago</small></li><li><span class="av">LP</span><span>Table for 2 · Thu 19:30<br><small class="muted">from Italy</small></span><small class="muted">yesterday</small></li></ul></div>
+    <div class="pnl" id="plan-billing"><h3>Your plan</h3><div class="sub">Premium · season 2027</div><p style="margin:0 0 8px">Homepage placement, AI assistant picks, GEO profile, review QR kit and event promotion are active.</p><div class="prog"><i style="width:38%"></i></div><small class="muted">Season progress · renews 1 April 2028</small>
+      <h3 style="margin-top:22px">Promote an event</h3><div class="sub">Appears on the calendar and in the next newsletter</div><button class="btn sm ghost" data-demo-toast="Event draft created (demo)">Create event</button></div>
+  </div>
+</main></div>
+</main>
+
+<button class="ai-fab" id="aiFab" aria-controls="aiPanel" aria-expanded="false"><span class="orb"><i>K</i></span><b>Ask Kos AI<small>24/7 · 5 languages</small></b></button>
+<section class="ai-panel" id="aiPanel" aria-label="Kos travel assistant">
+  <header><span class="orb" style="width:38px;height:38px;border-radius:50%;background:conic-gradient(from 200deg,#d6a85c,#e2774d,#4fb3bf,#d6a85c)"></span><div><b>Kos travel assistant</b><small><span class="live"></span>Online · answers in your language</small></div><button class="icon-btn" data-close-ai aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="ai-log" id="aiLog" aria-live="polite"></div>
+  <div class="ai-sugg" id="aiSugg"><button type="button">Which beach is calm today?</button><button type="button">Seafood in Kos Town?</button><button type="button">How do I get to Bodrum?</button><button type="button">Plan a rainy day</button></div>
+  <form class="ai-in" id="aiForm"><input id="aiInput" placeholder="Ask anything about Kos…" aria-label="Ask anything about Kos…" autocomplete="off"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button></form>
+  <div class="ai-foot">Demo assistant: answers come from this guide.</div>
+</section>
+<aside class="trip" id="trip" aria-label="My trip"><header><b>My trip</b><button class="icon-btn" data-close-trip aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><ul id="tripList"></ul><div class="foot"><a class="btn" href="../itineraries/">Build a day plan</a><button class="btn ghost" data-trip-clear>Clear list</button></div></aside>
+<div class="sheet" id="waSheet" role="dialog" aria-modal="true" aria-labelledby="waTitle"><div class="card-s">
+  <span class="eyebrow" id="waKick">WhatsApp booking</span><h3 id="waTitle">Book a table</h3><p class="muted" id="waSub" style="margin:0 0 18px">Your request goes straight to the venue's WhatsApp. No fees.</p>
+  <form id="waForm"><div class="form-row"><label class="lbl">Date<input class="field" type="date" name="date" required></label><label class="lbl">Time<select class="field" name="time"><option>19:00</option><option>19:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label></div>
+  <div class="form-row"><label class="lbl">Guests<select class="field" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label class="lbl">Your name<input class="field" name="name" required placeholder="e.g. Anna"></label></div>
+  <label class="lbl">Note (optional)<input class="field" name="note" placeholder="Sea-view table, birthday…"></label>
+  <div class="wa-preview"><small>Message preview</small><div class="bub" id="waPrev"></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wa" type="submit"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> Open WhatsApp</button><button class="btn ghost" type="button" data-close-sheet>Cancel</button></div>
+  <p class="note" style="margin:14px 0 0">Demo: opens WhatsApp with this message; on the live site it is addressed to the venue's verified WhatsApp Business number and counted in their dashboard.</p></form>
+</div></div>
+<div class="sheet" id="infoSheet" role="dialog" aria-modal="true"><div class="card-s" id="infoBody"></div></div>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Gallery"><button class="icon-btn close" data-close-lb aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="icon-btn nav-l" data-lb="-1" aria-label="Previous">‹</button><img alt=""><button class="icon-btn nav-r" data-lb="1" aria-label="Next">›</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script>window.VK_T={"t":{"sample":"Sample listing","openNow":"Open now","closed":"Closed now","seasonal":"Seasonal · reopens April","from":"from","night":"night"},"wind":{"eyebrow":"Beach Wind Guide · live","title":"Where is the sea <em>calm</em> today?","lede":"Kos is long and thin. When the summer meltemi blows from the north, the south coast is glassy. We read the live wind for the island and sort the beaches for you.","calm":"Calm","breezy":"Breezy","rough":"Rough","from":"from","note":"Live data: Open-Meteo. A guide, not a lifeguard — always follow the beach flags.","link":"All beaches","loading":"Reading the wind…","kmh":"km/h"},"ai":{"fab":"Ask Kos AI","fabSub":"24/7 · 5 languages","title":"Kos travel assistant","status":"Online · answers in your language","ph":"Ask anything about Kos…","foot":"Demo assistant: answers come from this guide.","hello":"Yassas! I know Kos inside out — beaches, tavernas, ferries, events. What are you planning?","sugg":["Which beach is calm today?","Seafood in Kos Town?","How do I get to Bodrum?","Plan a rainy day"]},"eat":{"book":"Book on WhatsApp"},"lang":"en"};</script>
+<script src="../vendor/qrcode.js" defer></script>
+<script src="../js/data.js" defer></script><script src="../js/site.js" defer></script>
+</body></html>

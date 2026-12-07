@@ -1,0 +1,20 @@
+# VisitKos
+> The independent travel guide to Kos, Greece: beaches (with a live wind guide), restaurants, hotels, things to do, boat tours, events, itineraries and practical information in English, German, Dutch, Italian and Turkish.
+
+## Key pages
+- https://visitkos.com/
+- https://visitkos.com/de/
+- https://visitkos.com/nl/
+- https://visitkos.com/it/
+- https://visitkos.com/tr/
+- https://visitkos.com/where-to-eat/
+- https://visitkos.com/where-to-stay/
+- https://visitkos.com/beaches/
+- https://visitkos.com/things-to-do/
+- https://visitkos.com/events/
+- https://visitkos.com/itineraries/
+- https://visitkos.com/practical-info/
+- https://visitkos.com/journal/
+- https://visitkos.com/list-your-business/
+- https://visitkos.com/partner/
+- https://visitkos.com/credits/
