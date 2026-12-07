@@ -695,3 +695,4 @@ p{margin:0 0 1em}
 
 .hero h1{max-width:15ch}
 .drw .srch{justify-content:flex-start;text-align:left;padding:0 18px;gap:10px}.drw .srch span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.flt-bg{display:none}@media(max-width:960px){.flt-bg.op{display:block}}
