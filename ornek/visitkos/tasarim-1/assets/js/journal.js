@@ -1,0 +1,4 @@
+(function(){const {esc,IMG,$,$$}=VKUI;const cats=["All",...new Set(VK.POSTS.map(p=>p.k))];
+$("#jchips").innerHTML=cats.map((c,i)=>`<button class="chip" aria-pressed="${i===0}">${c}</button>`).join("");
+function draw(c){$("#jgrid").innerHTML=VK.POSTS.filter(p=>c==="All"||p.k===c).map(p=>`<a class="post" href="article.html?id=${p.id}"><div class="im"><img loading="lazy" src="${IMG(p.img,1)}" alt=""></div><span class="kicker">${esc(p.k)} · ${p.min} min read</span><h3>${esc(p.t)}</h3><p>${esc(p.ex)}</p><div class="by">${esc(p.by)} · ${esc(p.date)}</div></a>`).join("");}
+$("#jchips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$$("#jchips .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.textContent);};draw("All");})();

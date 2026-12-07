@@ -1,0 +1,16 @@
+# Visit Kos
+
+> Independent multilingual travel guide to Kos, Greece (EN, DE, NL, IT, TR). Demo prototype.
+
+## Guides
+- [Beaches](beaches.html)
+- [Restaurants](restaurants.html)
+- [Hotels](hotels.html)
+- [Things to do](things-to-do.html)
+- [Events](events.html)
+- [Itineraries](itineraries.html)
+- [Getting around & practical info](getting-around.html)
+- [Journal](journal.html)
+
+## For businesses
+- [List your business](list-your-business.html)
