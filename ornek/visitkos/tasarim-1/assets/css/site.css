@@ -56,7 +56,7 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--aegean)}
 .topbar .tb-r{display:flex;gap:18px}
 .topbar a:hover{color:#fff}
 header.site{position:sticky;top:0;z-index:60;background:rgba(250,248,243,.97);border-bottom:1px solid var(--rule);backdrop-filter:saturate(1.2)}
-header.site .wrap{display:flex;align-items:center;height:var(--hdr);gap:28px}
+header.site > .wrap{display:flex;align-items:center;height:var(--hdr);gap:28px}
 .logo{display:flex;flex-direction:column;line-height:1}
 .logo b{font:500 28px/1 var(--serif);letter-spacing:-.01em}
 .logo b i{color:var(--bouga);font-style:italic}
@@ -82,7 +82,7 @@ nav.main > .mi.open > button, nav.main > .mi > a:hover, nav.main > .mi > button:
 .burger{display:none}
 
 /* mega */
-.mega{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);box-shadow:0 30px 60px -40px rgba(15,34,54,.45);display:none}
+.mega{position:absolute;left:0;right:0;top:100%;z-index:5;max-height:calc(100vh - 120px);overflow:auto;background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);box-shadow:0 30px 60px -40px rgba(15,34,54,.45);display:none}
 .mi.open .mega{display:block}
 .mega .wrap{display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;gap:40px;padding-top:34px;padding-bottom:38px;height:auto;align-items:start}
 .mega h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
@@ -584,13 +584,13 @@ footer.site .fbot{border-top:1px solid rgba(255,255,255,.12);margin-top:64px;pad
   nav.main > .mi{display:block;border-bottom:1px solid var(--rule)}
   nav.main > .mi > button,nav.main > .mi > a{width:100%;justify-content:space-between;height:60px;padding:0;font:500 24px var(--serif);border:0}
   nav.main > .mi.open > button::after{transform:rotate(225deg)}
-  .mega{position:static;box-shadow:none;border:0;background:none}
+  .mega{position:static;box-shadow:none;border:0;background:none;max-height:none;overflow:visible}
   .mega .wrap{grid-template-columns:1fr;gap:18px;padding:0 0 20px}
   .mega h4{margin-bottom:6px}
   .burger{display:grid}
   .hdr-tools .hide-m{display:none}
   .lang > button{height:40px;padding:0 9px}
-  header.site .wrap{gap:12px}
+  header.site > .wrap{gap:12px}
   .logo b{font-size:24px}
   .logo span{font-size:8px;letter-spacing:.26em}
   .search{grid-template-columns:1fr 1fr}
