@@ -1,0 +1,482 @@
+{
+ "hero": {
+  "file": "Bay_of_Kefalos,_Kos._-_panoramio.jpg",
+  "use": "Homepage hero: Kefalos bay",
+  "author": "Robert Powell",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bay_of_Kefalos,_Kos._-_panoramio.jpg",
+  "credit": "Photo: Robert Powell / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "paradise": {
+  "file": "Kos'_Paradise_Beach.jpg",
+  "use": "Paradise Beach",
+  "author": "יובל מדר",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos%27_Paradise_Beach.jpg",
+  "credit": "Photo: יובל מדר / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "camel": {
+  "file": "Kos_-_Paradise_Beach_-_September_2012_-_panoramio.jpg",
+  "use": "Camel Beach area, Kefalos bay",
+  "author": "maczopikczu",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_-_Paradise_Beach_-_September_2012_-_panoramio.jpg",
+  "credit": "Photo: maczopikczu / Wikimedia Commons, CC BY 3.0"
+ },
+ "dive": {
+  "file": "Paradise_Beach_IMG_4124.JPG",
+  "use": "Clear water, south coast",
+  "author": "User: (WT-shared) Traveltimer at wts wikivoyage",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Paradise_Beach_IMG_4124.JPG",
+  "credit": "Photo: User: (WT-shared) Traveltimer at wts wikivoyage / Wikimedia Commons, Public domain"
+ },
+ "tigaki": {
+  "file": "Kos_-_Strand_beiTigkaki.JPG",
+  "use": "Tigaki Beach",
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_-_Strand_beiTigkaki.JPG",
+  "credit": "Photo: H. Zell / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "tigaki2": {
+  "file": "Kos-view_to_Tigaki_Beach_and_Lambi_Beach-01ASD.jpg",
+  "use": "View over Tigaki",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-view_to_Tigaki_Beach_and_Lambi_Beach-01ASD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "marmari": {
+  "file": "Marmari_Beach_(H.I.).jpg",
+  "use": "Marmari Beach",
+  "author": "Henning Ihmels (Benutzer:Hens)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marmari_Beach_(H.I.).jpg",
+  "credit": "Photo: Henning Ihmels (Benutzer:Hens) / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "marmari2": {
+  "file": "Kos_-_Sonnenuntergang_bei_Marmari1.jpg",
+  "use": "Sunset at Marmari",
+  "author": "Taxiarchos228",
+  "license": "FAL",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_-_Sonnenuntergang_bei_Marmari1.jpg",
+  "credit": "Photo: Taxiarchos228 / Wikimedia Commons, FAL"
+ },
+ "mastichari": {
+  "file": "Mastichari,_Kos,_Greece_(5653595352).jpg",
+  "use": "Mastichari",
+  "author": "Michal Osmenda from Brussels, Belgium",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mastichari,_Kos,_Greece_(5653595352).jpg",
+  "credit": "Photo: Michal Osmenda from Brussels, Belgium / Wikimedia Commons, CC BY-SA 2.0"
+ },
+ "mastichari2": {
+  "file": "Mastichari_Kos_2.jpg",
+  "use": "Mastichari harbour",
+  "author": "Karelj",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mastichari_Kos_2.jpg",
+  "credit": "Photo: Karelj / Wikimedia Commons, Public domain"
+ },
+ "bike": {
+  "file": "Mastichari_Kos_1.jpg",
+  "use": "Seafront promenade",
+  "author": "Karelj",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mastichari_Kos_1.jpg",
+  "credit": "Photo: Karelj / Wikimedia Commons, Public domain"
+ },
+ "kardamena": {
+  "file": "Hafen_in_Kardamena_02.jpg",
+  "use": "Kardamena",
+  "author": "Michael Schmalenstroer",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hafen_in_Kardamena_02.jpg",
+  "credit": "Photo: Michael Schmalenstroer / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "kefalos": {
+  "file": "Kos-kefalos.JPG",
+  "use": "Kefalos bay",
+  "author": "Nigelpm at English Wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-kefalos.JPG",
+  "credit": "Photo: Nigelpm at English Wikipedia / Wikimedia Commons, Public domain"
+ },
+ "agios_stefanos": {
+  "file": "Kos_,_Kefalos_,_Grecja_-_panoramio_(10).jpg",
+  "use": "Agios Stefanos basilica and Kastri",
+  "author": "KrauS",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_,_Kefalos_,_Grecja_-_panoramio_(10).jpg",
+  "credit": "Photo: KrauS / Wikimedia Commons, CC BY 3.0"
+ },
+ "agios_stefanos2": {
+  "file": "Ag_Stefanos_Basilica.jpg",
+  "use": "Agios Stefanos basilica",
+  "author": "Michal Osmenda",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ag_Stefanos_Basilica.jpg",
+  "credit": "Photo: Michal Osmenda / Wikimedia Commons, CC BY-SA 2.0"
+ },
+ "zia": {
+  "file": "Monastery_Zia.jpg",
+  "use": "Zia village view",
+  "author": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Monastery_Zia.jpg",
+  "credit": "Photo: kallerna / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "zia2": {
+  "file": "Kos_,_Kefalos_,_Grecja_-_panoramio_(5).jpg",
+  "use": "View from the mountain villages",
+  "author": "KrauS",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_,_Kefalos_,_Grecja_-_panoramio_(5).jpg",
+  "credit": "Photo: KrauS / Wikimedia Commons, CC BY 3.0"
+ },
+ "asklepieion": {
+  "file": "Kos_Asklepeion.jpg",
+  "use": "Asklepieion",
+  "author": "Unknown",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_Asklepeion.jpg",
+  "credit": "Photo: Unknown / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "asklepieion2": {
+  "file": "The_ruins_of_Asklepieion_(Kos)_11.jpg",
+  "use": "Asklepieion terraces",
+  "author": "Rodw",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_ruins_of_Asklepieion_(Kos)_11.jpg",
+  "credit": "Photo: Rodw / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "antimachia": {
+  "file": "Antimachia.JPG",
+  "use": "Antimachia Castle",
+  "author": "ich selbst",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Antimachia.JPG",
+  "credit": "Photo: ich selbst / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "neratzia": {
+  "file": "Greece_kos_city_neratzia.jpg",
+  "use": "Neratzia Castle",
+  "author": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Greece_kos_city_neratzia.jpg",
+  "credit": "Photo: Arne Müseler / Wikimedia Commons, CC BY-SA 3.0 de"
+ },
+ "kos_harbour": {
+  "file": "Kos-Harbour-05ASD.jpg",
+  "use": "Kos harbour",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Harbour-05ASD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "kos_town": {
+  "file": "Kos-Kos_city-old_town-03ESD.jpg",
+  "use": "Kos old town lanes",
+  "author": "Rikki Mitterer",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Kos_city-old_town-03ESD.jpg",
+  "credit": "Photo: Rikki Mitterer / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "planetree": {
+  "file": "Plane_tree_of_Hippocrates.jpg",
+  "use": "Plane Tree of Hippocrates",
+  "author": "Steven Fruitsmaak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plane_tree_of_Hippocrates.jpg",
+  "credit": "Photo: Steven Fruitsmaak / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "odeon": {
+  "file": "People_at_the_Ancient_Odeon_(Kos).jpg",
+  "use": "Roman Odeon",
+  "author": "ftrc",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:People_at_the_Ancient_Odeon_(Kos).jpg",
+  "credit": "Photo: ftrc / Wikimedia Commons, CC BY-SA 2.0"
+ },
+ "odeon2": {
+  "file": "The_Roman_Odeon_of_Kos_from_above.jpg",
+  "use": "Roman Odeon from above",
+  "author": "ftrc",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Roman_Odeon_of_Kos_from_above.jpg",
+  "credit": "Photo: ftrc / Wikimedia Commons, CC BY-SA 2.0"
+ },
+ "kos_agora": {
+  "file": "Kos-Archaeological_site_quarter_agora-04ASD.jpg",
+  "use": "Ancient Agora",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Archaeological_site_quarter_agora-04ASD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "kos_agora2": {
+  "file": "Ancient_Agora_Kos_Columns.jpg",
+  "use": "Ancient Agora columns",
+  "author": "JD554",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancient_Agora_Kos_Columns.jpg",
+  "credit": "Photo: JD554 / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "theologos": {
+  "file": "Kos_Agios_Theologos.jpg",
+  "use": "Agios Theologos",
+  "author": "Nikater",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_Agios_Theologos.jpg",
+  "credit": "Photo: Nikater / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "pyli": {
+  "file": "Kos-Palio_Pyli-castle-deserted_village-03ΑSD.jpg",
+  "use": "Old Pyli",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Palio_Pyli-castle-deserted_village-03%CE%91SD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "nisyros": {
+  "file": "Stefanos_Crater_of_Nisyros_Volcano_in_Greece_-_2021-08-22_A.jpg",
+  "use": "Nisyros crater",
+  "author": "Alexandros Kellaris (https://www.flickr.com/people/alexecovis/)",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stefanos_Crater_of_Nisyros_Volcano_in_Greece_-_2021-08-22_A.jpg",
+  "credit": "Photo: Alexandros Kellaris (https://www.flickr.com/people/alexecovis/) / Wikimedia Commons, CC BY 2.0"
+ },
+ "nisyros2": {
+  "file": "Volcano_Crater_Nisyros.jpg",
+  "use": "Nisyros caldera",
+  "author": "Simos Xenitellis",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Volcano_Crater_Nisyros.jpg",
+  "credit": "Photo: Simos Xenitellis / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "kalymnos": {
+  "file": "Kalymnos_Pothia_2.jpg",
+  "use": "Kalymnos, Pothia",
+  "author": "Tomisti",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kalymnos_Pothia_2.jpg",
+  "credit": "Photo: Tomisti / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "therma": {
+  "file": "Therma_Kos_4.jpg",
+  "use": "Therma hot springs",
+  "author": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Therma_Kos_4.jpg",
+  "credit": "Photo: kallerna / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "lambi": {
+  "file": "Lambi_Kós_10.jpg",
+  "use": "Lambi beach",
+  "author": "Karelj",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lambi_K%C3%B3s_10.jpg",
+  "credit": "Photo: Karelj / Wikimedia Commons, Public domain"
+ },
+ "saltlake": {
+  "file": "Kos-Tigaki-Alikes_(Salt_Lake)-02ASD.jpg",
+  "use": "Alykes salt lake",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Tigaki-Alikes_(Salt_Lake)-02ASD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "casaromana": {
+  "file": "Peristyle_of_Casa_Romana._Kos,_Greece.jpg",
+  "use": "Casa Romana",
+  "author": "Ввласенко",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Peristyle_of_Casa_Romana._Kos,_Greece.jpg",
+  "credit": "Photo: Ввласенко / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "pserimos": {
+  "file": "Pserimos_3.jpg",
+  "use": "Pserimos",
+  "author": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pserimos_3.jpg",
+  "credit": "Photo: kallerna / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "food_octopus": {
+  "file": "Grilled_octopus_-_Other_Mama_-_March_2019_02.jpg",
+  "use": "Grilled octopus",
+  "author": "T.Tseng",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_octopus_-_Other_Mama_-_March_2019_02.jpg",
+  "credit": "Photo: T.Tseng / Wikimedia Commons, CC BY 2.0"
+ },
+ "food_meze": {
+  "file": "Flickr_-_cyclonebill_-_Græsk_salat.jpg",
+  "use": "Greek salad and meze",
+  "author": "cyclonebill",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
+  "credit": "Photo: cyclonebill / Wikimedia Commons, CC BY-SA 2.0"
+ },
+ "food_salad": {
+  "file": "Horiatiki_salad.jpg",
+  "use": "Greek salad",
+  "author": "Scudsvlad",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Horiatiki_salad.jpg",
+  "credit": "Photo: Scudsvlad / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "food_souvlaki": {
+  "file": "ΣΟΥΒΛΑΚΙΑ_ΜΕ_ΨΩΜΙ.jpg",
+  "use": "Souvlaki",
+  "author": "Volk Number One",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%CE%A3%CE%9F%CE%A5%CE%92%CE%9B%CE%91%CE%9A%CE%99%CE%91_%CE%9C%CE%95_%CE%A8%CE%A9%CE%9C%CE%99.jpg",
+  "credit": "Photo: Volk Number One / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "food_sushi": {
+  "file": "Sushi_platter,_Nikko,_Japan.jpg",
+  "use": "Sushi",
+  "author": "Joli Rumi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sushi_platter,_Nikko,_Japan.jpg",
+  "credit": "Photo: Joli Rumi / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "food_pizza": {
+  "file": "Wood_Oven_Pizza.jpg",
+  "use": "Wood-fired pizza",
+  "author": "https://oakwoodfirepizza.com/",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wood_Oven_Pizza.jpg",
+  "credit": "Photo: https://oakwoodfirepizza.com/ / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "hotel_pool": {
+  "file": "Kalyves_-_Sunrise_Suites_Hotel_pool_and_reception_-_Aug_2026.jpg",
+  "use": "Hotel pool (illustrative)",
+  "author": "Dominic Nelson",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kalyves_-_Sunrise_Suites_Hotel_pool_and_reception_-_Aug_2026.jpg",
+  "credit": "Photo: Dominic Nelson / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "kite": {
+  "file": "Cape_Verde_Sal_kitesurfing.jpg",
+  "use": "Kitesurfing",
+  "author": "Cayambe",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Verde_Sal_kitesurfing.jpg",
+  "credit": "Photo: Cayambe / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "cocktail": {
+  "file": "Refreshing_cocktail_served_in_a_glass_with_a_slice_of_citrus_and_ice_on_a_vibrant_bar_background.jpg",
+  "use": "Cocktails (illustrative)",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Refreshing_cocktail_served_in_a_glass_with_a_slice_of_citrus_and_ice_on_a_vibrant_bar_background.jpg",
+  "credit": "Photo: Shixart1985 / Wikimedia Commons, CC BY 2.0"
+ },
+ "bodrum": {
+  "file": "Bodrum_Castle_(2017).jpg",
+  "use": "Bodrum castle and harbour",
+  "author": "Serhio Magpie",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bodrum_Castle_(2017).jpg",
+  "credit": "Photo: Serhio Magpie / Wikimedia Commons, CC BY 4.0"
+ },
+ "museum": {
+  "file": "Kos_museum_mos01.JPG",
+  "use": "Mosaic, Archaeological Museum of Kos",
+  "author": "Tedmek",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos_museum_mos01.JPG",
+  "credit": "Photo: Tedmek / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "plaka": {
+  "file": "Kos-Plakas_Forest_(Dásos_Plákas)-peacock-102ASD.jpg",
+  "use": "Plaka forest peacock",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Plakas_Forest_(D%C3%A1sos_Pl%C3%A1kas)-peacock-102ASD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "market": {
+  "file": "Kos-Market_hall_(Dimotikí_Agorá)-02ASD.jpg",
+  "use": "Kos Town market hall",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Market_hall_(Dimotik%C3%AD_Agor%C3%A1)-02ASD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "food_fish": {
+  "file": "Fish_meal_in_Therma.jpg",
+  "use": "Fish lunch in a taverna",
+  "author": "adamansel52",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_meal_in_Therma.jpg",
+  "credit": "Photo: adamansel52 / Wikimedia Commons, CC BY 2.0"
+ },
+ "beachclub": {
+  "file": "Hotel_Simeon._Pool_^_Bar_-_panoramio.jpg",
+  "use": "Pool bar (illustrative)",
+  "author": "Andrew Zorin",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hotel_Simeon._Pool_%5E_Bar_-_panoramio.jpg",
+  "credit": "Photo: Andrew Zorin / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "food_breakfast": {
+  "file": "Eggplant_salad.JPG",
+  "use": "Bread and spread (illustrative)",
+  "author": "Badseed",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eggplant_salad.JPG",
+  "credit": "Photo: Badseed / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "hotel_room": {
+  "file": "Panoramic_view_from_hotel_room_in_Rhodes_island,_Trianta,_Greece.jpeg",
+  "use": "Sea-view resort pool (illustrative)",
+  "author": "Pittigrilli",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_from_hotel_room_in_Rhodes_island,_Trianta,_Greece.jpeg",
+  "credit": "Photo: Pittigrilli / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "psalidi": {
+  "file": "Kos-Psalidi_Beach-military_watchtower_to_Turkey-01ASD.jpg",
+  "use": "Psalidi coast",
+  "author": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kos-Psalidi_Beach-military_watchtower_to_Turkey-01ASD.jpg",
+  "credit": "Photo: Asurnipal / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ "scooter": {
+  "file": "GRC_—_Region_Ionische_Inseln_—_Regionalbezirk_Kerkyra_—_Agios_Gordios_(two_methods_to_park_a_motorcycle_on_a_slope)_Mattes_2021.jpg",
+  "use": "Scooters on a Greek island seafront",
+  "author": "Mateus2019",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GRC_%E2%80%94_Region_Ionische_Inseln_%E2%80%94_Regionalbezirk_Kerkyra_%E2%80%94_Agios_Gordios_(two_methods_to_park_a_motorcycle_on_a_slope)_Mattes_2021.jpg",
+  "credit": "Photo: Mateus2019 / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "car": {
+  "file": "Fiat_Panda,_Greece,_23_July_2016.jpg",
+  "use": "Small rental car by the harbour (illustrative)",
+  "author": "JanClaus",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fiat_Panda,_Greece,_23_July_2016.jpg",
+  "credit": "Photo: JanClaus / Wikimedia Commons, CC0"
+ },
+ "honey": {
+  "file": "Market_Aix-en-Provence_20100828_Calisson-Honey.jpg",
+  "use": "Honey and local products (illustrative)",
+  "author": "Georges Seguin (Okki)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Market_Aix-en-Provence_20100828_Calisson-Honey.jpg",
+  "credit": "Photo: Georges Seguin (Okki) / Wikimedia Commons, CC BY-SA 3.0"
+ },
+ "sailing": {
+  "file": "Boats_sailing_near_Blue_Caves_of_Paxi.jpg",
+  "use": "Boats in a turquoise cove (illustrative)",
+  "author": "Annatsach",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boats_sailing_near_Blue_Caves_of_Paxi.jpg",
+  "credit": "Photo: Annatsach / Wikimedia Commons, CC BY-SA 4.0"
+ }
+}
