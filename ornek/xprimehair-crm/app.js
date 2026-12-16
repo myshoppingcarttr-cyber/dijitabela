@@ -117,7 +117,7 @@
 
   XP.go = (v, arg) => {
     if (!XP.can(v)) { XP.toast('Yetki yok', 'Bu modül rolünüz için kapalı. Yetkiler: Ekip & Yetkiler.', '🔒'); return; }
-    XP.view = v; XP.arg = arg;
+    XP.view = v; XP.arg = arg; $('#view').dataset.v = v;
     if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
     $('#pgTitle').textContent = XP.title(v);
     $('#pgCrumb').textContent = (XP.branch === 'all' ? 'Tüm şubeler' : XP.branchName(XP.branch) + ' şubesi') + ' · ' + new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
