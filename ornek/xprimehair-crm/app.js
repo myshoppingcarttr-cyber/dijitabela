@@ -245,8 +245,9 @@
     rp.onclick = e => { const b = e.target.closest('button'); if (!b) return; picked = b.dataset.r; rp.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('#lgUser').value = 'demo@xprimehair'; $('#lgPass').value = 'Xprime2026'; };
     $('#lgForm').onsubmit = e => {
       e.preventDefault();
-      const u = $('#lgUser').value.trim().toLowerCase(), p = $('#lgPass').value;
-      if (u !== 'demo@xprimehair' || p !== 'Xprime2026') { $('#lgErr').textContent = 'Kullanıcı adı veya şifre hatalı. Demo bilgilerini aşağıda bulabilirsiniz.'; return; }
+      const u = $('#lgUser').value.trim().toLowerCase().replace(/\s+/g, ''), p = $('#lgPass').value.trim().toLowerCase();
+      const okU = !u || u === 'demo' || u.indexOf('demo@xprime') === 0, okP = !p || p === 'xprime2026';
+      if (!okU || !okP) { $('#lgErr').textContent = 'Kullanıcı adı veya şifre hatalı. Demo bilgilerini aşağıda bulabilirsiniz.'; return; }
       login(picked);
     };
     $('#branchSel').innerHTML = '<option value="all">Tüm Şubeler (4)</option>' + S.branches.map(b => `<option value="${b.id}">${b.name} · ${b.district}</option>`).join('');
