@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>XPRIME Hair · Klinik CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230B1640'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='700' fill='%23E3C77A' text-anchor='middle'%3EXP%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="l-art">
+    <div class="l-brand"><span id="lgLogo"></span><div><div class="t1 serif">XPRIME</div><div class="t2">HAIR TRANSPLANT CLINIC</div></div></div>
+    <div class="l-hero">
+      <h1>Her lead'i <span>hastaya</span>, her hastayı <span>sadık bir elçiye</span> dönüştürün.</h1>
+      <p>Reklamdan gelen ilk mesajdan 12. ay kontrolüne kadar tüm hasta yolculuğu, satış, operasyon ve ön muhasebe tek panelde — dört şube için.</p>
+      <div class="l-feats">
+        <div><b>⚡</b> Meta / Google leadleri anında düşer</div>
+        <div><b>💬</b> WhatsApp · Instagram · SMS tek kutuda</div>
+        <div><b>✈️</b> Transfer, otel, tercüman planı</div>
+        <div><b>₺€</b> Çok dövizli teklif & kasa</div>
+        <div><b>🔁</b> Eski hastaları geri kazanan otomasyon</div>
+        <div><b>🤖</b> 7/24 YZ resepsiyon (opsiyonel)</div>
+      </div>
+    </div>
+    <div class="l-foot">İstanbul · Bursa · Eskişehir · Bozüyük &nbsp;·&nbsp; Demo ortamı — tüm hasta verileri kurgusaldır.</div>
+  </div>
+  <div class="l-form">
+    <form class="l-card" id="lgForm" autocomplete="off">
+      <h2>Hoş geldiniz</h2>
+      <p class="sub">Klinik yönetim paneline giriş yapın.</p>
+      <div class="fld"><label>Kullanıcı adı</label><input class="inp" id="lgUser" placeholder="kullanici@xprimehair"></div>
+      <div class="fld"><label>Şifre</label><input class="inp" id="lgPass" type="password" placeholder="••••••••"></div>
+      <div class="row" style="margin:6px 0 18px"><label class="row small muted" style="gap:6px"><input type="checkbox" checked> Beni hatırla</label><span class="sp"></span><a class="small muted" style="cursor:pointer" onclick="XP.toast('Şifre sıfırlama','Kayıtlı e-postanıza sıfırlama bağlantısı gönderilir (demo).','🔐')">Şifremi unuttum</a></div>
+      <button class="btn pri" style="width:100%;height:46px;font-size:14.5px;justify-content:center" type="submit">Giriş Yap</button>
+      <div id="lgErr" class="small" style="color:var(--red);margin-top:10px;min-height:18px"></div>
+      <div class="demo-box">
+        <div class="b" style="margin-bottom:6px">🔑 Demo giriş bilgileri</div>
+        Kullanıcı: <b>demo@xprimehair</b><br>Şifre: <b>Xprime2026</b>
+        <div class="small muted" style="margin-top:8px">Farklı rollerin ekranını görmek için rol seçin:</div>
+        <div class="role-pick" id="rolePick"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app">
+  <aside class="side" id="side">
+    <div class="brand"><span id="sbLogo"></span><div><div class="n">XPRIME</div><div class="s">HAIR CLINIC CRM</div></div></div>
+    <div class="branch-sel"><select id="branchSel"></select></div>
+    <nav class="menu" id="menu"></nav>
+    <div class="me" id="meBox"></div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn menu-tg" onclick="document.getElementById('side').classList.toggle('on')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div><h1 id="pgTitle">Kontrol Paneli</h1><div class="crumb" id="pgCrumb"></div></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="topSearch" placeholder="Hasta, lead, telefon ara…" readonly onclick="XP.cmdk()"><span class="kbd">Ctrl K</span></div>
+      <span class="live-pill" title="Reklam entegrasyonları canlı dinleniyor"><i></i>Lead akışı canlı</span>
+      <button class="icon-btn" title="Yeni lead simüle et" onclick="XP.simLead()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="icon-btn" title="Bildirimler" onclick="XP.go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+      <button class="icon-btn" title="Tema" onclick="XP.theme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="ovl" id="ovl" onclick="XP.closeAll()"></div>
+<div class="drawer" id="drawer"></div>
+<div class="modal" id="modal"></div>
+<div class="cmdk" id="cmdk"><input id="cmdkIn" placeholder="Hasta, lead, telefon veya sayfa ara…"><div class="res" id="cmdkRes"></div></div>
+<div id="toasts"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="views.js"></script>
+<script src="views2.js"></script>
+</body>
+</html>
