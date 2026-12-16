@@ -38,7 +38,7 @@
     const hr = new Date().getHours(), greet = hr < 12 ? 'Günaydın' : hr < 18 ? 'İyi günler' : 'İyi akşamlar';
     const fn = XP.user.name.startsWith('Dr') ? XP.user.name.split(' ').slice(0, 2).join(' ') + ' Bey' : XP.user.name.split(' ')[0] + ' Bey';
     el.innerHTML = `
-    <div class="hero"><div class="hi"><small>XPRIME Hair · ${XP.role}</small><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · ${XP.branch === 'all' ? '4 şube' : XP.branchName(XP.branch) + ' şubesi'} için günün özeti</p></div>
+    <div class="hero"><div class="hi"><small>XPRIME Hair · ${XP.role}</small><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · klinik için günün özeti</p></div>
       <div class="hs"><div><b>${newToday}</b><span>yeni lead</span></div><div><b>${opsToday.length}</b><span>operasyon</span></div><div><b>${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length}</b><span>randevu</span></div><div><b>${S.leads.filter(l => l.stage === 'offer').length}</b><span>açık teklif</span></div></div></div>
     <div class="grid g4">
       <div class="card kpi gold"><div class="lb"><span class="ki">${XP.ic('lead', 17)}</span>Bugün gelen lead</div><div class="vl">${newToday}</div><div class="tr"><b class="up" style="color:#7EE2A8">▲ %18</b> dünün aynı saatine göre</div>${XP.chart.spark([4, 7, 5, 9, 8, 11, 9, 13, newToday + 6], '#E3C77A')}</div>
@@ -147,9 +147,9 @@
       <div class="fld"><label>Ad Soyad</label><input class="inp" id="nlName" value="Hasan Güneş"></div>
       <div class="fld"><label>Telefon</label><input class="inp" id="nlPhone" value="+90 535 412 88 19"></div>
       <div class="fld"><label>Kaynak</label><select class="inp" id="nlSrc">${S.sources.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
-      <div class="fld"><label>Şube</label><select class="inp" id="nlBr">${S.branches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select></div>
+      <div class="fld" style="display:none"><label>Şube</label><select class="inp" id="nlBr">${S.branches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select></div>
       <div class="fld"><label>İlgilendiği işlem</label><select class="inp" id="nlPkg">${S.packages.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
-      <div class="fld"><label>Atama</label><select class="inp" id="nlOwner"><option value="auto">Otomatik (dil + şube + yük dengesi)</option>${S.users.filter(u => u.role === 'Satış Temsilcisi').map(u => `<option value="${u.id}">${u.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>Atama</label><select class="inp" id="nlOwner"><option value="auto">Otomatik (dil + yük dengesi)</option>${S.users.filter(u => u.role === 'Satış Temsilcisi').map(u => `<option value="${u.id}">${u.name}</option>`).join('')}</select></div>
     </div><label class="row small" style="margin-top:6px;gap:8px"><input type="checkbox" checked> KVKK aydınlatma metni onaylandı</label><label class="row small" style="margin-top:6px;gap:8px"><input type="checkbox" checked> Ticari ileti izni (İYS'ye gönderilecek)</label></div>
     <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button><button class="btn pri" onclick="XP.saveNewLead()">Kaydet & karşılama mesajı gönder</button></div>`);
   XP.saveNewLead = () => {
@@ -164,7 +164,7 @@
   XP.importModal = () => XP.modal(`<div class="mh"><h3>Excel / CSV'den içe aktar</h3><span class="sp"></span><button class="btn ghost" onclick="XP.closeModal()">✕</button></div><div class="mb">
     <div style="border:2px dashed var(--line);border-radius:14px;padding:30px;text-align:center"><div style="font-size:34px">📄</div><b>eski-hastalar-2024.xlsx</b><div class="small muted">1.284 satır · 9 sütun algılandı</div></div>
     <table class="tb" style="margin-top:14px"><thead><tr><th>Excel sütunu</th><th>CRM alanı</th><th>Durum</th></tr></thead><tbody>
-    ${[['Ad Soyad', 'Ad Soyad'], ['Cep Tel', 'Telefon (otomatik +90)'], ['Ekim Tarihi', 'Operasyon tarihi'], ['Greft', 'Greft sayısı'], ['Ücret', 'Toplam tutar'], ['Şube', 'Şube']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="chip g">✓ eşlendi</span></td></tr>`).join('')}
+    ${[['Ad Soyad', 'Ad Soyad'], ['Cep Tel', 'Telefon (otomatik +90)'], ['Ekim Tarihi', 'Operasyon tarihi'], ['Greft', 'Greft sayısı'], ['Ücret', 'Toplam tutar'], ['Doktor', 'Doktor']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="chip g">✓ eşlendi</span></td></tr>`).join('')}
     <tr><td>Telefon (tekrar)</td><td>—</td><td><span class="chip o">37 mükerrer kayıt birleştirilecek</span></td></tr></tbody></table>
     <div class="note" style="margin-top:12px">💡 Eski hasta listeniz tek seferde hasta kartlarına aktarılır; mükerrer numaralar birleştirilir.</div></div>
     <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button><button class="btn pri" onclick="XP.closeModal();XP.toast('İçe aktarım tamamlandı','1.247 kişi eklendi · 37 mükerrer birleştirildi','⇪')">İçe aktar</button></div>`);
@@ -179,7 +179,7 @@
     const tabs = [['ozet', 'Özet'], ['analiz', 'Saç Analizi & Greft'], ['mesaj', 'Mesajlar'], ['teklif', 'Teklif & Ödeme'], ['postop', 'Post-op Takip'], ['belge', 'Fotoğraf & Onam'], ['akt', 'Aktivite']];
     XP.drawer(`<div class="dh" style="position:relative"><button class="x" onclick="XP.closeAll()">✕</button>
       <div class="row" style="gap:14px">${XP.av(l.name, 'lg')}<div><div class="row" style="gap:8px"><h2 style="margin:0;font-size:21px">${e(l.name)}</h2><span class="flag" style="font-size:20px">${XP.flag(l.country)}</span><span class="score" style="background:var(--gold);color:var(--navy-900)" title="Lead skoru">★ ${l.score}</span></div>
-      <div style="color:#C0C7E6;font-size:12.5px;margin-top:4px">${l.id}${p ? ' · ' + p.id : ''} · ${l.countryName} · ${l.lang} · ${l.age} yaş · ${XP.branchName(l.branch)} şubesi</div>
+      <div style="color:#C0C7E6;font-size:12.5px;margin-top:4px">${l.id}${p ? ' · ' + p.id : ''} · ${l.countryName} · ${l.lang} · ${l.age} yaş</div>
       <div class="row wrap" style="margin-top:10px;gap:6px">${XP.stageChip(l.stage)}${XP.srcChip(l.source)}${l.tags.map(t => `<span class="chip y">${e(t)}</span>`).join('')}${l.kvkk ? '<span class="chip g">KVKK ✓</span>' : '<span class="chip r">KVKK onayı yok</span>'}${l.iys ? '<span class="chip g">İYS ✓</span>' : ''}</div></div></div>
       <div class="row wrap" style="margin-top:16px;gap:8px">
         <button class="btn sm wa" onclick="XP.openLead('${l.id}','mesaj')">WhatsApp</button>
@@ -251,7 +251,7 @@
     if (l.lang === 'DE') return `Hallo ${l.name.split(' ')[0]}! Für ca. ${l.grafts} Grafts liegt unser Safir-FUE-Paket bei ${XP.money(l.value, l.cur)} — inkl. 3 Nächte 5★-Hotel, VIP-Transfer und Nachsorge-Set. Senden Sie uns 3 Fotos für eine genaue Analyse?`;
     if (l.lang === 'AR') return `أهلاً ${l.name.split(' ')[0]}! باقة DHI تبدأ من ${XP.money(l.value, l.cur)} وتشمل الفندق 5 نجوم والنقل VIP. أرسل لنا 3 صور لتحليل مجاني.`;
     if (l.lang === 'EN') return `Hi ${l.name.split(' ')[0]}! For around ${l.grafts} grafts our Sapphire FUE package is ${XP.money(l.value, l.cur)}, incl. 3 nights 5★ hotel, VIP transfers and aftercare kit. Could you send 3 photos for an exact plan?`;
-    return `Merhaba ${l.name.split(' ')[0]} Bey, ücretsiz analiz için ${XP.branchName(l.branch)} şubemizde Cumartesi 11:00 veya 14:00 uygun. Hangisini ayıralım? Ön, tepe ve arka bölgeden 3 fotoğraf gönderirseniz doktorumuz önceden inceleyebilir.`;
+    return `Merhaba ${l.name.split(' ')[0]} Bey, ücretsiz analiz için kliniğimizde Cumartesi 11:00 veya 14:00 uygun. Hangisini ayıralım? Ön, tepe ve arka bölgeden 3 fotoğraf gönderirseniz doktorumuz önceden inceleyebilir.`;
   }
   XP.sendMsg = id => {
     const l = S.leads.find(x => x.id === id); const v = document.getElementById('cmpIn').value.trim(); if (!v) return;
@@ -328,7 +328,7 @@
     const l = S.leads.find(x => x.id === id);
     XP.modal(`<div class="mh"><h3>Randevu ver · ${e(l.name)}</h3><span class="sp"></span><button class="btn ghost" onclick="XP.closeModal()">✕</button></div><div class="mb"><div class="grid g2" style="gap:12px">
       <div class="fld"><label>Tür</label><select class="inp" id="apT"><option>Ücretsiz Analiz</option><option>Online Görüşme</option><option>Operasyon</option><option>Kontrol</option><option>PRP Seansı</option></select></div>
-      <div class="fld"><label>Şube</label><select class="inp" id="apB">${S.branches.map(b => `<option value="${b.id}" ${b.id === l.branch ? 'selected' : ''}>${b.name}</option>`).join('')}</select></div>
+      <div class="fld" style="display:none"><label>Şube</label><select class="inp" id="apB">${S.branches.map(b => `<option value="${b.id}" ${b.id === l.branch ? 'selected' : ''}>${b.name}</option>`).join('')}</select></div>
       <div class="fld"><label>Gün</label><select class="inp" id="apD">${[1, 2, 3, 4, 5].map(i => `<option value="${i}">${new Date(Date.now() + i * DAY).toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'short' })}</option>`).join('')}</select></div>
       <div class="fld"><label>Saat</label><select class="inp" id="apH"><option value="11">11:00 (uygun)</option><option value="14">14:00 (uygun)</option><option value="16">16:00 (uygun)</option></select></div></div>
       <div class="note">📲 Onay mesajı hastaya hemen, hatırlatma 24 saat ve 2 saat önce WhatsApp/SMS ile otomatik gider.</div></div>
@@ -390,7 +390,7 @@
     const A = S.appts.filter(a => a.branch === calBr);
     const cls = t => t === 'Operasyon' ? 'op' : t === 'Kontrol' ? 'ctrl' : t === 'PRP Seansı' ? 'prp' : 'cons';
     el.innerHTML = `<div class="row wrap" style="margin-bottom:14px;gap:10px">
-      <div class="seg">${S.branches.map(b => `<button class="${calBr === b.id ? 'on' : ''}" onclick="XP.calBr('${b.id}')">${b.name}</button>`).join('')}</div>
+      ${S.branches.length > 1 ? `<div class="seg">${S.branches.map(b => `<button class="${calBr === b.id ? 'on' : ''}" onclick="XP.calBr('${b.id}')">${b.name}</button>`).join('')}</div>` : ''}
       <button class="btn sm" onclick="XP.calOff(-6)">‹</button><button class="btn sm" onclick="XP.calOff(0,1)">Bugün</button><button class="btn sm" onclick="XP.calOff(6)">›</button>
       <b>${days[0].dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })} – ${days[5].dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}</b>
       <span class="sp"></span><div class="legend"><span><i style="background:var(--gold)"></i>Operasyon</span><span><i style="background:var(--blue)"></i>Analiz/Görüşme</span><span><i style="background:var(--green)"></i>Kontrol</span><span><i style="background:var(--purple)"></i>PRP</span></div>

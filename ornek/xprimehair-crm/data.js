@@ -61,7 +61,7 @@
     { id: 'c5', source: 'google', name: 'Search · hair transplant turkey', market: 'INT', status: 'Aktif', spend: 3940, cur: 'EUR' },
     { id: 'c6', source: 'tiktok', name: 'TikTok · Önce/Sonra Reels', market: 'INT', status: 'Aktif', spend: 1290, cur: 'EUR' },
     { id: 'c7', source: 'meta', name: 'GCC · زراعة الشعر', market: 'AR', status: 'Duraklatıldı', spend: 2100, cur: 'EUR' },
-    { id: 'c8', source: 'google', name: 'Arama · sakal ekimi eskişehir', market: 'TR', status: 'Aktif', spend: 640, cur: 'EUR' }
+    { id: 'c8', source: 'google', name: 'Arama · sakal ekimi', market: 'TR', status: 'Aktif', spend: 640, cur: 'EUR' }
   ];
   const campFor = (src, cc) => {
     const list = campaigns.filter(c => c.source === src);
@@ -221,7 +221,7 @@
   const threads = [
     { id: 'm1', channel: 'whatsapp', name: 'Lukas Hoffmann', lang: 'DE', unread: 2, lead: 'L2001', msgs: [['in', 'Hallo! Ich habe Ihre Anzeige gesehen. Was kostet eine Haartransplantation mit 3000 Grafts?', -9], ['in', 'Ist das Hotel inklusive?', -8]] },
     { id: 'm2', channel: 'instagram', name: 'Abdullah Al-Harbi', lang: 'AR', unread: 1, lead: 'L2002', msgs: [['in', 'السلام عليكم، كم سعر زراعة الشعر بتقنية DHI؟', -18]] },
-    { id: 'm3', channel: 'whatsapp', name: 'Serkan Yıldız', lang: 'TR', unread: 1, lead: 'L2003', msgs: [['in', 'Merhaba, Eskişehir şubenizde ücretsiz analiz için cumartesi uygun mu?', -40]] },
+    { id: 'm3', channel: 'whatsapp', name: 'Serkan Yıldız', lang: 'TR', unread: 1, lead: 'L2003', msgs: [['in', 'Merhaba, kliniğinizde ücretsiz analiz için cumartesi uygun mu?', -40]] },
     { id: 'm4', channel: 'messenger', name: 'James Walker', lang: 'EN', unread: 0, msgs: [['in', 'Hi, do you offer payment in installments?', -190], ['out', 'Hi James! Yes — you can pay a 200 € deposit now and the rest on the operation day. Would you like a quick video call with our doctor?', -175], ['in', 'Sounds good, tomorrow 6pm UK time?', -160]] },
     { id: 'm5', channel: 'sms', name: 'Mehmet Kara', lang: 'TR', unread: 0, msgs: [['out', 'Sayın Mehmet Bey, yarın 10:00 kontrol randevunuzu hatırlatırız. XPRIME Hair', -300], ['in', 'Teşekkürler geleceğim', -280]] },
     { id: 'm6', channel: 'whatsapp', name: 'Oliver Taylor', lang: 'EN', unread: 0, msgs: [['out', 'Hi Oliver, it has been 6 months since your operation 🎉 Could you send us 3 photos (front, top, crown) so Dr. Kerem can review your progress?', -1500], ['in', '[3 fotoğraf]', -1400], ['in', 'Really happy with the result so far!', -1399]] },
@@ -325,6 +325,14 @@
     { id: 'm-ai', name: 'YZ Çağrı Merkezi & Resepsiyon', core: false, ai: true }, { id: 'm-aiassist', name: 'YZ Satış Asistanı (yanıt önerisi, skor)', core: false, ai: true }, { id: 'm-portal', name: 'Hasta Mobil Portalı', core: false }
   ];
 
+  // ---- TEK KLİNİK + KÜÇÜK EKİP (Ahmet Bey: 1 şube, yeni başlıyoruz) ----
+  const OWN = { u5: 'u4', u9: 'u6', u3: 'u2', u7: 'u4', u8: 'u1' };
+  branches.splice(0, branches.length, { id: 'ist', name: 'XPRIME Klinik', short: 'XP', district: 'Merkez', rooms: 3 });
+  users.forEach(u => { if (OWN[u.id]) u.role = 'Pasif'; if (u.branch !== 'all') u.branch = 'ist'; });
+  const fixO = o => { if (o.owner && OWN[o.owner]) o.owner = OWN[o.owner]; if (o.doctor && OWN[o.doctor]) o.doctor = OWN[o.doctor]; if (o.branch && o.branch !== 'all') o.branch = 'ist'; };
+  for (let k = appts.length - 1; k >= 0; k--) if (appts[k].branch !== 'ist') appts.splice(k, 1);
+  [leads, patients, appts, tx, transfers].forEach(arr => arr.forEach(fixO));
+  leads.forEach(l => (l.notes || []).forEach(n => { if (OWN[n.by]) n.by = OWN[n.by]; }));
   window.XP_SEED = { branches, users, countries, sources, campaigns, stages, packages, addons, fx, leads, patients, appts, transfers, threads, tx, stock, aiCalls, automations, templates, segments, integrations, modules, postopPlan };
   window.XP_UTIL = { rnd, pick, ri, DAY, now, today0, mkPhone, countries };
 })();

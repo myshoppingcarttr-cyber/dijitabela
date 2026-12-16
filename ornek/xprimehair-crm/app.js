@@ -4,7 +4,7 @@
   const S = JSON.parse(JSON.stringify(window.XP_SEED, (k, v) => typeof v === 'function' ? undefined : v));
   const segFilters = window.XP_SEED.segments.map(s => s.filter);
   const U = window.XP_UTIL;
-  const KEY = 'xp-crm-paket-v2';
+  const KEY = 'xp-crm-paket-v3';
   const XP = window.XP = { S, U, view: 'dashboard', branch: 'all', user: null, role: null, views: {} };
 
   // ---------- kalıcılık (demo) ----------
@@ -120,7 +120,7 @@
     XP.view = v; XP.arg = arg; $('#view').dataset.v = v;
     if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
     $('#pgTitle').textContent = XP.title(v);
-    $('#pgCrumb').textContent = (XP.branch === 'all' ? 'Tüm şubeler' : XP.branchName(XP.branch) + ' şubesi') + ' · ' + new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('#pgCrumb').textContent = 'XPRIME Hair Klinik' + ' · ' + new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
     renderMenu();
     const fn = XP.views[v];
     $('#view').innerHTML = '';
@@ -213,9 +213,9 @@
   const simPool = [
     { name: 'Jonas Becker', country: 'DE', countryName: 'Almanya', lang: 'DE', source: 'meta', campaign: 'c1', cur: 'EUR', owner: 'u4', q: 'Wie viele Grafts brauche ich?' },
     { name: 'Callum Evans', country: 'GB', countryName: 'İngiltere', lang: 'EN', source: 'google', campaign: 'c5', cur: 'GBP', owner: 'u4', q: 'Price for 4000 grafts incl. hotel?' },
-    { name: 'Volkan Aksoy', country: 'TR', countryName: 'Türkiye', lang: 'TR', source: 'meta', campaign: 'c3', cur: 'TRY', owner: 'u6', q: 'Eskişehir şubesinde ücretsiz analiz' },
-    { name: 'Khalid Al-Otaibi', country: 'SA', countryName: 'S. Arabistan', lang: 'AR', source: 'tiktok', campaign: 'c6', cur: 'USD', owner: 'u5', q: 'كم السعر؟' },
-    { name: 'Onur Polat', country: 'TR', countryName: 'Türkiye', lang: 'TR', source: 'google', campaign: 'c8', cur: 'TRY', owner: 'u9', q: 'Sakal ekimi fiyatı' }
+    { name: 'Volkan Aksoy', country: 'TR', countryName: 'Türkiye', lang: 'TR', source: 'meta', campaign: 'c3', cur: 'TRY', owner: 'u6', q: 'Ücretsiz analiz randevusu almak istiyorum' },
+    { name: 'Khalid Al-Otaibi', country: 'SA', countryName: 'S. Arabistan', lang: 'AR', source: 'tiktok', campaign: 'c6', cur: 'USD', owner: 'u4', q: 'كم السعر؟' },
+    { name: 'Onur Polat', country: 'TR', countryName: 'Türkiye', lang: 'TR', source: 'google', campaign: 'c8', cur: 'TRY', owner: 'u6', q: 'Sakal ekimi fiyatı' }
   ];
   let simI = 0;
   XP.simLead = (srcOverride) => {
@@ -246,7 +246,7 @@
       if (!okU || !okP) { $('#lgErr').textContent = 'Kullanıcı adı veya şifre hatalı. Demo bilgilerini aşağıda bulabilirsiniz.'; return; }
       login(picked);
     };
-    $('#branchSel').innerHTML = '<option value="all">Tüm Şubeler (4)</option>' + S.branches.map(b => `<option value="${b.id}">${b.name} · ${b.district}</option>`).join('');
+    $('#branchSel').innerHTML = '<option value="all">Tüm Şubeler</option>' + S.branches.map(b => `<option value="${b.id}">${b.name} · ${b.district}</option>`).join(''); if (S.branches.length < 2) $('#branchSel').parentNode.style.display = 'none';
     $('#branchSel').onchange = e => { XP.branch = e.target.value; XP.refresh(); };
     const sess = localStorage.getItem('xp-session');
     if (sess && XP.ROLES[sess]) login(sess, true);
