@@ -48,7 +48,7 @@
     </div>
 
     <div class="grid g21" style="margin-top:18px">
-      <div class="card"><div class="hd"><h3>Aylık ciro · 12 ay</h3><div class="r legend"><span><i style="background:#C9A24B"></i>Bu yıl</span><span><i style="background:#2A3F9E"></i>Geçen yıl</span></div></div>
+      <div class="card"><div class="hd"><h3>Aylık ciro · 12 ay</h3><div class="r legend"><span><i style="background:#E3C77A"></i>Bu yıl</span><span><i style="background:#6C8CFF"></i>Geçen yıl</span></div></div>
         <div class="bd">${XP.chart.area([{ data: revS }, { data: revS.map((v, i) => Math.round(v * (0.62 + 0.05 * Math.cos(i)))) }], months, { h: 250 })}</div></div>
       <div class="card"><div class="hd"><h3>📌 Bugün yapılacaklar</h3><span class="r small muted">otomatik hatırlatma listesi</span></div><div class="bd" style="padding-top:6px">
         ${insight('🔥', '#E5484D', `${waiting.length || 3} sıcak lead cevap bekliyor`, `En eskisi ${waiting.length ? XP.ago(waiting[waiting.length - 1].created) : '41 dk önce'} düştü. İlk 15 dakikada dönülen lead'lerde satış 3,4 kat.`, `XP.go('leads')`, 'Lead\'lere git')}

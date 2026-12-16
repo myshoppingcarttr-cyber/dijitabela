@@ -164,7 +164,7 @@
 
   // ---------- grafikler (bağımlılıksız SVG) ----------
   XP.chart = {
-    area(series, labels, { h = 220, colors = ['#C9A24B', '#2A3F9E'], fmt = XP.kfmt } = {}) {
+    area(series, labels, { h = 220, colors = ['#E3C77A', '#6C8CFF'], fmt = XP.kfmt } = {}) {
       const W = 640, H = h, pl = 46, pr = 12, pt = 14, pb = 26;
       const max = Math.max(...series.flatMap(s => s.data)) * 1.12 || 1;
       const x = i => pl + i * (W - pl - pr) / (labels.length - 1);
@@ -250,7 +250,7 @@
     $('#branchSel').onchange = e => { XP.branch = e.target.value; XP.refresh(); };
     const sess = localStorage.getItem('xp-session');
     if (sess && XP.ROLES[sess]) login(sess, true);
-    if (localStorage.getItem('xp-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    if (localStorage.getItem('xp-theme') !== 'light') document.documentElement.dataset.theme = 'dark'; else document.documentElement.dataset.theme = '';
   }
   function login(role, silent) {
     XP.role = role; XP.user = XP.userById(XP.ROLES[role].user);
@@ -263,6 +263,6 @@
     if (!silent) setTimeout(() => XP.toast('Hoş geldiniz, ' + XP.user.name.split(' ')[0] + (XP.user.name.startsWith('Dr') ? ' ' + XP.user.name.split(' ')[1] : '') + ' 👋', role === 'Yönetici' ? 'Günün özeti ve yapılacaklar listesi hazır.' : 'Rolünüze göre ekranlar hazırlandı.', '★'), 500);
   }
   XP.logout = () => { localStorage.removeItem('xp-session'); location.hash = ''; location.reload(); };
-  XP.theme = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('xp-theme', d.dataset.theme); };
+  XP.theme = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('xp-theme', d.dataset.theme || 'light'); };
   XP.boot = boot;
 })();

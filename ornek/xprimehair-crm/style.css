@@ -472,3 +472,87 @@ body:before{background:radial-gradient(1000px 520px at 100% 0%,rgba(201,162,75,.
 @media (max-width:1400px){.l-deco .fc{display:none}}
 @media (max-width:960px){#view[data-v=dashboard]{background:linear-gradient(180deg,#0E1C58 0,#0C1950 300px,transparent 300px) local no-repeat}}
 @media (max-width:560px){.kpi .vl{font-size:21px;margin-top:8px}.kpi{padding:14px}.kpi .lb{font-size:11.5px}.kpi .ki{width:28px;height:28px;border-radius:9px}.kpi .ki svg{width:14px;height:14px}}
+
+/* =========================================================
+   TEMA v4 · "Midnight Gold" — varsayılan koyu lüks tema
+   ========================================================= */
+[data-theme=dark]{
+  --bg:#050816;--card:#0B1230;--line:rgba(232,207,138,.12);--line-2:rgba(255,255,255,.06);--soft:rgba(255,255,255,.035);
+  --text:#F2F3FA;--muted:#8F99C4;--gold-dark:#E8CF8A;
+  --glass:linear-gradient(160deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.025) 45%,rgba(255,255,255,.015) 100%);
+  --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 50px -24px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+[data-theme=dark] body{background:#050816}
+[data-theme=dark] body:before{background:
+  radial-gradient(900px 520px at 95% -5%,rgba(232,207,138,.20),transparent 60%),
+  radial-gradient(800px 600px at 20% 110%,rgba(76,110,255,.16),transparent 60%),
+  radial-gradient(600px 400px at 45% 35%,rgba(120,80,255,.06),transparent 70%),
+  linear-gradient(180deg,#070B22,#04060F)}
+[data-theme=dark] body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(232,207,138,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(232,207,138,.035) 1px,transparent 1px);background-size:48px 48px;
+  mask:radial-gradient(1200px 700px at 70% 0%,#000,transparent 75%);-webkit-mask:radial-gradient(1200px 700px at 70% 0%,#000,transparent 75%)}
+/* çerçeve */
+[data-theme=dark] aside.side{background:linear-gradient(185deg,rgba(14,22,60,.92),rgba(5,8,22,.96));backdrop-filter:blur(18px);box-shadow:none}
+[data-theme=dark] header.top{background:rgba(6,10,28,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(232,207,138,.12)}
+[data-theme=dark] #view[data-v=dashboard]{background:none}
+/* kartlar: cam */
+[data-theme=dark] .card{background:var(--glass),rgba(11,18,48,.72);border:1px solid rgba(232,207,138,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+[data-theme=dark] .card:hover{border-color:rgba(232,207,138,.28)}
+[data-theme=dark] .kpi .vl{color:#fff}
+[data-theme=dark] .kpi:not(.gold):after{background:radial-gradient(circle,rgba(232,207,138,.16),transparent 65%)}
+[data-theme=dark] .kpi.gold{background:radial-gradient(300px 200px at 100% 0%,rgba(232,207,138,.45),transparent 70%),linear-gradient(140deg,#B88E36 0%,#7A5A1E 55%,#3D2C0C 100%);border:1px solid rgba(255,226,150,.45);box-shadow:0 20px 50px -18px rgba(201,162,75,.6)}
+[data-theme=dark] .kpi.gold .vl{background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 2px 20px rgba(255,220,140,.5)}
+[data-theme=dark] .kpi.gold .lb{color:#FFF3D1}[data-theme=dark] .kpi.gold .tr{color:#F6E7BC}
+[data-theme=dark] .kpi.gold .ki{background:rgba(255,255,255,.18);color:#fff}
+[data-theme=dark] .ki{background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:0 0 18px -4px color-mix(in srgb,var(--c) 70%,transparent)}
+[data-theme=dark] .hero,[data-theme=dark] #view[data-v=dashboard] .hero{background:radial-gradient(600px 300px at 100% 0%,rgba(232,207,138,.28),transparent 65%),radial-gradient(500px 300px at 0% 100%,rgba(76,110,255,.22),transparent 70%),linear-gradient(135deg,rgba(20,32,90,.85),rgba(9,14,40,.85));border:1px solid rgba(232,207,138,.25);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+[data-theme=dark] .hero h2{background:linear-gradient(90deg,#fff 0%,#F6E7BC 60%,#E8CF8A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=dark] .ins:hover{background:rgba(232,207,138,.06)}
+[data-theme=dark] svg path[stroke]{filter:drop-shadow(0 0 6px rgba(232,207,138,.35))}
+/* tablo, form, çip */
+[data-theme=dark] .tb th{background:rgba(232,207,138,.06);color:#D9BD74;border-bottom-color:rgba(232,207,138,.15)}
+[data-theme=dark] .tb td{border-bottom-color:rgba(255,255,255,.05)}
+[data-theme=dark] .tb tr.cl:hover td{background:rgba(232,207,138,.06)}
+[data-theme=dark] .inp,[data-theme=dark] select.inp{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:var(--text)}
+[data-theme=dark] .inp:focus{border-color:var(--gold)}
+[data-theme=dark] select option{background:#0B1230;color:#fff}
+[data-theme=dark] .btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:var(--text)}
+[data-theme=dark] .btn:hover{border-color:rgba(232,207,138,.5)}
+[data-theme=dark] .btn.gold{background:var(--goldgrad);color:#1A1405;border-color:transparent}
+[data-theme=dark] .btn.pri{background:var(--goldgrad);color:#1A1405;border-color:transparent;box-shadow:0 8px 22px -10px rgba(232,207,138,.8)}
+[data-theme=dark] .btn.wa{background:#25D366;color:#fff;border-color:#25D366}
+[data-theme=dark] .chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .chip.y{background:rgba(232,207,138,.12);border-color:rgba(232,207,138,.3);color:var(--ch)}
+[data-theme=dark] .chip.g{background:rgba(47,163,107,.16);color:#6BE0A4}
+[data-theme=dark] .chip.r{background:rgba(229,72,77,.16);color:#FF8A8D}
+[data-theme=dark] .chip.o{background:rgba(224,138,46,.16);color:#FFB56B}
+[data-theme=dark] .chip.b{background:rgba(108,140,255,.16);color:#9DB2FF}
+[data-theme=dark] .seg{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .seg button.on{background:var(--goldgrad);color:#1A1405}
+[data-theme=dark] .tabs{border-bottom-color:rgba(255,255,255,.08)}
+[data-theme=dark] .note{background:linear-gradient(135deg,rgba(232,207,138,.09),rgba(232,207,138,.02));color:#C7CDEA}
+[data-theme=dark] .bar{background:rgba(255,255,255,.07)}
+[data-theme=dark] .bar i{box-shadow:0 0 12px rgba(232,207,138,.5)}
+[data-theme=dark] .av{box-shadow:0 0 0 2px rgba(232,207,138,.35),0 4px 12px -2px rgba(0,0,0,.6)}
+[data-theme=dark] .score{background:linear-gradient(135deg,#E8CF8A,#B88E36);color:#1A1405}
+/* kanban */
+[data-theme=dark] .kcol{background:linear-gradient(180deg,color-mix(in srgb,var(--st) 16%,rgba(11,18,48,.8)),rgba(11,18,48,.55) 140px);border-color:color-mix(in srgb,var(--st) 30%,transparent);backdrop-filter:blur(10px)}
+[data-theme=dark] .kcol .ks{color:color-mix(in srgb,var(--st) 70%,#fff)}
+[data-theme=dark] .kcol .kh .c{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .lc{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#0D1538;border-color:rgba(255,255,255,.07);border-left:4px solid var(--st)}
+[data-theme=dark] .lc:hover{box-shadow:0 14px 30px -14px color-mix(in srgb,var(--st) 80%,transparent)}
+/* takvim / sohbet / drawer / modal */
+[data-theme=dark] .drawer{background:#070C22}
+[data-theme=dark] .modal{background:#0B1230;border:1px solid rgba(232,207,138,.18)}
+[data-theme=dark] .bub.in{background:#121B45;color:var(--text)}
+[data-theme=dark] .bub.out{background:linear-gradient(135deg,#1E6B48,#145238);color:#fff}
+[data-theme=dark] .msgs{background:rgba(0,0,0,.2)!important}
+[data-theme=dark] .cal .cell{border-color:rgba(255,255,255,.05)}
+[data-theme=dark] .pdf{color:#141A33}
+/* login */
+[data-theme=dark] #login .l-form{background:radial-gradient(700px 500px at 100% 0%,rgba(232,207,138,.14),transparent 60%),linear-gradient(180deg,#080D26,#04060F)}
+[data-theme=dark] .l-card{background:var(--glass),rgba(11,18,48,.8);border-color:rgba(232,207,138,.22);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+[data-theme=dark] .demo-box{background:rgba(232,207,138,.07)}
+[data-theme=dark] .role-pick button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+[data-theme=dark] .role-pick button.on{background:var(--goldgrad);color:#1A1405;border-color:transparent}
