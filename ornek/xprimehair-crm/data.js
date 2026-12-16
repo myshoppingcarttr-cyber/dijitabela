@@ -49,7 +49,6 @@
     { id: 'whatsapp', name: 'WhatsApp', short: 'WhatsApp', w: 11, color: '#25D366' },
     { id: 'tiktok', name: 'TikTok Lead Ads', short: 'TikTok', w: 7, color: '#8EF0F0' },
     { id: 'web', name: 'Web Formu', short: 'Web', w: 6, color: '#A7B0C8' },
-    { id: 'ai', name: 'YZ Resepsiyon (Telefon)', short: 'YZ Çağrı', w: 3, color: '#C9A24B' },
     { id: 'ref', name: 'Tavsiye', short: 'Tavsiye', w: 2, color: '#7BC47F' }
   ];
   const wSource = () => { const t = sources.reduce((s, c) => s + c.w, 0); let r = rnd() * t; for (const c of sources) { if ((r -= c.w) < 0) return c.id; } return 'meta'; };

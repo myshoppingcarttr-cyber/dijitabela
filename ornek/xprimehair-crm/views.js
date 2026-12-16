@@ -35,7 +35,11 @@
     let cum = 0; const fnl = funnel.slice().reverse().map(f => (cum += f.n, { ...f, cum })).reverse();
     const fmax = fnl[0].cum || 1;
 
+    const hr = new Date().getHours(), greet = hr < 12 ? 'Günaydın' : hr < 18 ? 'İyi günler' : 'İyi akşamlar';
+    const fn = XP.user.name.startsWith('Dr') ? XP.user.name.split(' ').slice(0, 2).join(' ') + ' Bey' : XP.user.name.split(' ')[0] + ' Bey';
     el.innerHTML = `
+    <div class="hero"><div class="hi"><small>XPRIME Hair · ${XP.role}</small><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · ${XP.branch === 'all' ? '4 şube' : XP.branchName(XP.branch) + ' şubesi'} için günün özeti</p></div>
+      <div class="hs"><div><b>${newToday}</b><span>yeni lead</span></div><div><b>${opsToday.length}</b><span>operasyon</span></div><div><b>${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length}</b><span>randevu</span></div><div><b>${S.leads.filter(l => l.stage === 'offer').length}</b><span>açık teklif</span></div></div></div>
     <div class="grid g4">
       <div class="card kpi gold"><div class="lb">⚡ Bugün gelen lead</div><div class="vl">${newToday}</div><div class="tr"><b class="up" style="color:#7EE2A8">▲ %18</b> dünün aynı saatine göre</div>${XP.chart.spark([4, 7, 5, 9, 8, 11, 9, 13, newToday + 6], '#E3C77A')}</div>
       <div class="card kpi"><div class="lb">⏱ Cevap bekleyen</div><div class="vl" style="color:${waiting.length ? 'var(--red)' : 'var(--green)'}">${waiting.length}</div><div class="tr">Ort. ilk dönüş: <b>6 dk</b> · hedef 15 dk</div>${XP.chart.spark([22, 18, 15, 12, 9, 8, 7, 6], '#2FA36B')}</div>
@@ -46,11 +50,11 @@
     <div class="grid g21" style="margin-top:18px">
       <div class="card"><div class="hd"><h3>Aylık ciro · 12 ay</h3><div class="r legend"><span><i style="background:#C9A24B"></i>Bu yıl</span><span><i style="background:#2A3F9E"></i>Geçen yıl</span></div></div>
         <div class="bd">${XP.chart.area([{ data: revS }, { data: revS.map((v, i) => Math.round(v * (0.62 + 0.05 * Math.cos(i)))) }], months, { h: 250 })}</div></div>
-      <div class="card"><div class="hd"><h3>🤖 YZ Satış Asistanı · bugün yapılacaklar</h3></div><div class="bd" style="padding-top:6px">
+      <div class="card"><div class="hd"><h3>📌 Bugün yapılacaklar</h3><span class="r small muted">otomatik hatırlatma listesi</span></div><div class="bd" style="padding-top:6px">
         ${insight('🔥', '#E5484D', `${waiting.length || 3} sıcak lead cevap bekliyor`, `En eskisi ${waiting.length ? XP.ago(waiting[waiting.length - 1].created) : '41 dk önce'} düştü. İlk 15 dakikada dönülen lead'lerde satış 3,4 kat.`, `XP.go('leads')`, 'Lead\'lere git')}
-        ${insight('💶', '#C9A24B', `${S.leads.filter(l => l.stage === 'offer').length} teklif cevapsız · ${XP.money(S.leads.filter(l => l.stage === 'offer').reduce((s, l) => s + XP.toTRY(l.value, l.cur), 0))}`, 'Takip dizisi 4. gündekilere doktor video mesajı gönderdi. 11 kişi hâlâ aranmadı.', `XP.go('automations')`, 'Diziyi gör')}
-        ${insight('🔁', '#2FA36B', `${S.patients.filter(p => p.stage === 'done').length} eski hastaya PRP fırsatı`, 'Operasyonunun 3–6. ayındaki hastalara PRP paketi: tahmini ek ciro ₺1,9 M.', `XP.go('campaigns')`, 'Kampanya başlat')}
-        ${!isRep ? insight('📉', '#E08A2E', 'GCC kampanyası duraklatıldı', 'Arapça lead başına maliyet €41\'e çıktı; TikTok önce/sonra reels €18. Bütçe kaydırma önerisi hazır.', `XP.go('reports')`, 'ROI raporu') : ''}
+        ${insight('💶', '#C9A24B', `${S.leads.filter(l => l.stage === 'offer').length} teklif cevap bekliyor · ${XP.money(S.leads.filter(l => l.stage === 'offer').reduce((s, l) => s + XP.toTRY(l.value, l.cur), 0))}`, 'Teklif gönderileli 3 günü geçenler için takip araması yapılmalı.', `XP.go('offer')`, 'Teklifleri gör')}
+        ${insight('📅', '#2A3F9E', `Bugün ${S.appts.filter(a => a.day === 0 && XP.inBranch(a)).length} randevu / operasyon`, 'Hastalara 24 saat önce WhatsApp onay mesajı gitti; gelmeyenler takvimde işaretlenir.', `XP.go('calendar')`, 'Takvimi aç')}
+        ${!isRep ? insight('₺', '#2FA36B', `${S.patients.filter(p => p.total - p.paid > 0).length} hastada açık bakiye · ${XP.money(recv)}`, 'Operasyon öncesi kalan ödemeler hasta kartında ve ödeme takibinde listelenir.', `XP.go('offer')`, 'Ödeme takibi') : ''}
       </div></div>
     </div>
 
@@ -62,7 +66,7 @@
         ${fnl.map(f => `<div><div class="row small" style="margin-bottom:3px"><span>${f.s.name}</span><span class="sp"></span><b>${f.cum}</b><span class="muted" style="width:44px;text-align:right">%${Math.round(100 * f.cum / fmax)}</span></div><div class="bar"><i style="width:${100 * f.cum / fmax}%;background:${f.s.color}"></i></div></div>`).join('')}</div></div>
       <div class="card"><div class="hd"><h3>Bugün klinikte</h3><a class="r small" style="cursor:pointer;color:var(--gold-dark)" onclick="XP.go('calendar')">Takvim →</a></div><div class="bd" style="padding-top:8px">
         ${opsToday.slice(0, 4).map(a => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line-2)"><span class="chip y">${a.tech || 'Operasyon'}</span><div style="min-width:0"><b class="small">${e(a.patient)}</b><div class="small muted">${XP.branchName(a.branch)} · ${a.room} · ${(a.grafts || 3000).toLocaleString('tr-TR')} greft</div></div><span class="sp"></span><span class="small muted">08:30</span></div>`).join('') || '<div class="muted small">Bugün operasyon yok.</div>'}
-        <div class="row small" style="margin-top:12px;gap:14px"><span>✈️ <b>${tfToday.length}</b> transfer</span><span>🩺 <b>${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length}</b> analiz/kontrol</span><span>📞 <b>${S.aiCalls.length}</b> YZ çağrısı</span></div></div></div>
+        <div class="row small" style="margin-top:12px;gap:14px"><span>✂️ <b>${opsToday.length}</b> operasyon</span><span>🩺 <b>${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length}</b> analiz/kontrol</span><span>💬 <b>${S.threads.filter(t => t.channel === 'whatsapp').reduce((s, t) => s + (t.unread || 0), 0)}</b> okunmamış WhatsApp</span></div></div></div>
     </div>
 
     <div class="grid g2" style="margin-top:18px">
@@ -108,7 +112,7 @@
   function card(l) {
     const camp = S.campaigns.find(c => c.id === l.campaign);
     return `<div class="lc ${l.fresh ? 'new-flash' : ''}" draggable="true" data-id="${l.id}" onclick="XP.openLead('${l.id}')">
-      <div class="t">${XP.flag(l.country)} <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e(l.name)}</span><span class="score" title="YZ lead skoru">${l.score}</span></div>
+      <div class="t">${XP.flag(l.country)} <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e(l.name)}</span><span class="score" title="Lead skoru">${l.score}</span></div>
       <div class="m">${XP.srcChip(l.source)}${l.tags.slice(0, 1).map(t => `<span class="chip y">${e(t)}</span>`).join('')}${XP.slaChip(l)}</div>
       ${camp ? `<div class="small muted" style="margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📣 ${e(camp.name)}</div>` : ''}
       <div class="f">${XP.av(XP.userById(l.owner).name, 'sm', XP.userById(l.owner).color)}<span>${XP.ago(l.created)}</span><span class="sp"></span><b style="color:var(--text)">${XP.money(l.value, l.cur)}</b></div></div>`;
@@ -131,9 +135,9 @@
     const old = l.stage; l.stage = st; l.fresh = false;
     if (old === 'new' && l.firstResponseMin == null) l.firstResponseMin = Math.max(1, Math.round((Date.now() - new Date(l.created)) / 60000));
     l.notes.unshift({ by: XP.user.id, at: new Date().toISOString(), text: `Aşama: ${XP.stage(old).name} → ${XP.stage(st).name}` });
-    if (st === 'lost') { l.lostReason = 'Fiyat yüksek bulundu'; XP.toast('Kayıp nedeni kaydedildi', `${l.name} · 60 gün sonra "Geri kazan" otomasyonuna girecek.`, '↺', '#E06C6C'); }
+    if (st === 'lost') { l.lostReason = 'Fiyat yüksek bulundu'; XP.toast('Kayıp nedeni kaydedildi', `${l.name} · neden raporlara işlendi.`, '↺', '#E06C6C'); }
     else if (st === 'deposit') XP.toast('Kapora aşaması', `${l.name} için ödeme linki WhatsApp'tan gönderildi · Meta'ya "Purchase" dönüşümü iletildi.`, '₺');
-    else if (st === 'scheduled') XP.toast('Operasyon planlandı', `Transfer, otel ve tercüman görevleri Elif K.'ya oluşturuldu.`, '✈');
+    else if (st === 'scheduled') XP.toast('Operasyon planlandı', `Takvime işlendi · doktora bildirim gitti.`, '✂');
     else XP.toast('Aşama güncellendi', `${l.name} → ${XP.stage(st).name}`, '✓');
     XP.save(); XP.refresh();
   };
@@ -162,7 +166,7 @@
     <table class="tb" style="margin-top:14px"><thead><tr><th>Excel sütunu</th><th>CRM alanı</th><th>Durum</th></tr></thead><tbody>
     ${[['Ad Soyad', 'Ad Soyad'], ['Cep Tel', 'Telefon (otomatik +90)'], ['Ekim Tarihi', 'Operasyon tarihi'], ['Greft', 'Greft sayısı'], ['Ücret', 'Toplam tutar'], ['Şube', 'Şube']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="chip g">✓ eşlendi</span></td></tr>`).join('')}
     <tr><td>Telefon (tekrar)</td><td>—</td><td><span class="chip o">37 mükerrer kayıt birleştirilecek</span></td></tr></tbody></table>
-    <div class="note" style="margin-top:12px">💡 Eski hastalar içeri alındığında "Geri kazan" ve "PRP fırsatı" segmentlerine otomatik düşer.</div></div>
+    <div class="note" style="margin-top:12px">💡 Eski hasta listeniz tek seferde hasta kartlarına aktarılır; mükerrer numaralar birleştirilir.</div></div>
     <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button><button class="btn pri" onclick="XP.closeModal();XP.toast('İçe aktarım tamamlandı','1.247 kişi eklendi · 37 mükerrer birleştirildi','⇪')">İçe aktar</button></div>`);
 
   /* =================== LEAD / HASTA KARTI 360° =================== */
@@ -174,7 +178,7 @@
     const owner = XP.userById(l.owner);
     const tabs = [['ozet', 'Özet'], ['analiz', 'Saç Analizi & Greft'], ['mesaj', 'Mesajlar'], ['teklif', 'Teklif & Ödeme'], ['postop', 'Post-op Takip'], ['belge', 'Fotoğraf & Onam'], ['akt', 'Aktivite']];
     XP.drawer(`<div class="dh" style="position:relative"><button class="x" onclick="XP.closeAll()">✕</button>
-      <div class="row" style="gap:14px">${XP.av(l.name, 'lg')}<div><div class="row" style="gap:8px"><h2 style="margin:0;font-size:21px">${e(l.name)}</h2><span class="flag" style="font-size:20px">${XP.flag(l.country)}</span><span class="score" style="background:var(--gold);color:var(--navy-900)">YZ ${l.score}</span></div>
+      <div class="row" style="gap:14px">${XP.av(l.name, 'lg')}<div><div class="row" style="gap:8px"><h2 style="margin:0;font-size:21px">${e(l.name)}</h2><span class="flag" style="font-size:20px">${XP.flag(l.country)}</span><span class="score" style="background:var(--gold);color:var(--navy-900)" title="Lead skoru">★ ${l.score}</span></div>
       <div style="color:#C0C7E6;font-size:12.5px;margin-top:4px">${l.id}${p ? ' · ' + p.id : ''} · ${l.countryName} · ${l.lang} · ${l.age} yaş · ${XP.branchName(l.branch)} şubesi</div>
       <div class="row wrap" style="margin-top:10px;gap:6px">${XP.stageChip(l.stage)}${XP.srcChip(l.source)}${l.tags.map(t => `<span class="chip y">${e(t)}</span>`).join('')}${l.kvkk ? '<span class="chip g">KVKK ✓</span>' : '<span class="chip r">KVKK onayı yok</span>'}${l.iys ? '<span class="chip g">İYS ✓</span>' : ''}</div></div></div>
       <div class="row wrap" style="margin-top:16px;gap:8px">
@@ -193,12 +197,12 @@
         <div class="card"><div class="bd">${kv([['Telefon', e(l.phone)], ['E-posta', e(l.email || '—')], ['Temsilci', XP.av(owner.name, 'sm', owner.color) + ' ' + owner.name], ['Kaynak', XP.src(l.source).name], ['Kampanya', camp ? e(camp.name) : '—'], ['Geliş', XP.dt(l.created) + ' · ' + XP.ago(l.created)], ['İlk dönüş', l.firstResponseMin != null ? l.firstResponseMin + ' dk' : '<b style="color:var(--red)">Henüz dönülmedi</b>']])}</div></div>
         <div class="card"><div class="bd">${kv([['İşlem', XP.pkgName(l.pkg)], ['Norwood', 'Tip ' + l.norwood], ['Tahmini greft', l.grafts.toLocaleString('tr-TR')], ['Tahmini değer', '<b>' + XP.money(l.value, l.cur) + '</b> ≈ ' + XP.money(XP.toTRY(l.value, l.cur))], ['Operasyon', l.opDate ? XP.dt(l.opDate) : '—'], ['Kayıp nedeni', l.lostReason || '—']])}</div></div>
       </div>
-      <div class="card" style="margin-top:16px;border-color:var(--gold)"><div class="hd"><h3>🤖 YZ özeti & sonraki en iyi adım</h3></div><div class="bd small" style="line-height:1.6">
-        ${l.stage === 'new' ? `<b>Sıcak lead.</b> ${l.countryName} kaynaklı, ${XP.src(l.source).name} üzerinden geldi. Benzer profildeki lead'lerin %${l.score > 75 ? 34 : 21}'i satışa döndü. <b>Öneri:</b> hasta dilinde (${l.lang}) WhatsApp'tan 3 fotoğraf isteyin, 15 dakika içinde doktor ön değerlendirmesi planlayın.`
-          : l.stage === 'offer' ? `Teklif ${XP.ago(l.lastContact)} gönderildi. <b>Öneri:</b> fiyat itirazı olasılığı yüksek — kapora ile tarih sabitleme ve 3 seans PRP hediyesi ile geri dönün.`
-          : l.stage === 'done' ? `Operasyon tamamlandı. <b>Öneri:</b> 3. ay PRP teklifi ve "arkadaşını getir" referans kampanyası için uygun. Memnuniyet puanı yüksekse Google yorum ricası 12. ayda otomatik gider.`
-          : l.stage === 'lost' ? `Kayıp nedeni: ${l.lostReason}. <b>Öneri:</b> 60. günde "Geri kazan" dizisi yeni dönem sonuçlarıyla otomatik tekrar temas kuracak.`
-          : `Süreç ilerliyor. <b>Öneri:</b> eksik fotoğraf/belge varsa hatırlatma gönderin; operasyon tarihi yaklaşırsa transfer ve otel görevlerini kontrol edin.`}</div></div>
+      <div class="card" style="margin-top:16px;border-color:var(--gold)"><div class="hd"><h3>📌 Sonraki adım</h3></div><div class="bd small" style="line-height:1.6">
+        ${l.stage === 'new' ? `<b>Yeni lead.</b> ${XP.src(l.source).name} üzerinden geldi. İlk 15 dakika içinde WhatsApp'tan dönüş yapın, ön, tepe ve arka bölgeden 3 fotoğraf isteyin.`
+          : l.stage === 'offer' ? `Teklif ${XP.ago(l.lastContact)} gönderildi. Takip araması yapın; kapora ile operasyon tarihini sabitleyin.`
+          : l.stage === 'done' ? `Operasyon tamamlandı. Kontrol randevuları Post-op sekmesinde takip edilir.`
+          : l.stage === 'lost' ? `Kayıp nedeni: ${l.lostReason}. Neden raporlarda listelenir.`
+          : `Süreç ilerliyor. Eksik fotoğraf veya belge varsa hastaya hatırlatın; operasyon tarihini takvimden kontrol edin.`}</div></div>
       <div class="card" style="margin-top:16px"><div class="hd"><h3>Notlar</h3></div><div class="bd">
         <div class="row" style="gap:8px;margin-bottom:12px"><input class="inp" id="noteIn" placeholder="Not ekle… (@ ile ekip arkadaşını etiketle)"><button class="btn pri" onclick="XP.addNote('${l.id}')">Ekle</button></div>
         ${l.notes.map(n => `<div class="row" style="align-items:flex-start;padding:8px 0;border-top:1px solid var(--line-2)">${n.by === 'sys' ? '<span class="av sm" style="background:var(--gold)">⚡</span>' : XP.av(XP.userById(n.by).name, 'sm', XP.userById(n.by).color)}<div><div class="small"><b>${n.by === 'sys' ? 'Sistem' : XP.userById(n.by).name}</b> <span class="muted">· ${XP.ago(n.at)}</span></div><div class="small">${e(n.text)}</div></div></div>`).join('') || '<div class="small muted">Henüz not yok.</div>'}</div></div>`;
@@ -208,10 +212,9 @@
     } else if (tab === 'mesaj') {
       const th = S.threads.find(t => t.lead === l.id);
       const msgs = th ? th.msgs : [['out', welcome(l), -30]];
-      T.innerHTML = `<div class="card" style="overflow:hidden"><div class="row" style="padding:12px 14px;border-bottom:1px solid var(--line)"><span class="chip g">WhatsApp Business API</span><span class="chip">${l.lang} · otomatik çeviri açık</span><span class="sp"></span><span class="small muted">${e(l.phone)}</span></div>
+      T.innerHTML = `<div class="card" style="overflow:hidden"><div class="row" style="padding:12px 14px;border-bottom:1px solid var(--line)"><span class="chip g">WhatsApp Business API</span><span class="chip">${l.lang}</span><span class="sp"></span><span class="small muted">${e(l.phone)}</span></div>
         <div class="msgs" style="padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--soft);min-height:260px">${msgs.map(m => bubble(m, l.lang)).join('')}</div>
-        <div class="ai-sug" style="margin:12px"><b>🤖 Önerilen yanıt (${l.lang}):</b><div style="margin-top:6px">${e(suggest(l))}</div><div class="row" style="margin-top:8px;gap:6px"><button class="btn sm gold" onclick="document.getElementById('cmpIn').value=${e(JSON.stringify(suggest(l)))}">Kullan</button><button class="btn sm">Kısalt</button><button class="btn sm">Daha resmi</button></div></div>
-        <div class="compose"><select class="inp" style="width:150px;height:38px" onchange="if(this.value)document.getElementById('cmpIn').value=this.value.replace('{ad}','${e(l.name.split(' ')[0])}')"><option value="">Şablon…</option>${S.templates.map(t => `<option value="${e(t.text)}">${e(t.name)}</option>`).join('')}</select><textarea class="inp" id="cmpIn" rows="2" placeholder="Mesaj yazın… (Türkçe yazın, ${l.lang} gönderilsin)"></textarea><button class="btn wa" onclick="XP.sendMsg('${l.id}')">Gönder</button></div></div>`;
+        <div class="compose"><select class="inp" style="width:150px;height:38px" onchange="if(this.value)document.getElementById('cmpIn').value=this.value.replace('{ad}','${e(l.name.split(' ')[0])}')"><option value="">Şablon…</option>${S.templates.map(t => `<option value="${e(t.text)}">${e(t.name)}</option>`).join('')}</select><textarea class="inp" id="cmpIn" rows="2" placeholder="Mesaj yazın…"></textarea><button class="btn wa" onclick="XP.sendMsg('${l.id}')">Gönder</button></div></div>`;
     } else if (tab === 'teklif') {
       const total = p ? p.total : l.value, paid = p ? p.paid : 0;
       T.innerHTML = `<div class="grid g3"><div class="card kpi"><div class="lb">Teklif tutarı</div><div class="vl">${XP.money(total, l.cur)}</div><div class="tr">≈ ${XP.money(XP.toTRY(total, l.cur))}</div></div><div class="card kpi"><div class="lb">Tahsil edilen</div><div class="vl" style="color:var(--green)">${XP.money(paid, l.cur)}</div></div><div class="card kpi"><div class="lb">Kalan bakiye</div><div class="vl" style="color:${total - paid > 0 ? 'var(--orange)' : 'var(--green)'}">${XP.money(total - paid, l.cur)}</div></div></div>
@@ -221,7 +224,7 @@
     } else if (tab === 'postop') {
       const fol = p ? p.followups : S.postopPlan.map(x => ({ ...x, due: null, status: 'Operasyon sonrası başlar' }));
       T.innerHTML = `<div class="card"><div class="hd"><h3>12 aylık bakım yolculuğu</h3><span class="r chip ${p && p.followups.some(f => f.status === 'Gecikti') ? 'r' : 'g'}">${p ? p.followups.filter(f => f.status === 'Tamamlandı').length + '/6 tamamlandı' : 'Henüz başlamadı'}</span></div><div class="bd"><div class="timeline">
-        ${fol.map(f => `<div class="tl ${f.status === 'Tamamlandı' ? 'done' : f.status === 'Gecikti' ? 'late' : ''}"><div class="h">${f.t}</div><div class="s">${f.due ? XP.date(f.due) : ''} · ${f.status === 'Gecikti' ? '<b style="color:var(--red)">Gecikti — hatırlatma + YZ arama planlandı</b>' : f.status}</div><div class="s">Otomatik: ${f.day === 1 ? 'yıkama videosu (hasta dilinde)' : f.day === 365 ? 'final foto + Google yorum ricası' : f.day === 30 ? 'şok dökülme bilgilendirmesi' : 'WhatsApp foto isteği + doktora iletim'}</div></div>`).join('')}</div></div></div>
+        ${fol.map(f => `<div class="tl ${f.status === 'Tamamlandı' ? 'done' : f.status === 'Gecikti' ? 'late' : ''}"><div class="h">${f.t}</div><div class="s">${f.due ? XP.date(f.due) : ''} · ${f.status === 'Gecikti' ? '<b style="color:var(--red)">Gecikti — hatırlatma gönderilecek</b>' : f.status}</div><div class="s">Otomatik: ${f.day === 1 ? 'yıkama videosu (hasta dilinde)' : f.day === 365 ? 'final foto + Google yorum ricası' : f.day === 30 ? 'şok dökülme bilgilendirmesi' : 'WhatsApp foto isteği + doktora iletim'}</div></div>`).join('')}</div></div></div>
         ${p && p.satisfaction ? `<div class="card" style="margin-top:14px"><div class="bd row"><div style="font-size:30px">⭐</div><div><b>Memnuniyet: ${p.satisfaction}/10</b><div class="small muted">10. gün anketinden · Google yorum ricası 12. ayda tüm hastalara aynı şekilde gönderilir.</div></div></div></div>` : ''}`;
     } else if (tab === 'belge') {
       T.innerHTML = `<div class="grid g3">${['Ön', 'Tepe', 'Arka (donör)', 'Op. sonrası 1. gün', '3. ay', '6. ay'].map((t, i) => `<div class="card" style="overflow:hidden"><div style="height:130px;background:linear-gradient(135deg,#1A2B78,#0B1640);display:grid;place-items:center;color:var(--gold-2);position:relative">${headSvg(i)}<span class="chip" style="position:absolute;left:8px;top:8px;background:rgba(0,0,0,.4);color:#fff;border:0">${t}</span></div><div class="bd small row" style="padding:10px 12px"><span>${i < 3 ? XP.date(l.created) : p && i < 5 ? XP.date(p.followups[i === 3 ? 0 : 3].due) : 'Bekleniyor'}</span><span class="sp"></span>${i < 3 || (p && i < 5) ? '<span class="chip g">yüklendi</span>' : '<span class="chip">—</span>'}</div></div>`).join('')}</div>
@@ -241,7 +244,7 @@
   const trMap = { 'Hallo! Ich habe Ihre Anzeige gesehen. Was kostet eine Haartransplantation mit 3000 Grafts?': 'Merhaba! Reklamınızı gördüm. 3000 greft saç ekimi ne kadar?', 'Ist das Hotel inklusive?': 'Otel dahil mi?', 'السلام عليكم، كم سعر زراعة الشعر بتقنية DHI؟': 'Selamün aleyküm, DHI tekniğiyle saç ekimi fiyatı nedir?', 'متى يمكنني السفر بعد العملية؟': 'Operasyondan sonra ne zaman seyahat edebilirim?', 'Hi, do you offer payment in installments?': 'Merhaba, taksitli ödeme var mı?', 'Sounds good, tomorrow 6pm UK time?': 'Güzel, yarın İngiltere saatiyle 18:00?', 'Really happy with the result so far!': 'Şu ana kadarki sonuçtan çok memnunum!' };
   function bubble(m, lang) {
     const [dir, text, mins] = m;
-    const tr = dir === 'in' && trMap[text] ? `<div class="tr">🌐 TR: ${e(trMap[text])}</div>` : '';
+    const tr = '';
     return `<div class="bub ${dir}" ${/[؀-ۿ]/.test(text) ? 'dir="rtl"' : ''}>${e(text)}${tr}<div class="tm">${XP.ago(new Date(Date.now() + mins * 60000).toISOString())}${dir === 'out' ? ' ✓✓' : ''}</div></div>`;
   }
   function suggest(l) {
@@ -342,17 +345,16 @@
   let curThread = null, chFilter = 'all';
   const chIc = { whatsapp: ['#25D366', 'WA'], instagram: ['#E1306C', 'IG'], messenger: ['#4C7DFF', 'FB'], sms: ['#7B8199', 'SMS'] };
   V.inbox = el => {
-    const list = S.threads.filter(t => chFilter === 'all' || t.channel === chFilter);
+    const list = S.threads.filter(t => t.channel === 'whatsapp');
     if (!curThread || !list.find(t => t.id === curThread)) curThread = list[0] && list[0].id;
     const th = S.threads.find(t => t.id === curThread);
     if (th) th.unread = 0; XP.save(); XP.renderMenu();
     const l = th && th.lead ? S.leads.find(x => x.id === th.lead) : null;
     el.innerHTML = `<div class="card chat">
-      <div class="list"><div style="padding:12px;border-bottom:1px solid var(--line)"><div class="seg" style="width:100%">${[['all', 'Tümü'], ['whatsapp', 'WhatsApp'], ['instagram', 'Instagram'], ['messenger', 'Messenger'], ['sms', 'SMS']].map(([k, t]) => `<button class="${chFilter === k ? 'on' : ''}" style="flex:1;padding:6px 4px" onclick="XP.chF('${k}')">${t}</button>`).join('')}</div></div>
+      <div class="list"><div style="padding:14px 16px;border-bottom:1px solid var(--line)" class="row"><span class="chip g">● WhatsApp Business API</span><span class="sp"></span><span class="small muted">${list.length} sohbet</span></div>
         ${list.map(t => { const last = t.msgs[t.msgs.length - 1]; return `<div class="it ${t.id === curThread ? 'on' : ''}" onclick="XP.openThread('${t.id}')"><div style="position:relative">${XP.av(t.name)}<span style="position:absolute;right:-4px;bottom:-3px;background:${chIc[t.channel][0]};color:#fff;font-size:8px;font-weight:800;border-radius:6px;padding:1px 3px;border:2px solid var(--card)">${chIc[t.channel][1]}</span></div><div style="min-width:0;flex:1"><div class="row"><span class="nm">${e(t.name)}</span><span class="sp"></span><span class="small muted">${XP.ago(new Date(Date.now() + last[2] * 60000).toISOString())}</span></div><div class="pv">${last[0] === 'out' ? '✓✓ ' : ''}${e(last[1])}</div></div>${t.unread ? `<span class="bd" style="background:var(--gold);color:var(--navy-900);font-size:11px;font-weight:800;border-radius:20px;padding:1px 7px">${t.unread}</span>` : ''}</div>`; }).join('')}</div>
       <div class="conv">${th ? `<div class="row" style="padding:12px 16px;border-bottom:1px solid var(--line)">${XP.av(th.name, 'sm')}<b>${e(th.name)}</b><span class="chip" style="color:${chIc[th.channel][0]}">${th.channel}</span><span class="chip">${th.lang}</span><span class="sp"></span>${l ? `<button class="btn sm" onclick="XP.openLead('${l.id}')">Kartı aç</button>` : `<button class="btn sm gold" onclick="XP.toast('Lead oluşturuldu','Sohbet karta bağlandı','✓')">＋ Lead'e çevir</button>`}<button class="btn sm" onclick="XP.toast('Sohbet devredildi','Lina H. bilgilendirildi','↪')">Devret</button></div>
         <div class="msgs">${th.msgs.map(m => bubble(m, th.lang)).join('')}</div>
-        ${th.msgs[th.msgs.length - 1][0] === 'in' ? `<div class="ai-sug"><b>🤖 YZ önerisi:</b> ${e(l ? suggest(l) : th.lang === 'EN' ? 'Great! I have booked a video call with Dr. Kerem for tomorrow 18:00 UK time. You will receive the link 15 minutes before.' : 'Teşekkürler, bilgileri temsilcimize ilettim; kısa süre içinde dönüş yapılacak.')}<div style="margin-top:8px"><button class="btn sm gold" onclick="XP.$('#ibIn').value=this.parentNode.parentNode.childNodes[1].textContent.trim()">Kullan</button></div></div>` : ''}
         <div class="compose"><button class="btn sm" title="Şablon" onclick="XP.$('#ibIn').value=XP.S.templates[0].text.replace('{ad}','${e(th.name.split(' ')[0])}')">⚡ Şablon</button><textarea class="inp" id="ibIn" rows="2" placeholder="Yanıt yazın…"></textarea><button class="btn pri" onclick="XP.ibSend()">Gönder</button></div>` : '<div class="empty">Sohbet seçin</div>'}</div>
       <div class="side-info">${l ? `<div style="text-align:center">${XP.av(l.name, 'lg')}<h3 style="margin:8px 0 2px">${e(l.name)}</h3><div class="small muted">${XP.flag(l.country)} ${l.countryName} · ${l.phone}</div><div style="margin:10px 0">${XP.stageChip(l.stage)}</div></div>${kv([['Kaynak', XP.src(l.source).short], ['Greft', l.grafts], ['Değer', XP.money(l.value, l.cur)], ['Temsilci', XP.userById(l.owner).name], ['Skor', '<span class="score">' + l.score + '</span>']])}<button class="btn gold" style="width:100%;justify-content:center;margin-top:12px" onclick="XP.go('offer','${l.id}')">📄 Teklif gönder</button>` : '<div class="note">Bu kişi henüz CRM\'de kayıtlı değil. "Lead\'e çevir" ile tek tıkla karta dönüştürün; geçmiş mesajlar karta işlenir.</div>'}</div></div>`;
     const m = el.querySelector('.msgs'); if (m) m.scrollTop = m.scrollHeight;
@@ -392,7 +394,7 @@
       <button class="btn sm" onclick="XP.calOff(-6)">‹</button><button class="btn sm" onclick="XP.calOff(0,1)">Bugün</button><button class="btn sm" onclick="XP.calOff(6)">›</button>
       <b>${days[0].dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })} – ${days[5].dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}</b>
       <span class="sp"></span><div class="legend"><span><i style="background:var(--gold)"></i>Operasyon</span><span><i style="background:var(--blue)"></i>Analiz/Görüşme</span><span><i style="background:var(--green)"></i>Kontrol</span><span><i style="background:var(--purple)"></i>PRP</span></div>
-      <span class="chip g">Google Takvim senkron ✓</span></div>
+      </div>
     <div class="grid" style="grid-template-columns:1fr 280px">
     <div class="cal"><div class="ch" style="border-left:0"></div>${days.map(d => `<div class="ch ${d.off === 0 ? 'today' : ''}">${d.dt.toLocaleDateString('tr-TR', { weekday: 'short', day: 'numeric' })}</div>`).join('')}
       <div class="tm" style="height:auto;padding-top:10px;font-weight:700">Op.</div>${days.map(d => `<div class="cell" style="height:auto;min-height:60px;padding:5px;display:flex;flex-direction:column;gap:5px;background:rgba(201,162,75,.05)">${A.filter(a => a.day === d.off && a.type === 'Operasyon').map(a => `<div class="ev op" style="position:static;cursor:pointer" onclick="XP.toast('Operasyon · ${e(a.patient)}','${a.tech} · ${(a.grafts || 0).toLocaleString('tr-TR')} greft · ${a.room} · 08:30–15:30 · ${XP.userById(a.doctor).name}','✂')"><b>✂ ${e(a.patient)}</b>${a.tech} · ${(a.grafts || 0).toLocaleString('tr-TR')} greft<br><span class="muted">${a.room} · 08:30–15:30</span></div>`).join('') || '<span class="small muted" style="padding:6px">Boş</span>'}</div>`).join('')}
@@ -400,7 +402,7 @@
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card"><div class="hd"><h3>Oda doluluğu · bu hafta</h3></div><div class="bd">${Array.from({ length: S.branches.find(b => b.id === calBr).rooms }, (_, k) => { const v = [86, 72, 54][k] || 40; return `<div style="margin-bottom:10px"><div class="row small"><span>Oda ${k + 1}</span><span class="sp"></span><b>%${v}</b></div><div class="bar"><i style="width:${v}%"></i></div></div>`; }).join('')}</div></div>
       <div class="card"><div class="hd"><h3>Boş operasyon günleri</h3></div><div class="bd small">${[3, 5, 9].map(k => `<div class="row" style="padding:6px 0"><span>📅 ${new Date(Date.now() + k * DAY).toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'short' })}</span><span class="sp"></span><span class="chip o">1 oda boş</span></div>`).join('')}<button class="btn sm gold" style="margin-top:8px" onclick="XP.toast('Last-minute kampanya hazır','Teklif aşamasındaki 23 lead\\'e boş gün için %8 indirim mesajı taslaklandı','⚡')">Boşlukları doldur (YZ)</button></div></div>
-      <div class="card"><div class="hd"><h3>Hatırlatmalar</h3></div><div class="bd small muted" style="line-height:1.7">✓ 24 saat önce WhatsApp onayı<br>✓ 2 saat önce SMS<br>✓ Gelmeyene aynı gün yeni saat önerisi<br>✓ Operasyon günü sabah transfer bilgisi</div></div>
+      <div class="card"><div class="hd"><h3>Hatırlatmalar</h3></div><div class="bd small muted" style="line-height:1.7">✓ 24 saat önce WhatsApp onayı<br>✓ 2 saat önce SMS<br>✓ Gelmeyene aynı gün yeni saat önerisi<br>✓ Doktora günlük operasyon listesi</div></div>
     </div></div>`;
   };
   XP.calBr = b => { calBr = b; XP.refresh(); };

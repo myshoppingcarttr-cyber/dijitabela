@@ -4,7 +4,7 @@
   const S = JSON.parse(JSON.stringify(window.XP_SEED, (k, v) => typeof v === 'function' ? undefined : v));
   const segFilters = window.XP_SEED.segments.map(s => s.filter);
   const U = window.XP_UTIL;
-  const KEY = 'xp-crm-demo-v1';
+  const KEY = 'xp-crm-paket-v2';
   const XP = window.XP = { S, U, view: 'dashboard', branch: 'all', user: null, role: null, views: {} };
 
   // ---------- kalıcılık (demo) ----------
@@ -92,18 +92,14 @@
   // ---------- roller & menü ----------
   XP.ROLES = {
     'Yönetici': { user: 'u1', allow: '*' },
-    'Satış Temsilcisi': { user: 'u4', allow: ['dashboard', 'leads', 'inbox', 'patients', 'offer', 'calendar', 'campaigns', 'mobile'] },
-    'Doktor': { user: 'u2', allow: ['dashboard', 'calendar', 'patients', 'offer', 'mobile'] },
-    'Hasta Koordinatörü': { user: 'u7', allow: ['dashboard', 'transfers', 'calendar', 'patients', 'inbox', 'mobile'] },
-    'Muhasebe': { user: 'u8', allow: ['dashboard', 'finance', 'stock', 'reports', 'patients'] }
+    'Satış Temsilcisi': { user: 'u4', allow: ['dashboard', 'leads', 'inbox', 'patients', 'offer', 'calendar'] },
+    'Doktor': { user: 'u2', allow: ['dashboard', 'calendar', 'patients', 'offer'] }
   };
   XP.MENU = [
-    ['Genel', [['dashboard', 'Kontrol Paneli', 'dash'], ['leads', 'Lead & Satış Hunisi', 'lead'], ['inbox', 'Ortak Gelen Kutusu', 'inbox'], ['patients', 'Hastalar', 'pat'], ['calendar', 'Takvim & Operasyon', 'cal']]],
-    ['Satış', [['offer', 'Teklif Oluşturucu', 'offer'], ['campaigns', 'Kampanya & Toplu Mesaj', 'camp'], ['automations', 'Otomasyonlar', 'auto']]],
-    ['Operasyon', [['transfers', 'Transfer & Konaklama', 'plane'], ['stock', 'Stok & Sarf', 'stock']]],
-    ['Finans & Analiz', [['finance', 'Ön Muhasebe & Kasa', 'fin'], ['reports', 'Reklam ROI & Raporlar', 'rep']]],
-    ['Yapay Zeka', [['ai', 'YZ Çağrı & Resepsiyon', 'ai']]],
-    ['Sistem', [['integrations', 'Entegrasyonlar', 'int'], ['team', 'Ekip & Yetkiler', 'team'], ['modules', 'Modül Yönetimi', 'mod'], ['mobile', 'Hasta Mobil Portalı', 'phone']]]
+    ['Genel', [['dashboard', 'Kontrol Paneli', 'dash'], ['leads', 'Lead & Satış Hunisi', 'lead'], ['patients', 'Hasta Kartları', 'pat']]],
+    ['Satış & Operasyon', [['offer', 'Teklif & Ödeme Takibi', 'offer'], ['calendar', 'Randevu & Operasyon', 'cal'], ['inbox', 'WhatsApp', 'inbox']]],
+    ['Analiz', [['reports', 'Raporlar', 'rep']]],
+    ['Sistem', [['integrations', 'Reklam Entegrasyonları', 'int'], ['team', 'Kullanıcılar & Yetkiler', 'team']]]
   ];
   XP.can = v => { const r = XP.ROLES[XP.role]; return r && (r.allow === '*' || r.allow.includes(v)); };
   XP.title = v => { for (const [, items] of XP.MENU) for (const [id, t] of items) if (id === v) return t; return ''; };
@@ -264,7 +260,7 @@
     $('#meBox').innerHTML = `${XP.av(XP.user.name, '', XP.user.color)}<div style="min-width:0"><div class="nm">${XP.user.name}</div><div class="rl">${role}</div></div><span class="sp"></span><button class="icon-btn" style="background:transparent;border-color:rgba(255,255,255,.12);color:#C9CFEA" title="Çıkış" onclick="XP.logout()">${XP.ic('out', 16)}</button>`;
     const want = location.hash.slice(1);
     XP.go(want && XP.views[want] && XP.can(want) ? want : 'dashboard');
-    if (!silent) setTimeout(() => XP.toast('Hoş geldiniz, ' + XP.user.name.split(' ')[0] + (XP.user.name.startsWith('Dr') ? ' ' + XP.user.name.split(' ')[1] : '') + ' 👋', role === 'Yönetici' ? 'Bugün 3 yeni lead cevap bekliyor, 2 operasyon ve 4 transfer var.' : 'Rolünüze göre ekranlar hazırlandı.', '★'), 500);
+    if (!silent) setTimeout(() => XP.toast('Hoş geldiniz, ' + XP.user.name.split(' ')[0] + (XP.user.name.startsWith('Dr') ? ' ' + XP.user.name.split(' ')[1] : '') + ' 👋', role === 'Yönetici' ? 'Günün özeti ve yapılacaklar listesi hazır.' : 'Rolünüze göre ekranlar hazırlandı.', '★'), 500);
   }
   XP.logout = () => { localStorage.removeItem('xp-session'); location.hash = ''; location.reload(); };
   XP.theme = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('xp-theme', d.dataset.theme); };
