@@ -62,6 +62,83 @@
     t.appendChild(tb); return el("div", { c: "tablo-kay", tabindex: "0" }, [t]);
   }
 
+  // 2. modül: oran bazlı beyan rakamları ↔ XML toplamları (mantık: EFKB, js/kdv-beyanname.js)
+  function kdvBeyanBolumu(s) {
+    var kap = el("section", { c: "kdvb", "aria-label": "KDV beyanname karşılaştırması" });
+    kap.appendChild(el("h3", { m: "KDV beyanname karşılaştırması", style: "margin-top:24px" }));
+    if (!s.ayar.kendiVkn || !s.ozet.kdvListe.length) {
+      kap.appendChild(el("p", { c: "kucuk", m: "Gelen ve giden ayrımı için yukarıda kendi VKN/TCKN'nizi girip dosyaları yeniden yükleyin." }));
+      return kap;
+    }
+    kap.appendChild(el("p", { c: "kucuk", m: "Beyannamenizdeki oran bazlı matrah ve KDV rakamlarını girin. Boş satır atlanır. Türkçe biçim: 1.234.567,89 (binlik nokta, ondalık virgül). Bu bir beyanname değildir; yalnız XML toplamlarıyla karşılaştırmadır." }));
+    var gir = [];
+    var tbl = el("table", { c: "ef-kural kdvb-tablo" });
+    var thead = el("thead"), htr = el("tr");
+    ["Oran", "Gelen matrah", "Gelen KDV", "Giden matrah", "Giden KDV"].forEach(function (b) { htr.appendChild(el("th", { m: b })); });
+    thead.appendChild(htr); tbl.appendChild(thead);
+    var tbody = el("tbody");
+    EFKB.ORANLAR.forEach(function (oran) {
+      var tr = el("tr");
+      tr.appendChild(el("th", { m: "%" + oran, scope: "row" }));
+      ["gelen", "giden"].forEach(function (yon) {
+        ["matrah", "vergi"].forEach(function (alan) {
+          var id = "kb-" + yon + "-" + oran + "-" + alan;
+          var inp = el("input", { type: "text", inputmode: "decimal", id: id, autocomplete: "off", placeholder: "0,00", "aria-label": "%" + oran + " " + yon + " " + (alan === "matrah" ? "matrah" : "KDV") });
+          tr.appendChild(el("td", {}, [inp]));
+          gir.push({ yon: yon, oran: oran, alan: alan, id: id });
+        });
+      });
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    kap.appendChild(el("div", { c: "tablo-kay", tabindex: "0" }, [tbl]));
+
+    var tolInp = el("input", { type: "text", inputmode: "decimal", id: "kb-tolerans", value: "1,00", "aria-label": "Tolerans (TL)", autocomplete: "off" });
+    kap.appendChild(el("label", { c: "alan" }, [el("span", { c: "et", m: "Tolerans (TL) · bu tutarın altındaki farklar uyumlu sayılır" }), tolInp]));
+    var sonKap = el("div", { id: "kb-sonuc", "aria-live": "polite" });
+    var csvBtn = el("button", { c: "btn iki", type: "button", id: "kb-csv", hidden: "hidden", m: "Karşılaştırma CSV" });
+    var kar = el("button", { c: "btn", type: "button", id: "kb-kar", m: "Karşılaştır" });
+    kap.appendChild(el("div", { c: "arac-eylem" }, [kar, csvBtn]));
+    kap.appendChild(sonKap);
+
+    var son = null;
+    kar.addEventListener("click", function () {
+      var veri = gir.map(function (g) { return { yon: g.yon, oran: g.oran, alan: g.alan, deger: $(g.id).value }; });
+      var satirlar = [];
+      EFKB.ORANLAR.forEach(function (oran) {
+        ["gelen", "giden"].forEach(function (yon) {
+          var m = veri.filter(function (v) { return v.yon === yon && v.oran === oran && v.alan === "matrah"; })[0].deger;
+          var v = veri.filter(function (v2) { return v2.yon === yon && v2.oran === oran && v2.alan === "vergi"; })[0].deger;
+          satirlar.push({ yon: yon, oran: oran, matrah: m, vergi: v });
+        });
+      });
+      var tolDeger = EFKB.sayiCoz(tolInp.value);
+      var tol = (typeof tolDeger === "number" && !isNaN(tolDeger) && tolDeger >= 0) ? tolDeger : undefined;
+      son = EFKB.karsilastir(s.ozet.kdvListe, satirlar, tol);
+      sonKap.innerHTML = "";
+      if (son.hata) { sonKap.appendChild(el("p", { c: "uyari", m: son.hata })); csvBtn.hidden = true; return; }
+      var oz = son.uyumsuz === 0 ? "Tüm satırlar uyumlu (tolerans " + tl(son.tolerans) + " TL)." : son.uyumsuz + " satırda fark ya da eksik giriş var.";
+      sonKap.appendChild(el("p", { c: "ozet", m: oz }));
+      sonKap.appendChild(tablo(["Yön", "Oran", "XML matrah", "Beyan matrah", "Fark (matrah)", "XML KDV", "Beyan KDV", "Fark (KDV)", "Durum"],
+        son.satirlar.map(function (x) {
+          return { sinif: x.durum === "fark" || x.durum === "okunamadı" || x.durum === "eksik giriş" ? "h-hata" : (x.durum === "uyumlu" ? "" : "h-uyari"),
+            h: [x.yon, "%" + x.oran, tl(x.xMatrah), tl(x.bMatrah), tl(x.fMatrah), tl(x.xVergi), tl(x.bVergi), tl(x.fVergi), x.durum] };
+        }), [2, 3, 4, 5, 6, 7]));
+      csvBtn.hidden = false;
+    });
+    csvBtn.addEventListener("click", function () {
+      if (!son || son.hata) return;
+      // Türkçe Excel için: ondalık virgül, 2 hane; boş ya da okunamayan tutar hücresi boş kalır
+      var sayi = function (x) { return (x === null || x === undefined || isNaN(x)) ? "" : x.toFixed(2).replace(".", ","); };
+      var satirCsv = [["Yön", "Oran (%)", "XML matrah", "Beyan matrah", "Fark matrah", "XML KDV", "Beyan KDV", "Fark KDV", "Durum"]].concat(son.satirlar.map(function (x) {
+        return [x.yon, x.oran, sayi(x.xMatrah), sayi(x.bMatrah), sayi(x.fMatrah), sayi(x.xVergi), sayi(x.bVergi), sayi(x.fVergi), x.durum];
+      }));
+      var metin = satirCsv.map(function (r) { return r.map(csvHucre).join(";"); }).join("\r\n");
+      indirBayt("kdv-beyan-karsilastirma-" + s.ayar.bugun + ".csv", "﻿" + metin, "text/csv;charset=utf-8");
+    });
+    return kap;
+  }
+
   function goster(s) {
     var o = s.ozet, k = $("sonuc"); k.hidden = false; k.innerHTML = "";
     if (s.ornek) k.appendChild(el("p", { c: "uyari", m: "ÖRNEK: Bu sonuçlar kurgusal örnek dosyalardan üretildi; gerçek firma, kişi veya fatura yoktur. Kendi dosyalarınızı yüklemek için yukarıdan seçin." }));
@@ -82,6 +159,7 @@
     if (o.kdvListe.length) k.appendChild(tablo(["Yön", "KDV oranı", "Fatura", "Matrah (TL)", "KDV (TL)"], o.kdvListe.map(function (x) { return { h: [x.yon, "%" + x.oran, x.adet, tl(x.matrah), tl(x.vergi)] }; }), [2, 3, 4]));
     else k.appendChild(el("p", { c: "kucuk", m: "KDV özeti için okunabilir TL fatura yok." }));
     k.appendChild(el("p", { c: "kucuk", m: "İade faturaları eksi olarak toplanır. Bu bir KDV beyannamesi değildir; yalnız yüklediğiniz dosyaların toplamıdır." }));
+    k.appendChild(kdvBeyanBolumu(s));
 
     k.appendChild(el("h3", { m: "Bulgular", style: "margin-top:24px" }));
     var filt = el("div", { c: "ef-filtre", role: "group", "aria-label": "Bulguları süz" }); var secili = "hepsi";
