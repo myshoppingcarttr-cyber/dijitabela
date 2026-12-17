@@ -1,0 +1,12 @@
+Prototip görselleri — geçici, kliniğin kendi fotoğraflarıyla değiştirilecek.
+Hepsi ücretsiz lisanslı (Pexels License / Unsplash License: ticari kullanım serbest, atıf zorunlu değil).
+Optimize edildi (yeniden boyut + JPEG sıkıştırma).
+
+operasyon-ekip.jpg  Pexels  https://www.pexels.com/photo/medical-team-performing-hair-transplant-procedure-36963686/
+greft-yakin.jpg     Pexels  https://images.pexels.com/photos/27138340/pexels-photo-27138340.jpeg (arama: https://www.pexels.com/search/hair%20transplant%20surgery/)
+dr-kerem.jpg        Pexels  https://www.pexels.com/photo/confident-male-doctor-in-white-lab-coat-portrait-37272295/  (temsili; gerçek doktor fotoğrafı konacak)
+klinik-oda.jpg      Pexels  https://www.pexels.com/photo/16571733/
+muayene.jpg         Pexels  https://www.pexels.com/photo/263201/
+sac-yakin.jpg       Unsplash https://images.unsplash.com/photo-1701885881102-de58a9e6e0a6 (https://unsplash.com/s/photos/hair-transplant)
+sac-bakim.jpg       Unsplash https://images.unsplash.com/photo-1733685373279-a10ac3f255e7 (https://unsplash.com/s/photos/hair-transplant)
+istanbul.jpg        Unsplash https://images.unsplash.com/photo-1564407727371-3eece6c58961 (https://unsplash.com/s/photos/bosphorus)

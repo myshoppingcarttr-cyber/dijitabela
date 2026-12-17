@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>XPRIME Hair — İstanbul Yolculuğu</title>
+<meta name="description" content="XPRIME Hair, İstanbul: saç ekimi yolculuğunu gün gün planla. Safir FUE, DHI, sakal ve kaş ekimi.">
+<meta name="theme-color" content="#021130">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..800&family=Red+Hat+Text:wght@400..600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<a class="skip" href="#planner" data-i18n="nav.skip">Planlayıcıya geç</a>
+
+<!-- ============ HEADER ============ -->
+<header class="top" id="top">
+  <div class="top__in">
+    <a href="#" class="brand" aria-label="XPRIME Hair Transplant"><img src="img/logo.png" alt="XPRIME Hair Transplant" width="360" height="237"></a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#journey" data-i18n="nav.journey">Yolculuk</a>
+      <a href="#planner" data-i18n="nav.planner">Planlayıcı</a>
+      <a href="#grafts" data-i18n="nav.grafts">Greft hesabı</a>
+      <a href="#results" data-i18n="nav.results">Sonuçlar</a>
+      <a href="#team" data-i18n="nav.team">Ekip</a>
+      <a href="#faq" data-i18n="nav.faq">SSS</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Dil / Language">
+      <button data-lang="tr" aria-pressed="true">TR</button><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="ar">AR</button>
+    </div>
+    <a href="#planner" class="btn btn--ink top__cta" data-i18n="cta.plan">Yolculuğumu planla</a>
+    <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="sheet" hidden>
+    <a href="#journey" data-i18n="nav.journey">Yolculuk</a>
+    <a href="#planner" data-i18n="nav.planner">Planlayıcı</a>
+    <a href="#grafts" data-i18n="nav.grafts">Greft hesabı</a>
+    <a href="#analysis" data-i18n="nav.analysis">Ücretsiz analiz</a>
+    <a href="#results" data-i18n="nav.results">Sonuçlar</a>
+    <a href="#team" data-i18n="nav.team">Ekip</a>
+    <a href="#faq" data-i18n="nav.faq">SSS</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO / COVER ============ -->
+<section class="cover">
+  <div class="cover__text">
+    <p class="kicker"><span data-i18n="hero.kicker">İstanbul · saç ekimi yolculuğu · 7 bölüm</span></p>
+    <h1 class="cover__title" data-i18n-html="hero.title">Saçın için<br>bir hafta<br><i>İstanbul.</i></h1>
+    <p class="lede" data-i18n="hero.lede">Havalimanındaki karşılamadan ilk yıkamaya, eve dönüşten 12. ay kontrolüne kadar her günü gelmeden önce bil. Planını iki dakikada çıkar, koordinatörün kendi dilinde dönsün.</p>
+    <div class="cover__ctas">
+      <a href="#planner" class="btn btn--ink btn--lg"><span data-i18n="cta.plan">Yolculuğumu planla</span> <b class="arr">→</b></a>
+      <a href="#analysis" class="btn btn--line btn--lg" data-i18n="cta.analysis">Ücretsiz fotoğraf analizi</a>
+    </div>
+    <dl class="cover__facts">
+      <div><dt data-i18n="hero.f1t">Diller</dt><dd>TR · EN · DE · العربية</dd></div>
+      <div><dt data-i18n="hero.f2t">Teknikler</dt><dd data-i18n="hero.f2d">Safir FUE · DHI · sakal · kaş</dd></div>
+      <div><dt data-i18n="hero.f3t">Takip</dt><dd data-i18n="hero.f3d">12 ay, fotoğrafla</dd></div>
+    </dl>
+  </div>
+  <figure class="cover__photo">
+    <div class="globe globe--hero" data-globe aria-hidden="true"></div>
+    <img src="img/hero.jpg" alt="Galata Kulesi ve Karaköy kıyısı, akşamüstü" width="1100" height="1650" fetchpriority="high">
+    <figcaption><span class="mono">41.0256° N, 28.9744° E</span> <span data-i18n="hero.cap">Galata, akşamüstü. Operasyondan sonraki ilk kısa yürüyüş için.</span></figcaption>
+    <div class="stub" aria-hidden="true">
+      <div class="stub__row"><span>FROM</span><b id="stubFrom">LHR</b><span class="stub__plane">✈</span><span>TO</span><b>IST</b></div>
+      <div class="stub__row stub__meta"><span data-i18n="stub.nights">3 gece</span><span>·</span><span id="stubTech">Safir FUE</span><span>·</span><span>XPRIME</span></div>
+      <div class="stub__bar"></div>
+    </div>
+  </figure>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="ribbon__track">
+  <span>Merhaba</span><i>✦</i><span>Welcome to Istanbul</span><i>✦</i><span>Willkommen in Istanbul</span><i>✦</i><span>أهلاً بك في إسطنبول</span><i>✦</i><span>Hoş geldin</span><i>✦</i>
+  <span>Merhaba</span><i>✦</i><span>Welcome to Istanbul</span><i>✦</i><span>Willkommen in Istanbul</span><i>✦</i><span>أهلاً بك في إسطنبول</span><i>✦</i><span>Hoş geldin</span><i>✦</i>
+</div></div>
+
+<!-- ============ JOURNEY (horizontal chapters) ============ -->
+<section class="journey" id="journey" aria-labelledby="journeyTitle">
+  <div class="journey__pin">
+    <div class="journey__head">
+      <p class="kicker" data-i18n="j.kicker">Bölüm I — Yolculuk</p>
+      <h2 id="journeyTitle" class="h2" data-i18n-html="j.title">Yedi durak, <i>tek bir plan.</i></h2>
+      <div class="railwrap"><ol class="rail" id="rail"></ol><div class="rail__path" aria-hidden="true"><span class="rail__plane" id="railPlane"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></div></div>
+    </div>
+    <div class="journey__viewport">
+      <div class="journey__track" id="track"></div>
+    </div>
+    <p class="journey__hint" data-i18n="j.hint">Kaydır →</p>
+  </div>
+</section>
+
+<!-- ============ PLANNER ============ -->
+<section class="planner" id="planner" aria-labelledby="plannerTitle">
+  <div class="globe globe--planner" data-globe aria-hidden="true"></div>
+  <div class="sec-head">
+    <p class="kicker" data-i18n="p.kicker">Bölüm II — Yolculuk planlayıcı</p>
+    <h2 id="plannerTitle" class="h2" data-i18n-html="p.title">Tarihini seç, <i>gerisini biz dizelim.</i></h2>
+    <p class="sec-lede" data-i18n="p.lede">Seçimlerin sağdaki biniş kartına anında işlenir. Gönderdiğinde plan doğrudan koordinatörünün ekranına düşer.</p>
+  </div>
+  <div class="planner__grid">
+    <form class="pform" id="pform" onsubmit="return false">
+      <fieldset class="pf">
+        <legend><span class="pf__n">01</span> <span data-i18n="p.date">Varış tarihi</span></legend>
+        <div class="pf__row">
+          <input type="date" id="pDate" class="input" required>
+          <label class="sel"><span class="sr" data-i18n="p.from">Nereden</span>
+            <select id="pFrom">
+              <option value="LHR">London · LHR</option><option value="MAN">Manchester · MAN</option><option value="FRA">Frankfurt · FRA</option><option value="DUS">Düsseldorf · DUS</option><option value="MUC">München · MUC</option><option value="AMS">Amsterdam · AMS</option><option value="DXB">Dubai · DXB</option><option value="RUH">Riyadh · RUH</option><option value="DOH">Doha · DOH</option><option value="ESB">Ankara · ESB</option><option value="ADB">İzmir · ADB</option><option value="IST">İstanbul</option>
+            </select></label>
+        </div>
+      </fieldset>
+      <fieldset class="pf">
+        <legend><span class="pf__n">02</span> <span data-i18n="p.tech">Teknik</span></legend>
+        <div class="chips chips--tech" id="pTech">
+          <label><input type="radio" name="tech" value="fue" checked><span><b data-i18n="tech.fue">Safir FUE</b><small data-i18n="p.t.fue">Geniş alanlar için, safir uçlu kanal</small></span></label>
+          <label><input type="radio" name="tech" value="dhi"><span><b>DHI</b><small data-i18n="p.t.dhi">İmplanter kalemle, traşsız seçenek</small></span></label>
+          <label><input type="radio" name="tech" value="beard"><span><b data-i18n="p.t.beardT">Sakal</b><small data-i18n="p.t.beard">Seyrek bölge ve hat düzeltme</small></span></label>
+          <label><input type="radio" name="tech" value="brow"><span><b data-i18n="p.t.browT">Kaş</b><small data-i18n="p.t.brow">Tek tek yönlendirilmiş kök</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="pf">
+        <legend><span class="pf__n">03</span> <span data-i18n="p.nights">Otel gecesi</span></legend>
+        <div class="stepper">
+          <button type="button" id="nMinus" aria-label="−">−</button>
+          <output id="nOut">3</output>
+          <button type="button" id="nPlus" aria-label="+">+</button>
+          <span class="stepper__note" data-i18n="p.nightsNote">Önerilen: 3 gece (2 gece pakete dahil)</span>
+        </div>
+      </fieldset>
+      <fieldset class="pf">
+        <legend><span class="pf__n">04</span> <span data-i18n="p.addons">Eklemeler</span></legend>
+        <div class="chips chips--add" id="pAdd">
+          <label><input type="checkbox" value="vip" checked><span data-i18n="p.a.vip">VIP transfer</span></label>
+          <label><input type="checkbox" value="translator"><span data-i18n="p.a.tr">Tercüman</span></label>
+          <label><input type="checkbox" value="prp"><span>PRP</span></label>
+          <label><input type="checkbox" value="companion"><span data-i18n="p.a.comp">Refakatçi</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="pf">
+        <legend><span class="pf__n">05</span> <span data-i18n="p.lang">Koordinatör dili</span></legend>
+        <div class="pf__row">
+          <select id="pLang" class="input">
+            <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="nl">Nederlands</option>
+          </select>
+          <div class="cur" role="group" aria-label="Para birimi" id="pCur">
+            <button type="button" data-cur="TRY">₺ TRY</button><button type="button" data-cur="EUR">€ EUR</button><button type="button" data-cur="GBP">£ GBP</button><button type="button" data-cur="USD">$ USD</button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- BOARDING PASS -->
+    <div class="passwrap">
+      <article class="pass" id="pass" aria-live="polite">
+        <header class="pass__top">
+          <img class="pass__logo" src="img/logo-beyaz.png" alt="XPRIME" width="420" height="276">
+          <span class="pass__type" data-i18n="pass.type">Yol planı · Biniş kartı</span>
+        </header>
+        <div class="pass__route">
+          <div><small data-i18n="pass.from">Kalkış</small><b id="psFrom">LHR</b></div>
+          <div class="pass__line"><span>✈</span></div>
+          <div><small data-i18n="pass.to">Varış</small><b>IST</b></div>
+        </div>
+        <div class="pass__meta">
+          <div><small data-i18n="pass.arr">Geliş</small><span id="psArr">—</span></div>
+          <div><small data-i18n="pass.dep">Dönüş</small><span id="psDep">—</span></div>
+          <div><small data-i18n="pass.tech">Teknik</small><span id="psTech">Safir FUE</span></div>
+          <div><small data-i18n="pass.lang">Dil</small><span id="psLang">TR</span></div>
+        </div>
+        <ol class="pass__days" id="psDays"></ol>
+        <div class="pass__perf" aria-hidden="true"></div>
+        <div class="pass__price">
+          <table id="psLines"></table>
+          <div class="pass__total"><span data-i18n="pass.total">Her şey dahil örnek toplam</span><b id="psTotal">—</b></div>
+          <p class="pass__note" data-i18n="pass.note">Örnek fiyattır, örnek kurla çevrilmiştir. Kesin plan ve fiyat, fotoğraflarını hekim değerlendirdikten sonra yazılı olarak iletilir.</p>
+        </div>
+        <footer class="pass__foot">
+          <button type="button" class="btn btn--gold" id="sendPlan"><span data-i18n="p.send">Planımı gönder</span> <b class="arr">→</b></button>
+          <button type="button" class="btn btn--ghost" id="printPlan" data-i18n="p.print">Yazdır / PDF</button>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRAFT ESTIMATOR ============ -->
+<section class="grafts" id="grafts" aria-labelledby="graftTitle">
+  <div class="sec-head">
+    <p class="kicker" data-i18n="g.kicker">Bölüm III — Greft hesabı</p>
+    <h2 id="graftTitle" class="h2" data-i18n-html="g.title">Ayna değil, <i>harita.</i></h2>
+    <p class="sec-lede" data-i18n="g.lede">Norwood ölçeğinde sana en yakın görünümü seç. Aralık bir başlangıç fikridir; kesin sayı donör bölge muayenesiyle belirlenir.</p>
+  </div>
+  <div class="grafts__grid">
+    <div class="stages" id="stages" role="radiogroup" aria-label="Norwood"></div>
+    <div class="gview">
+      <div class="gview__map" id="gmap"></div>
+      <div class="gview__read">
+        <p class="mono gview__stage" id="gStage">NORWOOD 3</p>
+        <p class="gview__range"><b id="gRange">1.800 – 2.500</b> <span data-i18n="g.unit">greft</span></p>
+        <p class="gview__desc" id="gDesc"></p>
+        <div class="gview__bar"><span id="gBar"></span></div>
+        <p class="gview__note" data-i18n="g.note">Tahmini aralıktır, tanı yerine geçmez.</p>
+        <div class="gview__ctas">
+          <button class="btn btn--ink" id="gToPlan"><span data-i18n="g.toPlan">Bu aralıkla planla</span> <b class="arr">→</b></button>
+          <a href="#analysis" class="btn btn--line" data-i18n="g.toAnalysis">Fotoğrafla netleştir</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYSIS ============ -->
+<section class="analysis" id="analysis" aria-labelledby="anTitle">
+  <div class="analysis__in">
+    <div class="analysis__intro">
+      <p class="kicker kicker--gold" data-i18n="a.kicker">Bölüm IV — Ücretsiz online analiz</p>
+      <h2 id="anTitle" class="h2 h2--light" data-i18n-html="a.title">Üç fotoğraf, <i>bir hekim görüşü.</i></h2>
+      <p class="sec-lede sec-lede--light" data-i18n="a.lede">Önden, tepeden ve arkadan çekilmiş üç fotoğraf yeterli. Dr. Kerem Aydın'ın ekibi değerlendirir; greft aralığı ve teknik önerisi kendi dilinde gelir.</p>
+      <ul class="tips">
+        <li data-i18n="a.tip1">Gün ışığında, saçlar kuru ve şekilsiz</li>
+        <li data-i18n="a.tip2">Telefon kafa hizasında, flaş kapalı</li>
+        <li data-i18n="a.tip3">Tepeyi çekmek için bir yakınından yardım iste</li>
+      </ul>
+    </div>
+    <form class="aform" id="aform" novalidate>
+      <div class="shots">
+        <label class="shot" data-k="front"><input type="file" accept="image/*" capture="user"><span class="shot__ph"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="30" rx="16" ry="20"/><path d="M15 24q15-14 30 0"/></svg><b data-i18n="a.front">Ön</b><small data-i18n="a.add">Fotoğraf ekle</small></span><img alt=""></label>
+        <label class="shot" data-k="top"><input type="file" accept="image/*"><span class="shot__ph"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="30" rx="18" ry="22"/><circle cx="30" cy="30" r="7"/></svg><b data-i18n="a.top">Tepe</b><small data-i18n="a.add">Fotoğraf ekle</small></span><img alt=""></label>
+        <label class="shot" data-k="back"><input type="file" accept="image/*"><span class="shot__ph"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="30" rx="16" ry="20"/><path d="M16 36q14 10 28 0"/></svg><b data-i18n="a.back">Arka / donör</b><small data-i18n="a.add">Fotoğraf ekle</small></span><img alt=""></label>
+      </div>
+      <div class="aform__fields">
+        <label class="fld"><span data-i18n="f.name">Ad soyad</span><input name="name" class="input" autocomplete="name" required></label>
+        <label class="fld"><span data-i18n="f.phone">Telefon / WhatsApp</span>
+          <span class="phone"><select name="cc" class="input"><option>+90</option><option>+44</option><option>+49</option><option>+31</option><option>+971</option><option>+966</option><option>+974</option><option>+1</option></select><input name="phone" class="input" inputmode="tel" autocomplete="tel-national" required></span></label>
+        <label class="fld"><span data-i18n="a.age">Yaş</span><input name="age" class="input" inputmode="numeric" maxlength="2"></label>
+        <label class="fld"><span data-i18n="a.since">Dökülme ne zamandır?</span>
+          <select name="since" class="input"><option value="1" data-i18n="a.s1">1 yıldan az</option><option value="3" data-i18n="a.s2">1–3 yıl</option><option value="5" data-i18n="a.s3">3–5 yıl</option><option value="9" data-i18n="a.s4">5 yıldan fazla</option></select></label>
+      </div>
+      <label class="consent"><input type="checkbox" name="kvkk" required> <span data-i18n-html="f.kvkk">Fotoğraflarımın ve iletişim bilgilerimin değerlendirme için işlenmesine ilişkin <a href="#kvkk" class="kv">KVKK aydınlatma metnini</a> okudum, açık rıza veriyorum.</span></label>
+      <p class="ferr" id="aErr" hidden></p>
+      <button class="btn btn--gold btn--lg" type="submit"><span data-i18n="a.send">Analizimi gönder</span> <b class="arr">→</b></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="results" id="results" aria-labelledby="resTitle">
+  <div class="sec-head">
+    <p class="kicker" data-i18n="r.kicker">Bölüm V — Sonuçlar ve hikâyeler</p>
+    <h2 id="resTitle" class="h2" data-i18n-html="r.title">On iki ay, <i>sabırla.</i></h2>
+    <p class="sec-lede" data-i18n="r.lede">Yeni saçlar bir anda değil, aylar içinde gelir. Aşağıdaki karşılaştırma bir çizimdir; gerçek hasta fotoğrafları, hastaların yazılı izniyle buraya eklenecek.</p>
+  </div>
+  <div class="results__grid">
+    <div class="ba" id="ba" dir="ltr">
+      <div class="ba__img ba__after" id="baAfter"></div>
+      <div class="ba__img ba__before" id="baBefore"></div>
+      <div class="ba__handle" id="baHandle" role="slider" tabindex="0" aria-label="Önce / sonra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⟷</span></div>
+      <span class="ba__lab ba__lab--l" data-i18n="r.before">Önce</span><span class="ba__lab ba__lab--r" data-i18n="r.after">12. ay</span>
+      <span class="ba__tag" data-i18n="r.illus">Temsili çizim</span>
+    </div>
+    <div class="months">
+      <h3 class="h3" data-i18n="r.mTitle">Takvimde neler olur?</h3>
+      <ol>
+        <li><b data-i18n="r.m0">1–2. hafta</b><span data-i18n="r.m0d">Kabuklar yıkamayla dökülür, kızarıklık azalır.</span></li>
+        <li><b data-i18n="r.m1">1–3. ay</b><span data-i18n="r.m1d">Ekilen kılların dökülmesi beklenen bir süreçtir; kökler yerinde kalır.</span></li>
+        <li><b data-i18n="r.m2">3–6. ay</b><span data-i18n="r.m2d">İnce yeni kıllar çıkmaya başlar.</span></li>
+        <li><b data-i18n="r.m3">6–9. ay</b><span data-i18n="r.m3d">Kalınlaşma ve yoğunluk artışı görülür.</span></li>
+        <li><b data-i18n="r.m4">12. ay</b><span data-i18n="r.m4d">Son değerlendirme; süre kişiden kişiye değişir.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 class="h3 stories__h" data-i18n="r.stories">Hasta video hikâyeleri</h3>
+  <div class="stories" id="stories"></div>
+
+  <h3 class="h3 stories__h" data-i18n="r.reviews">Kartpostallar</h3>
+  <p class="demo-note" data-i18n="r.reviewsNote">Örnek yorumlardır (demo). Yayında yalnızca Google ve doğrulanmış hasta yorumları yer alır.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team" id="team" aria-labelledby="teamTitle">
+  <div class="sec-head">
+    <p class="kicker" data-i18n="t.kicker">Bölüm VI — Seni karşılayanlar</p>
+    <h2 id="teamTitle" class="h2" data-i18n-html="t.title">Telefonda duyduğun ses, <i>kapıda karşılayan yüz.</i></h2>
+  </div>
+  <div class="team__grid">
+    <figure class="person person--lead">
+      <img src="img/dr-kerem.jpg" alt="Dr. Kerem Aydın" loading="lazy" width="700" height="887">
+      <figcaption><b>Dr. Kerem Aydın</b><span data-i18n="t.kerem">Medikal Direktör · saç çizgisi tasarımı ve operasyon planı</span><small>TR · EN</small></figcaption>
+    </figure>
+    <figure class="person">
+      <img src="img/selin.jpg" alt="Selin" loading="lazy" width="560" height="700">
+      <figcaption><b>Selin</b><span data-i18n="t.selin">Uluslararası hasta koordinatörü · transfer, otel, tercüman</span><small>EN · DE · AR</small></figcaption>
+    </figure>
+    <figure class="person">
+      <img src="img/emre.jpg" alt="Emre" loading="lazy" width="700" height="900">
+      <figcaption><b>Emre</b><span data-i18n="t.emre">Hasta danışmanı · Türkiye'den gelen hastalar</span><small>TR</small></figcaption>
+    </figure>
+    <figure class="person">
+      <img src="img/op-team.jpg" alt="" loading="lazy" width="700" height="894">
+      <figcaption><b data-i18n="t.opT">Operasyon ekibi</b><span data-i18n="t.op">Hekim gözetiminde çalışan sağlık personeli</span><small>XPRIME</small></figcaption>
+    </figure>
+  </div>
+  <p class="demo-note" data-i18n="t.note">Ekip fotoğrafları temsilidir; klinik çekimiyle değiştirilecek.</p>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+  <div class="faq__in">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="q.kicker">Bölüm VII — Sorular</p>
+      <h2 id="faqTitle" class="h2" data-i18n-html="q.title">Valizini hazırlamadan <i>önce.</i></h2>
+      <button class="btn btn--line" id="faqChat"><span data-i18n="q.ask">Asistana sor</span></button>
+    </div>
+    <div class="faq__list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <img src="img/bosphorus.jpg" alt="" loading="lazy" class="closing__bg">
+  <div class="closing__in">
+    <p class="kicker kicker--gold">IST · XPRIME</p>
+    <h2 class="closing__t" data-i18n-html="c.title">Biletini sen al,<br><i>gerisi bizde.</i></h2>
+    <div class="cover__ctas">
+      <a href="#planner" class="btn btn--gold btn--lg"><span data-i18n="cta.plan">Yolculuğumu planla</span> <b class="arr">→</b></a>
+      <a class="btn btn--ghost btn--lg wa-link" href="https://wa.me/905000000000" target="_blank" rel="noopener" data-i18n="cta.wa">WhatsApp'tan yaz</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div>
+      <a href="#" class="brand brand--foot"><img src="img/logo-beyaz.png" alt="XPRIME Hair Transplant" width="420" height="276" loading="lazy"></a>
+      <p data-i18n="foot.city">Saç ekimi kliniği · İstanbul</p>
+    </div>
+    <div>
+      <p><a class="wa-link" href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp +90 500 000 00 00</a></p>
+      <p><a href="https://www.instagram.com/xprimesacekim/" target="_blank" rel="noopener">Instagram @xprimesacekim</a></p>
+      <p><a href="#kvkk" class="kv" data-i18n="foot.kvkk">KVKK aydınlatma metni</a></p>
+    </div>
+    <p class="foot__legal" data-i18n="foot.legal">Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır, tanı ve tedavi yerine geçmez. Tedavi planı hekim muayenesi sonrasında belirlenir; sonuçlar kişiden kişiye değişir. Fiyatlar örnektir.</p>
+  </div>
+</footer>
+
+<!-- floating -->
+<div class="fabs">
+  <button class="fab fab--chat" id="chatOpen" aria-label="Asistan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="chat.fab">Asistan</span></button>
+  <a class="fab fab--wa wa-link" href="https://wa.me/905000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+</div>
+<nav class="mbar" aria-label="Hızlı">
+  <a href="#planner" class="mbar__plan"><span data-i18n="cta.planShort">Planla</span></a>
+  <button id="chatOpen2"><span data-i18n="chat.fab">Asistan</span></button>
+  <a class="mbar__wa wa-link" href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<!-- chat -->
+<aside class="chat" id="chat" hidden aria-label="Asistan">
+  <header class="chat__h"><div><b>XPRIME</b> <span data-i18n="chat.title">Yolculuk asistanı</span><small data-i18n="chat.sub">Otomatik yanıtlar · koordinatör mesai saatinde devralır</small></div><button id="chatClose" aria-label="Kapat">×</button></header>
+  <div class="chat__log" id="chatLog"></div>
+  <div class="chat__quick" id="chatQuick"></div>
+  <form class="chat__f" id="chatForm"><input id="chatIn" class="input" autocomplete="off"><button class="btn btn--ink" data-i18n="chat.send">Gönder</button></form>
+</aside>
+
+<!-- modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal__x" id="mClose" aria-label="Kapat">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<!-- print-only -->
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script src="/ornek/_dijitabela/filigran.js" data-gucu="0.035" data-kredi="1"></script>
+</body>
+</html>
