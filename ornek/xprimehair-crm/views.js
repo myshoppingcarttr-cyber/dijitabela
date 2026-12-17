@@ -38,7 +38,7 @@
     const hr = new Date().getHours(), greet = hr < 12 ? 'Günaydın' : hr < 18 ? 'İyi günler' : 'İyi akşamlar';
     const fn = XP.user.name.startsWith('Dr') ? XP.user.name.split(' ').slice(0, 2).join(' ') + ' Bey' : XP.user.name.split(' ')[0] + ' Bey';
     el.innerHTML = `
-    <div class="hero"><div class="hi"><small>XPRIME Hair · ${XP.role}</small><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · klinik için günün özeti</p></div>
+    <div class="hero"><div class="hi"><small>XPRIME Hair · ${XP.role}</small><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · klinik için günün özeti</p><div class="row wrap" style="gap:8px;margin-top:14px"><button class="btn gold sm" onclick="XP.newLeadModal()">＋ Yeni Lead</button><button class="btn sm" onclick="XP.importModal()">⇪ Excel'den lead aktar</button></div></div>
       <div class="hs"><div><b>${newToday}</b><span>yeni lead</span></div><div><b>${opsToday.length}</b><span>operasyon</span></div><div><b>${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length}</b><span>randevu</span></div><div><b>${S.leads.filter(l => l.stage === 'offer').length}</b><span>açık teklif</span></div></div></div>
     <div class="grid g4">
       <div class="card kpi gold"><div class="lb"><span class="ki">${XP.ic('lead', 17)}</span>Bugün gelen lead</div><div class="vl">${newToday}</div><div class="tr"><b class="up" style="color:#7EE2A8">▲ %18</b> dünün aynı saatine göre</div>${XP.chart.spark([4, 7, 5, 9, 8, 11, 9, 13, newToday + 6], '#E3C77A')}</div>
@@ -92,6 +92,7 @@
       <select class="inp" style="width:190px;height:36px" onchange="XP.leadSrc(this.value)"><option value="all">Tüm kaynaklar</option>${S.sources.map(s => `<option value="${s.id}" ${leadSrc === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
       <span class="sp"></span>
       <span class="small muted">${L.length} kayıt · potansiyel <b>${XP.money(L.filter(l => !['done', 'lost'].includes(l.stage)).reduce((s, l) => s + XP.toTRY(l.value, l.cur), 0))}</b></span>
+      <button class="btn" onclick="XP.exportLeads()">⇩ Excel'e aktar</button>
       <button class="btn" onclick="XP.importModal()">⇪ Excel'den içe aktar</button>
       <button class="btn gold" onclick="XP.newLeadModal()">＋ Yeni Lead</button>
     </div>
@@ -142,32 +143,235 @@
     XP.save(); XP.refresh();
   };
 
-  XP.newLeadModal = () => XP.modal(`<div class="mh"><h3>Yeni lead</h3><span class="sp"></span><button class="btn ghost" onclick="XP.closeModal()">✕</button></div>
-    <div class="mb"><div class="grid g2" style="gap:12px">
-      <div class="fld"><label>Ad Soyad</label><input class="inp" id="nlName" value="Hasan Güneş"></div>
-      <div class="fld"><label>Telefon</label><input class="inp" id="nlPhone" value="+90 535 412 88 19"></div>
-      <div class="fld"><label>Kaynak</label><select class="inp" id="nlSrc">${S.sources.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
-      <div class="fld" style="display:none"><label>Şube</label><select class="inp" id="nlBr">${S.branches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select></div>
-      <div class="fld"><label>İlgilendiği işlem</label><select class="inp" id="nlPkg">${S.packages.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
-      <div class="fld"><label>Atama</label><select class="inp" id="nlOwner"><option value="auto">Otomatik (dil + yük dengesi)</option>${S.users.filter(u => u.role === 'Satış Temsilcisi').map(u => `<option value="${u.id}">${u.name}</option>`).join('')}</select></div>
-    </div><label class="row small" style="margin-top:6px;gap:8px"><input type="checkbox" checked> KVKK aydınlatma metni onaylandı</label><label class="row small" style="margin-top:6px;gap:8px"><input type="checkbox" checked> Ticari ileti izni (İYS'ye gönderilecek)</label></div>
-    <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button><button class="btn pri" onclick="XP.saveNewLead()">Kaydet & karşılama mesajı gönder</button></div>`);
-  XP.saveNewLead = () => {
-    const g = id => document.getElementById(id).value;
-    const br = g('nlBr'); let owner = g('nlOwner');
-    if (owner === 'auto') owner = br === 'brs' ? 'u9' : br === 'ist' ? 'u4' : 'u6';
-    const l = { id: 'L' + (4000 + S.leads.length), name: g('nlName'), phone: g('nlPhone'), country: 'TR', countryName: 'Türkiye', lang: 'TR', email: '', source: g('nlSrc'), campaign: null, stage: 'new', created: new Date().toISOString(), owner, branch: br, norwood: 3, grafts: 2500, pkg: g('nlPkg'), cur: 'TRY', value: S.packages.find(p => p.id === g('nlPkg')).base.TRY, score: 70, age: 34, gender: 'E', notes: [], tags: [], kvkk: true, iys: true, fresh: true };
-    S.leads.unshift(l); XP.save(); XP.closeModal();
-    XP.toast('Lead oluşturuldu', `${l.name} → ${XP.userById(owner).name} · WhatsApp karşılaması gönderildi`, '✓');
-    XP.go('leads');
+  /* =================== MANUEL LEAD + EXCEL İÇE / DIŞA AKTARIM =================== */
+  const trKey = s => String(s || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]/g, '');
+  const phoneKey = p => String(p || '').replace(/\D/g, '').slice(-10);
+  const normPhone = p => {
+    let d = String(p || '').trim().replace(/[^\d+]/g, '');
+    if (!d) return '';
+    if (d.startsWith('00')) d = '+' + d.slice(2);
+    if (!d.startsWith('+')) { d = d.replace(/^0+/, ''); d = (d.length === 10 && d[0] === '5') ? '+90' + d : '+' + d; }
+    if (d.startsWith('+90') && d.length === 13) d = `+90 ${d.slice(3, 6)} ${d.slice(6, 9)} ${d.slice(9, 11)} ${d.slice(11)}`;
+    return d;
   };
-  XP.importModal = () => XP.modal(`<div class="mh"><h3>Excel / CSV'den içe aktar</h3><span class="sp"></span><button class="btn ghost" onclick="XP.closeModal()">✕</button></div><div class="mb">
-    <div style="border:2px dashed var(--line);border-radius:14px;padding:30px;text-align:center"><div style="font-size:34px">📄</div><b>eski-hastalar-2024.xlsx</b><div class="small muted">1.284 satır · 9 sütun algılandı</div></div>
-    <table class="tb" style="margin-top:14px"><thead><tr><th>Excel sütunu</th><th>CRM alanı</th><th>Durum</th></tr></thead><tbody>
-    ${[['Ad Soyad', 'Ad Soyad'], ['Cep Tel', 'Telefon (otomatik +90)'], ['Ekim Tarihi', 'Operasyon tarihi'], ['Greft', 'Greft sayısı'], ['Ücret', 'Toplam tutar'], ['Doktor', 'Doktor']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="chip g">✓ eşlendi</span></td></tr>`).join('')}
-    <tr><td>Telefon (tekrar)</td><td>—</td><td><span class="chip o">37 mükerrer kayıt birleştirilecek</span></td></tr></tbody></table>
-    <div class="note" style="margin-top:12px">💡 Eski hasta listeniz tek seferde hasta kartlarına aktarılır; mükerrer numaralar birleştirilir.</div></div>
-    <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button><button class="btn pri" onclick="XP.closeModal();XP.toast('İçe aktarım tamamlandı','1.247 kişi eklendi · 37 mükerrer birleştirildi','⇪')">İçe aktar</button></div>`);
+  const findDup = p => { const k = phoneKey(p); return k.length >= 7 ? S.leads.find(l => phoneKey(l.phone) === k) : null; };
+  const PREF = [['+90', 'TR'], ['+49', 'DE'], ['+44', 'GB'], ['+31', 'NL'], ['+966', 'SA'], ['+971', 'AE'], ['+33', 'FR'], ['+1', 'US']];
+  const countryOf = (val, phone) => {
+    const k = trKey(val);
+    let c = k && S.countries.find(x => trKey(x.c) === k || trKey(x.n) === k || (k.length > 3 && trKey(x.n).startsWith(k.slice(0, 4))));
+    if (!c && k) { const al = { turkey: 'TR', turkiye: 'TR', germany: 'DE', deutschland: 'DE', uk: 'GB', unitedkingdom: 'GB', england: 'GB', netherlands: 'NL', saudiarabia: 'SA', suudiarabistan: 'SA', uae: 'AE', france: 'FR', usa: 'US', amerika: 'US' }[k]; if (al) c = S.countries.find(x => x.c === al); }
+    if (!c) { const n = normPhone(phone).replace(/\s/g, ''); const m = PREF.find(([p]) => n.startsWith(p)); c = S.countries.find(x => x.c === (m ? m[1] : 'TR')); }
+    return c || S.countries.find(x => x.c === 'TR');
+  };
+  const pkgOf = val => { const k = trKey(val); if (!k) return S.packages[0]; return S.packages.find(p => trKey(p.name).includes(k) || k.includes(trKey(p.name).slice(0, 5))) || (k.includes('dhi') ? S.packages.find(p => p.id === 'dhi') : k.includes('sakal') || k.includes('beard') ? S.packages.find(p => p.id === 'beard') : k.includes('kas') || k.includes('brow') ? S.packages.find(p => p.id === 'brow') : S.packages[0]); };
+  const srcOf = (val, def) => { const k = trKey(val); if (!k) return def; const s = S.sources.find(x => trKey(x.id) === k || trKey(x.name).includes(k) || k.includes(trKey(x.short))); return s ? s.id : (k.includes('face') || k.includes('meta') ? 'meta' : k.includes('insta') ? 'instagram' : k.includes('tel') || k.includes('ara') ? 'phone' : k.includes('tavsiye') || k.includes('ref') ? 'ref' : def); };
+  const autoOwner = lang => lang === 'TR' ? 'u6' : 'u4';
+  const nextId = () => 'L' + (Math.max(4000, ...S.leads.map(l => +String(l.id).slice(1) || 0)) + 1);
+  const mkLead = o => {
+    const co = countryOf(o.country, o.phone), pkg = o.pkg ? (S.packages.find(p => p.id === o.pkg) || pkgOf(o.pkg)) : S.packages[0];
+    const grafts = +String(o.grafts || '').replace(/\D/g, '') || 2500, now = new Date().toISOString();
+    const l = { id: nextId(), name: o.name.trim(), phone: normPhone(o.phone), country: co.c, countryName: co.n, lang: co.lang, email: (o.email || '').trim(), source: o.source || 'phone', campaign: null, stage: o.stage || 'new', created: now, lastContact: now, firstResponseMin: null, owner: o.owner && o.owner !== 'auto' ? o.owner : autoOwner(co.lang), branch: S.branches[0].id, norwood: Math.max(2, Math.min(7, Math.round(grafts / 650))), grafts, pkg: pkg.id, cur: co.cur, value: Math.round(pkg.base[co.cur] * (grafts > 3500 ? 1.15 : 1) / 10) * 10, score: 60, age: 0, gender: 'E', notes: [], tags: o.tags || [], kvkk: o.kvkk !== false, iys: !!o.iys, fresh: true };
+    if (o.note) l.notes.push({ by: XP.user.id, at: now, text: String(o.note).trim() });
+    return l;
+  };
+
+  XP.newLeadModal = () => XP.modal(`<div class="mh"><h3>＋ Yeni lead ekle</h3><span class="sp"></span><button class="btn ghost" onclick="XP.closeModal()">✕</button></div>
+    <div class="mb"><div class="grid g2" style="gap:12px">
+      <div class="fld"><label>Ad Soyad *</label><input class="inp" id="nlName" placeholder="Örn. Hasan Güneş" autocomplete="off"></div>
+      <div class="fld"><label>Telefon *</label><input class="inp" id="nlPhone" placeholder="0535 412 88 19 veya +49…" inputmode="tel" autocomplete="off" oninput="XP.nlDup(this.value)"></div>
+      <div class="fld"><label>E-posta</label><input class="inp" id="nlMail" placeholder="isteğe bağlı" autocomplete="off"></div>
+      <div class="fld"><label>Ülke</label><select class="inp" id="nlCountry"><option value="">Telefondan otomatik algıla</option>${S.countries.map(c => `<option value="${c.c}">${c.n}</option>`).join('')}</select></div>
+      <div class="fld"><label>Kaynak</label><select class="inp" id="nlSrc">${S.sources.map(s => `<option value="${s.id}" ${s.id === 'phone' ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>İlgilendiği işlem</label><select class="inp" id="nlPkg">${S.packages.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>Tahmini greft</label><input class="inp" id="nlGraft" placeholder="Örn. 3000" inputmode="numeric"></div>
+      <div class="fld"><label>Aşama</label><select class="inp" id="nlStage">${S.stages.filter(s => s.id !== 'lost').map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>Satışçı</label><select class="inp" id="nlOwner"><option value="auto">Otomatik (dile göre)</option>${S.users.filter(u => u.role === 'Satış Temsilcisi').map(u => `<option value="${u.id}">${u.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>Etiket</label><select class="inp" id="nlTag"><option value="">—</option>${['Sıcak', 'VIP', 'Taksit', 'Video görüşme', 'Referans'].map(t => `<option>${t}</option>`).join('')}</select></div>
+    </div>
+    <div class="fld" style="margin-top:12px"><label>Not</label><textarea class="inp" id="nlNote" rows="2" style="height:auto;padding:10px" placeholder="Görüşme notu, istediği tarih, bütçe…"></textarea></div>
+    <div id="nlMsg" style="margin-top:10px"></div>
+    <label class="row small" style="margin-top:8px;gap:8px"><input type="checkbox" id="nlKvkk" checked> KVKK aydınlatma metni onaylandı</label><label class="row small" style="margin-top:6px;gap:8px"><input type="checkbox" id="nlIys"> Ticari ileti izni (İYS)</label></div>
+    <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button><button class="btn" onclick="XP.saveNewLead(true)">Kaydet + yenisini ekle</button><button class="btn pri" onclick="XP.saveNewLead()">Kaydet</button></div>`);
+  XP.nlDup = v => {
+    const m = document.getElementById('nlMsg'); if (!m) return; const d = findDup(v);
+    m.innerHTML = d ? `<div class="note" style="border-color:#F0A35E">⚠ Bu numara zaten kayıtlı: <b>${e(d.name)}</b> · ${XP.stage(d.stage).name} · ${XP.userById(d.owner).name} <button class="btn sm" style="margin-left:8px" onclick="XP.closeModal();XP.openLead('${d.id}')">Kartı aç</button></div>` : '';
+  };
+  XP.saveNewLead = again => {
+    const g = id => (document.getElementById(id) || {}).value || '';
+    const name = g('nlName').trim(), phone = g('nlPhone').trim(), m = document.getElementById('nlMsg');
+    const err = t => { m.innerHTML = `<div class="note" style="border-color:#E5484D;color:#E5484D">${t}</div>`; };
+    if (name.length < 3) return err('Ad soyad girin.');
+    if (phoneKey(phone).length < 10) return err('Geçerli bir telefon numarası girin.');
+    const d = findDup(phone); if (d) return err(`Bu numara zaten <b>${e(d.name)}</b> adına kayıtlı. Mükerrer kayıt açılmadı.`);
+    const l = mkLead({ name, phone, email: g('nlMail'), country: g('nlCountry'), source: g('nlSrc'), pkg: g('nlPkg'), grafts: g('nlGraft'), stage: g('nlStage'), owner: g('nlOwner'), note: g('nlNote'), tags: g('nlTag') ? [g('nlTag')] : [], kvkk: document.getElementById('nlKvkk').checked, iys: document.getElementById('nlIys').checked });
+    S.leads.unshift(l); XP.save();
+    XP.toast('Lead eklendi', `${XP.flag(l.country)} ${e(l.name)} → ${XP.userById(l.owner).name}'a atandı`, '✓', '#2FA36B', `<button class="btn sm gold" onclick="XP.openLead('${l.id}')">Kartı aç</button>`);
+    if (again) { XP.newLeadModal(); if (XP.view === 'leads') XP.refresh(); setTimeout(() => { const i = document.getElementById('nlName'); i && i.focus(); }, 30); }
+    else { XP.closeModal(); XP.go('leads'); }
+  };
+
+  /* ---- Dosya okuma: CSV + XLSX (kütüphanesiz) ---- */
+  const parseCSV = txt => {
+    txt = txt.replace(/^﻿/, '');
+    const first = txt.split(/\r?\n/)[0] || '', cnt = ch => first.split(ch).length;
+    const sep = [';', ',', '\t'].sort((a, b) => cnt(b) - cnt(a))[0];
+    const rows = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) { if (c === '"') { if (txt[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === sep) { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += c;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  };
+  const unzip = async buf => {
+    const dv = new DataView(buf), u8 = new Uint8Array(buf), out = {}; let eo = -1;
+    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eo = i; break; }
+    if (eo < 0) throw new Error('zip');
+    let p = dv.getUint32(eo + 16, true); const n = dv.getUint16(eo + 10, true), dec = new TextDecoder();
+    for (let k = 0; k < n; k++) {
+      const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+      const name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+      const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), data = u8.slice(ds, ds + size);
+      out[name] = { method, data };
+      p += 46 + nl + xl + cl;
+    }
+    out.read = async nm => { const f = out[nm]; if (!f) return null; if (f.method === 0) return dec.decode(f.data); return await new Response(new Blob([f.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); };
+    return out;
+  };
+  const parseXLSX = async buf => {
+    const z = await unzip(buf), X = s => new DOMParser().parseFromString(s, 'application/xml');
+    const ss = []; const sst = await z.read('xl/sharedStrings.xml');
+    if (sst) X(sst).querySelectorAll('si').forEach(si => ss.push([...si.querySelectorAll('t')].map(t => t.textContent).join('')));
+    let sheet = 'xl/worksheets/sheet1.xml';
+    const wb = await z.read('xl/workbook.xml'), rels = await z.read('xl/_rels/workbook.xml.rels');
+    if (wb && rels) { const s1 = X(wb).querySelector('sheet'); const rid = s1 && (s1.getAttribute('r:id') || s1.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')); const r = rid && [...X(rels).querySelectorAll('Relationship')].find(x => x.getAttribute('Id') === rid); if (r) { const t = r.getAttribute('Target').replace(/^\/?xl\//, '').replace(/^\//, ''); sheet = 'xl/' + t; } }
+    const sx = await z.read(sheet) || await z.read(Object.keys(z).find(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)));
+    if (!sx) throw new Error('sheet');
+    const rows = [];
+    X(sx).querySelectorAll('sheetData > row').forEach(rw => {
+      const ri = (+rw.getAttribute('r') || rows.length + 1) - 1, arr = [];
+      rw.querySelectorAll('c').forEach((c, ci) => {
+        const ref = c.getAttribute('r'); let col = ci;
+        if (ref) { col = 0; for (const ch of ref.replace(/\d+/g, '')) col = col * 26 + ch.charCodeAt(0) - 64; col--; }
+        const t = c.getAttribute('t'), v = c.querySelector('v');
+        arr[col] = t === 's' ? (ss[+(v && v.textContent)] || '') : t === 'inlineStr' ? [...c.querySelectorAll('t')].map(x => x.textContent).join('') : v ? v.textContent : '';
+      });
+      rows[ri] = [...arr].map(x => x == null ? '' : x);
+    });
+    return rows.filter(Boolean);
+  };
+
+  /* ---- İçe aktarım sihirbazı ---- */
+  const FIELDS = [['name', 'Ad Soyad'], ['first', 'Ad'], ['last', 'Soyad'], ['phone', 'Telefon'], ['email', 'E-posta'], ['country', 'Ülke'], ['source', 'Kaynak'], ['pkg', 'İlgilendiği işlem'], ['grafts', 'Greft sayısı'], ['note', 'Not'], ['', '— Aktarma']];
+  const guess = h => {
+    const k = trKey(h);
+    if (/^(adsoyad|adisoyadi|adsoyadi|isimsoyisim|isimsoyad|musteri|musteriadi|hasta|hastaadi|fullname|name|adiniz|adinizsoyadiniz)/.test(k)) return 'name';
+    if (/^(ad|adi|isim|firstname|first)$/.test(k)) return 'first';
+    if (/^(soyad|soyadi|soyisim|lastname|surname|last)$/.test(k)) return 'last';
+    if (/(tel|gsm|cep|phone|mobil|numara|whatsapp)/.test(k)) return 'phone';
+    if (/(mail|eposta)/.test(k)) return 'email';
+    if (/(ulke|country|uyruk)/.test(k)) return 'country';
+    if (/(kaynak|source|kanal|platform|nereden|geldi)/.test(k)) return 'source';
+    if (/(islem|paket|tedavi|hizmet|ilgi)/.test(k)) return 'pkg';
+    if (/(greft|graft)/.test(k)) return 'grafts';
+    if (/(not|aciklama|note|yorum|mesaj)/.test(k)) return 'note';
+    return '';
+  };
+  let IMP = null;
+  XP.importModal = () => { IMP = null; XP.modal(`<div class="mh"><h3>⇪ Excel / CSV'den lead içe aktar</h3><span class="sp"></span><button class="btn ghost" onclick="XP.closeModal()">✕</button></div><div class="mb">
+    <label id="impDrop" for="impFile" style="display:block;cursor:pointer;border:2px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center;transition:.2s">
+      <div style="font-size:38px">📄</div><b style="font-size:15px">Dosyayı buraya sürükleyin ya da tıklayıp seçin</b>
+      <div class="small muted" style="margin-top:6px">.xlsx (Excel) veya .csv · ilk satır sütun başlıkları olmalı</div>
+      <input type="file" id="impFile" accept=".xlsx,.csv,.txt,.xls" style="display:none" onchange="XP.impFile(this.files[0])"></label>
+    <div id="impErr" style="margin-top:10px"></div>
+    <div class="row wrap" style="gap:8px;margin-top:12px"><button class="btn sm" onclick="XP.impTemplate()">⇩ Boş Excel şablonunu indir</button><button class="btn sm" onclick="XP.impSample()">▶ Örnek listeyle dene</button></div>
+    <div class="note" style="margin-top:14px">💡 Sütunlar otomatik eşleştirilir (Ad Soyad, Telefon, E-posta, Ülke, Kaynak, İşlem, Not). Sistemde zaten kayıtlı telefonlar mükerrer sayılır ve atlanır.</div></div>
+    <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button></div>`);
+    setTimeout(() => { const d = document.getElementById('impDrop'); if (!d) return;
+      d.addEventListener('dragover', ev => { ev.preventDefault(); d.style.borderColor = 'var(--gold,#C9A24B)'; });
+      d.addEventListener('dragleave', () => { d.style.borderColor = ''; });
+      d.addEventListener('drop', ev => { ev.preventDefault(); d.style.borderColor = ''; const f = ev.dataTransfer.files[0]; if (f) XP.impFile(f); }); }, 20);
+  };
+  XP.impFile = async f => {
+    const er = t => { const x = document.getElementById('impErr'); if (x) x.innerHTML = `<div class="note" style="border-color:#E5484D;color:#E5484D">${t}</div>`; };
+    if (!f) return;
+    try {
+      let rows;
+      if (/\.xlsx$/i.test(f.name)) rows = await parseXLSX(await f.arrayBuffer());
+      else if (/\.xls$/i.test(f.name)) return er('Eski .xls biçimi. Excel\'de <b>Farklı Kaydet → Excel Çalışma Kitabı (.xlsx)</b> seçip tekrar yükleyin.');
+      else { const b = await f.arrayBuffer(); let t = new TextDecoder('utf-8').decode(b); if (t.includes('�')) t = new TextDecoder('windows-1254').decode(b); rows = parseCSV(t); }
+      rows = rows.filter(r => r && r.some(c => String(c).trim()));
+      if (rows.length < 2) return er('Dosyada başlık satırı ve en az bir kayıt bulunamadı.');
+      XP.impStart(f.name, rows);
+    } catch (x) { er('Dosya okunamadı. Excel\'de <b>.xlsx</b> ya da <b>.csv</b> olarak kaydedip tekrar deneyin.'); }
+  };
+  XP.impStart = (fileName, rows) => {
+    const headers = rows[0].map(h => String(h).trim());
+    const used = new Set(); const map = headers.map(h => { const g = guess(h); if (!g || used.has(g)) return ''; used.add(g); return g; });
+    IMP = { fileName, headers, map, data: rows.slice(1), source: 'excel', stage: 'new', owner: 'auto' };
+    XP.impRender();
+  };
+  const impBuild = () => {
+    const seen = new Set(), out = { ok: [], dup: [], bad: [] };
+    IMP.data.forEach(r => {
+      const o = {}; IMP.map.forEach((f, i) => { if (f) o[f] = String(r[i] == null ? '' : r[i]).trim(); });
+      o.name = o.name || [o.first, o.last].filter(Boolean).join(' ');
+      if (!o.name || phoneKey(o.phone).length < 10) return out.bad.push(o);
+      const k = phoneKey(o.phone); if (seen.has(k) || findDup(o.phone)) return out.dup.push(o);
+      seen.add(k); out.ok.push(o);
+    });
+    return out;
+  };
+  XP.impRender = () => {
+    const R = impBuild(), sample = i => e(String((IMP.data.find(r => String(r[i] || '').trim()) || [])[i] || ''));
+    XP.modal(`<div class="mh"><h3>⇪ İçe aktarım · eşleştirme</h3><span class="sp"></span><button class="btn ghost" onclick="XP.closeModal()">✕</button></div><div class="mb">
+    <div class="row" style="gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px"><span style="font-size:26px">📄</span><div style="flex:1;min-width:0"><b>${e(IMP.fileName)}</b><div class="small muted">${IMP.data.length} satır · ${IMP.headers.length} sütun</div></div><button class="btn sm" onclick="XP.importModal()">Başka dosya</button></div>
+    <div class="grid g3" style="gap:10px;margin-top:12px">
+      <div class="card kpi" style="padding:12px"><div class="lb">Eklenecek</div><div class="vl" style="color:var(--green)">${R.ok.length}</div></div>
+      <div class="card kpi" style="padding:12px"><div class="lb">Mükerrer (atlanacak)</div><div class="vl" style="color:#F0A35E">${R.dup.length}</div></div>
+      <div class="card kpi" style="padding:12px"><div class="lb">Eksik bilgi (atlanacak)</div><div class="vl" style="color:var(--red)">${R.bad.length}</div></div></div>
+    <table class="tb" style="margin-top:12px"><thead><tr><th>Dosyadaki sütun</th><th>Örnek</th><th>CRM alanı</th></tr></thead><tbody>
+    ${IMP.headers.map((h, i) => `<tr><td><b>${e(h || '(başlıksız)')}</b></td><td class="small muted" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${sample(i)}</td><td><select class="inp" style="height:32px" onchange="XP.impMap(${i},this.value)">${FIELDS.map(([v, t]) => `<option value="${v}" ${IMP.map[i] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>
+    <div class="grid g3" style="gap:10px;margin-top:12px">
+      <div class="fld"><label>Kaynak (dosyada yoksa)</label><select class="inp" onchange="IMPset('source',this.value)">${S.sources.map(s => `<option value="${s.id}" ${IMP.source === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>Aşama</label><select class="inp" onchange="IMPset('stage',this.value)">${S.stages.filter(s => s.id !== 'lost').map(s => `<option value="${s.id}" ${IMP.stage === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>Satışçı</label><select class="inp" onchange="IMPset('owner',this.value)"><option value="auto">Otomatik (dile göre)</option>${S.users.filter(u => u.role === 'Satış Temsilcisi').map(u => `<option value="${u.id}" ${IMP.owner === u.id ? 'selected' : ''}>${u.name}</option>`).join('')}</select></div></div>
+    ${R.ok.length ? `<div class="small muted" style="margin:12px 0 6px">Önizleme (ilk ${Math.min(5, R.ok.length)})</div><table class="tb"><thead><tr><th>Ad Soyad</th><th>Telefon</th><th>Ülke</th><th>İşlem</th></tr></thead><tbody>${R.ok.slice(0, 5).map(o => { const c = countryOf(o.country, o.phone); return `<tr><td><b>${e(o.name)}</b></td><td>${e(normPhone(o.phone))}</td><td>${XP.flag(c.c)} ${c.n}</td><td class="small">${pkgOf(o.pkg).name}</td></tr>`; }).join('')}</tbody></table>` : `<div class="note" style="margin-top:12px;border-color:#E5484D">Eklenecek kayıt yok. <b>Ad Soyad</b> (veya Ad + Soyad) ve <b>Telefon</b> sütunlarını eşleştirin.</div>`}
+    ${R.dup.length ? `<div class="small muted" style="margin-top:8px">Mükerrer: ${R.dup.slice(0, 4).map(o => e(o.name || o.phone)).join(', ')}${R.dup.length > 4 ? '…' : ''}</div>` : ''}
+    </div><div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button><button class="btn pri" ${R.ok.length ? '' : 'disabled'} onclick="XP.impRun()">${R.ok.length} kişiyi içe aktar</button></div>`, true);
+  };
+  window.IMPset = (k, v) => { IMP[k] = v; };
+  XP.impMap = (i, v) => { if (v) IMP.map = IMP.map.map((f, j) => j !== i && f === v ? '' : f); IMP.map[i] = v; XP.impRender(); };
+  XP.impRun = () => {
+    const R = impBuild();
+    const leads = R.ok.map(o => { const l = mkLead({ ...o, source: srcOf(o.source, IMP.source), stage: IMP.stage, owner: IMP.owner, tags: ['Excel'], iys: false }); S.leads.unshift(l); return l; });
+    XP.save(); XP.closeModal();
+    XP.toast('İçe aktarım tamamlandı', `${leads.length} lead eklendi${R.dup.length ? ` · ${R.dup.length} mükerrer atlandı` : ''}${R.bad.length ? ` · ${R.bad.length} eksik satır atlandı` : ''}`, '⇪', '#2FA36B');
+    leadQ = ''; leadSrc = 'all'; XP.go('leads');
+  };
+  const dl = (name, rows) => {
+    const csv = '﻿' + rows.map(r => r.map(c => { const s = String(c == null ? '' : c); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  XP.impTemplate = () => { dl('xprime-lead-sablonu.csv', [['Ad Soyad', 'Telefon', 'E-posta', 'Ülke', 'Kaynak', 'İlgilendiği İşlem', 'Greft', 'Not'], ['Hasan Güneş', '0535 412 88 19', 'hasan@ornek.com', 'Türkiye', 'Telefon', 'Safir FUE', '3000', 'Mart ayını düşünüyor'], ['Jonas Weber', '+49 151 2345 6789', '', 'Almanya', 'Instagram', 'DHI', '3500', 'Fotoğraf gönderecek']]); XP.toast('Şablon indirildi', 'Excel\'de açıp doldurun, sonra buradan yükleyin.', '⇩'); };
+  XP.impSample = () => {
+    const ex = S.leads.find(l => l.country === 'TR') || S.leads[0];
+    XP.impStart('eski-hasta-listesi.xlsx', [['Adı Soyadı', 'Cep Tel', 'Mail', 'Ülke', 'Nereden geldi', 'İşlem', 'Not'],
+      ['Mehmet Kara', '0532 118 44 20', 'mehmet.kara@mail.com', 'Türkiye', 'Instagram', 'Safir FUE', 'Fiyat sordu, geri aranacak'],
+      ['Okan Yurt', '05427783310', '', 'Türkiye', 'Telefon', 'Sakal ekimi', ''],
+      ['Tobias Becker', '+49 160 4471 2290', 'tobias.b@mail.de', 'Almanya', 'Facebook', 'DHI', 'Video görüşme istiyor'],
+      ['James Walker', '+44 7700 900 412', '', 'İngiltere', 'Google', 'Safir FUE', ''],
+      ['Faisal Al-Otaibi', '+966 55 812 3390', '', 'S. Arabistan', 'Instagram', 'Kombine', 'VIP'],
+      ['Burak Çelik', '0533 900 12 12', '', '', 'Tavsiye', 'DHI', 'Ahmet Bey referansı'],
+      [ex.name, ex.phone, '', ex.countryName, '', '', 'Zaten sistemde'],
+      ['Yasin Er', '', '', 'Türkiye', '', '', 'Telefonu eksik']]);
+  };
+  XP.exportLeads = () => { const L = XP.myLeads(); dl('leadler.csv', [['ID', 'Ad Soyad', 'Telefon', 'E-posta', 'Ülke', 'Kaynak', 'Aşama', 'Satışçı', 'İşlem', 'Tahmini değer', 'Para birimi', 'Geliş']].concat(L.map(l => [l.id, l.name, l.phone, l.email, l.countryName, XP.src(l.source).name, XP.stage(l.stage).name, XP.userById(l.owner).name, (S.packages.find(p => p.id === l.pkg) || {}).name || '', l.value, l.cur, new Date(l.created).toLocaleDateString('tr-TR')]))); XP.toast('Dışa aktarıldı', `${L.length} lead · leadler.csv (Excel'de açılır)`, '⇩'); };
+  XP.exportPatients = () => { const P = S.patients; dl('hastalar.csv', [['ID', 'Hasta', 'Telefon', 'Ülke', 'Operasyon tarihi', 'Teknik', 'Greft', 'Toplam', 'Ödenen', 'Bakiye']].concat(P.map(p => { const l = S.leads.find(x => x.id === p.leadId) || {}; return [p.id, p.name, l.phone || '', l.countryName || p.country, p.opDate ? new Date(p.opDate).toLocaleDateString('tr-TR') : '', p.technique, p.grafts, p.total, p.paid, p.total - p.paid]; }))); XP.toast('Dışa aktarıldı', `${P.length} hasta · hastalar.csv (Excel'de açılır)`, '⇩'); };
 
   /* =================== LEAD / HASTA KARTI 360° =================== */
   XP.openLead = (id, tab = 'ozet') => {
@@ -374,7 +578,7 @@
       <div class="card kpi"><div class="lb">Planlı operasyon</div><div class="vl">${P.filter(p => p.stage !== 'done').length}</div><div class="tr">önümüzdeki 30 gün</div></div>
       <div class="card kpi"><div class="lb">Kontrol uyumu</div><div class="vl">%${Math.round(100 * (1 - late.length / Math.max(1, P.length)))}</div><div class="tr"><b class="dn">${late.length}</b> hastanın kontrolü gecikti</div></div>
       <div class="card kpi"><div class="lb">Ort. memnuniyet</div><div class="vl">${(P.filter(p => p.satisfaction).reduce((s, p) => s + p.satisfaction, 0) / Math.max(1, P.filter(p => p.satisfaction).length)).toFixed(1)}<span class="small muted">/10</span></div><div class="tr">10. gün anketi</div></div></div>
-    <div class="card" style="margin-top:18px"><div class="hd"><div class="tabs" style="margin:0;border:0">${[['all', 'Tümü'], ['upcoming', 'Planlı operasyonlar'], ['late', 'Kontrolü gecikenler'], ['debt', 'Bakiyesi olanlar']].map(([k, t]) => `<button class="${patTab === k ? 'on' : ''}" onclick="XP.patTab('${k}')">${t}</button>`).join('')}</div><span class="r"><button class="btn sm" onclick="XP.toast('Dışa aktarıldı','hastalar.xlsx indirildi','⇩')">⇩ Excel</button></span></div>
+    <div class="card" style="margin-top:18px"><div class="hd"><div class="tabs" style="margin:0;border:0">${[['all', 'Tümü'], ['upcoming', 'Planlı operasyonlar'], ['late', 'Kontrolü gecikenler'], ['debt', 'Bakiyesi olanlar']].map(([k, t]) => `<button class="${patTab === k ? 'on' : ''}" onclick="XP.patTab('${k}')">${t}</button>`).join('')}</div><span class="r"><button class="btn sm" onclick="XP.exportPatients()">⇩ Excel</button></span></div>
     <div class="bd" style="padding:6px 0;overflow:auto"><table class="tb"><thead><tr><th>Hasta</th><th>Operasyon</th><th>Teknik · Greft</th><th>Doktor</th><th>Post-op</th><th class="num">Toplam</th><th class="num">Bakiye</th></tr></thead><tbody>
     ${list.slice(0, 80).map(p => { const dn = p.followups.filter(f => f.status === 'Tamamlandı').length; const lt = p.followups.some(f => f.status === 'Gecikti'); return `<tr class="cl" onclick="XP.openLead('${p.leadId}','${lt ? 'postop' : 'ozet'}')"><td><div class="row">${XP.av(p.name, 'sm')}<div><b>${e(p.name)}</b> ${XP.flag(p.country)}<div class="small muted">${p.id} · ${XP.branchName(p.branch)}</div></div></div></td><td>${XP.date(p.opDate)}<div class="small muted">${p.stage === 'done' ? XP.ago(p.opDate) : 'planlandı'}</div></td><td>${p.technique}<div class="small muted">${p.grafts.toLocaleString('tr-TR')} greft</div></td><td class="small">${XP.userById(p.doctor).name}</td><td><div class="row" style="gap:3px">${p.followups.map(f => `<i title="${f.t}" style="width:12px;height:12px;border-radius:4px;background:${f.status === 'Tamamlandı' ? 'var(--green)' : f.status === 'Gecikti' ? 'var(--red)' : 'var(--line)'}"></i>`).join('')}</div><div class="small muted">${dn}/6</div></td><td class="num">${XP.money(p.total, p.cur)}</td><td class="num ${p.total - p.paid > 0 ? 'b' : 'muted'}" style="color:${p.total - p.paid > 0 ? 'var(--orange)' : ''}">${p.total - p.paid > 0 ? XP.money(p.total - p.paid, p.cur) : '—'}</td></tr>`; }).join('')}</tbody></table></div></div>`;
   };

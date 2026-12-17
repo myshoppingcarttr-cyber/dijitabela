@@ -49,7 +49,10 @@
     { id: 'whatsapp', name: 'WhatsApp', short: 'WhatsApp', w: 11, color: '#25D366' },
     { id: 'tiktok', name: 'TikTok Lead Ads', short: 'TikTok', w: 7, color: '#8EF0F0' },
     { id: 'web', name: 'Web Formu', short: 'Web', w: 6, color: '#A7B0C8' },
-    { id: 'ref', name: 'Tavsiye', short: 'Tavsiye', w: 2, color: '#7BC47F' }
+    { id: 'ref', name: 'Tavsiye', short: 'Tavsiye', w: 2, color: '#7BC47F' },
+    { id: 'phone', name: 'Telefon Araması', short: 'Telefon', w: 0, color: '#E3C77A' },
+    { id: 'walkin', name: 'Kliniğe Gelen', short: 'Klinik', w: 0, color: '#B08CFF' },
+    { id: 'excel', name: 'Excel İçe Aktarım', short: 'Excel', w: 0, color: '#21A366' }
   ];
   const wSource = () => { const t = sources.reduce((s, c) => s + c.w, 0); let r = rnd() * t; for (const c of sources) { if ((r -= c.w) < 0) return c.id; } return 'meta'; };
 
