@@ -18,7 +18,7 @@
   ];
 
   const users = [
-    { id: 'u1', name: 'Ahmet Şahin', role: 'Yönetici', title: 'Genel Müdür', branch: 'all', langs: ['TR', 'EN'], color: '#C9A24B' },
+    { id: 'u1', name: 'Ahmet Şahin', role: 'Yönetici', title: 'Genel Müdür', branch: 'all', langs: ['TR', 'EN'], color: '#0E7C86' },
     { id: 'u2', name: 'Dr. Kerem Aydın', role: 'Doktor', title: 'Medikal Direktör', branch: 'ist', langs: ['TR', 'EN'], color: '#6C8CFF' },
     { id: 'u3', name: 'Dr. Burak Tekin', role: 'Doktor', title: 'Uzman Hekim', branch: 'esk', langs: ['TR'], color: '#4FB3A9' },
     { id: 'u4', name: 'Selin Arslan', role: 'Satış Temsilcisi', title: 'Uluslararası Satış (EN/DE)', branch: 'ist', langs: ['TR', 'EN', 'DE'], color: '#E0789A' },
@@ -50,7 +50,7 @@
     { id: 'tiktok', name: 'TikTok Lead Ads', short: 'TikTok', w: 7, color: '#8EF0F0' },
     { id: 'web', name: 'Web Formu', short: 'Web', w: 6, color: '#A7B0C8' },
     { id: 'ref', name: 'Tavsiye', short: 'Tavsiye', w: 2, color: '#7BC47F' },
-    { id: 'phone', name: 'Telefon Araması', short: 'Telefon', w: 0, color: '#E3C77A' },
+    { id: 'phone', name: 'Telefon Araması', short: 'Telefon', w: 0, color: '#089FA6' },
     { id: 'walkin', name: 'Kliniğe Gelen', short: 'Klinik', w: 0, color: '#B08CFF' },
     { id: 'excel', name: 'Excel İçe Aktarım', short: 'Excel', w: 0, color: '#21A366' }
   ];
@@ -79,7 +79,7 @@
     { id: 'analysis', name: 'Fotoğraf & Analiz', color: '#9C7BFF' },
     { id: 'offer', name: 'Teklif Gönderildi', color: '#F0A35E' },
     { id: 'deposit', name: 'Kapora Alındı', color: '#D8C15A' },
-    { id: 'scheduled', name: 'Operasyon Planlandı', color: '#C9A24B' },
+    { id: 'scheduled', name: 'Operasyon Planlandı', color: '#0E7C86' },
     { id: 'done', name: 'Operasyon Tamam', color: '#7BC47F' },
     { id: 'lost', name: 'Kaybedildi', color: '#E06C6C' }
   ];

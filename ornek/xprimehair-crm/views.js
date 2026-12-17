@@ -41,19 +41,19 @@
     <div class="hero"><div class="hi"><small>XPRIME Hair · ${XP.role}</small><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · klinik için günün özeti</p><div class="row wrap" style="gap:8px;margin-top:14px"><button class="btn gold sm" onclick="XP.newLeadModal()">＋ Yeni Lead</button><button class="btn sm" onclick="XP.importModal()">⇪ Excel'den lead aktar</button></div></div>
       <div class="hs"><div><b>${newToday}</b><span>yeni lead</span></div><div><b>${opsToday.length}</b><span>operasyon</span></div><div><b>${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length}</b><span>randevu</span></div><div><b>${S.leads.filter(l => l.stage === 'offer').length}</b><span>açık teklif</span></div></div></div>
     <div class="grid g4">
-      <div class="card kpi gold"><div class="lb"><span class="ki">${XP.ic('lead', 17)}</span>Bugün gelen lead</div><div class="vl">${newToday}</div><div class="tr"><b class="up" style="color:#7EE2A8">▲ %18</b> dünün aynı saatine göre</div>${XP.chart.spark([4, 7, 5, 9, 8, 11, 9, 13, newToday + 6], '#E3C77A')}</div>
+      <div class="card kpi gold"><div class="lb"><span class="ki">${XP.ic('lead', 17)}</span>Bugün gelen lead</div><div class="vl">${newToday}</div><div class="tr"><b class="up" style="color:#7EE2A8">▲ %18</b> dünün aynı saatine göre</div>${XP.chart.spark([4, 7, 5, 9, 8, 11, 9, 13, newToday + 6], '#089FA6')}</div>
       <div class="card kpi"><div class="lb"><span class="ki" style="--c:#E5484D">${XP.ic('inbox', 17)}</span>Cevap bekleyen</div><div class="vl" style="color:${waiting.length ? 'var(--red)' : 'var(--green)'}">${waiting.length}</div><div class="tr">Ort. ilk dönüş: <b>6 dk</b> · hedef 15 dk</div>${XP.chart.spark([22, 18, 15, 12, 9, 8, 7, 6], '#2FA36B')}</div>
-      <div class="card kpi"><div class="lb"><span class="ki" style="--c:#3B6CF0">${XP.ic('rep', 17)}</span>Lead → Hasta dönüşümü</div><div class="vl">%${conv || 14}</div><div class="tr"><b class="up">▲ 3,2 puan</b> son 60 gün</div>${XP.chart.spark([9, 10, 11, 10, 12, 13, 13, 15], '#2A3F9E')}</div>
-      <div class="card kpi"><div class="lb"><span class="ki" style="--c:#2FA36B">${XP.ic('offer', 17)}</span>Bu ay tahsilat</div><div class="vl">${XP.money(inc + (XP.branch === 'all' ? 2850000 : 640000))}</div><div class="tr">Açık teklif hacmi: <b>${XP.money(pipeline)}</b></div>${XP.chart.spark([3, 4, 3.6, 4.8, 5.1, 4.9, 6.2, 6.8], '#C9A24B')}</div>
+      <div class="card kpi"><div class="lb"><span class="ki" style="--c:#3B6CF0">${XP.ic('rep', 17)}</span>Lead → Hasta dönüşümü</div><div class="vl">%${conv || 14}</div><div class="tr"><b class="up">▲ 3,2 puan</b> son 60 gün</div>${XP.chart.spark([9, 10, 11, 10, 12, 13, 13, 15], '#506F89')}</div>
+      <div class="card kpi"><div class="lb"><span class="ki" style="--c:#2FA36B">${XP.ic('offer', 17)}</span>Bu ay tahsilat</div><div class="vl">${XP.money(inc + (XP.branch === 'all' ? 2850000 : 640000))}</div><div class="tr">Açık teklif hacmi: <b>${XP.money(pipeline)}</b></div>${XP.chart.spark([3, 4, 3.6, 4.8, 5.1, 4.9, 6.2, 6.8], '#0E7C86')}</div>
     </div>
 
     <div class="grid g21" style="margin-top:18px">
-      <div class="card"><div class="hd"><h3>Aylık ciro · 12 ay</h3><div class="r legend"><span><i style="background:#E3C77A"></i>Bu yıl</span><span><i style="background:#6C8CFF"></i>Geçen yıl</span></div></div>
+      <div class="card"><div class="hd"><h3>Aylık ciro · 12 ay</h3><div class="r legend"><span><i style="background:#089FA6"></i>Bu yıl</span><span><i style="background:#9AAFC2"></i>Geçen yıl</span></div></div>
         <div class="bd">${XP.chart.area([{ data: revS }, { data: revS.map((v, i) => Math.round(v * (0.62 + 0.05 * Math.cos(i)))) }], months, { h: 250 })}</div></div>
       <div class="card"><div class="hd"><h3>📌 Bugün yapılacaklar</h3><span class="r small muted">otomatik hatırlatma listesi</span></div><div class="bd" style="padding-top:6px">
         ${insight('🔥', '#E5484D', `${waiting.length || 3} sıcak lead cevap bekliyor`, `En eskisi ${waiting.length ? XP.ago(waiting[waiting.length - 1].created) : '41 dk önce'} düştü. İlk 15 dakikada dönülen lead'lerde satış 3,4 kat.`, `XP.go('leads')`, 'Lead\'lere git')}
-        ${insight('💶', '#C9A24B', `${S.leads.filter(l => l.stage === 'offer').length} teklif cevap bekliyor · ${XP.money(S.leads.filter(l => l.stage === 'offer').reduce((s, l) => s + XP.toTRY(l.value, l.cur), 0))}`, 'Teklif gönderileli 3 günü geçenler için takip araması yapılmalı.', `XP.go('offer')`, 'Teklifleri gör')}
-        ${insight('📅', '#2A3F9E', `Bugün ${S.appts.filter(a => a.day === 0 && XP.inBranch(a)).length} randevu / operasyon`, 'Hastalara 24 saat önce WhatsApp onay mesajı gitti; gelmeyenler takvimde işaretlenir.', `XP.go('calendar')`, 'Takvimi aç')}
+        ${insight('💶', '#0E7C86', `${S.leads.filter(l => l.stage === 'offer').length} teklif cevap bekliyor · ${XP.money(S.leads.filter(l => l.stage === 'offer').reduce((s, l) => s + XP.toTRY(l.value, l.cur), 0))}`, 'Teklif gönderileli 3 günü geçenler için takip araması yapılmalı.', `XP.go('offer')`, 'Teklifleri gör')}
+        ${insight('📅', '#506F89', `Bugün ${S.appts.filter(a => a.day === 0 && XP.inBranch(a)).length} randevu / operasyon`, 'Hastalara 24 saat önce WhatsApp onay mesajı gitti; gelmeyenler takvimde işaretlenir.', `XP.go('calendar')`, 'Takvimi aç')}
         ${!isRep ? insight('₺', '#2FA36B', `${S.patients.filter(p => p.total - p.paid > 0).length} hastada açık bakiye · ${XP.money(recv)}`, 'Operasyon öncesi kalan ödemeler hasta kartında ve ödeme takibinde listelenir.', `XP.go('offer')`, 'Ödeme takibi') : ''}
       </div></div>
     </div>
@@ -82,9 +82,12 @@
   }
 
   /* =================== LEAD & HUNİ =================== */
-  let leadMode = 'kanban', leadQ = '', leadSrc = 'all';
+  let leadMode = 'kanban', leadQ = '', leadSrc = 'all', fOwner = 'all', fStage = 'all', fPer = 'all', fTag = 'all';
   V.leads = el => {
-    const L = XP.myLeads().filter(l => (leadSrc === 'all' || l.source === leadSrc) && (!leadQ || (l.name + l.phone + l.id).toLowerCase().includes(leadQ.toLowerCase())));
+    const perMs = { today: 1, d7: 7, d30: 30, d90: 90 }[fPer], t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const L = XP.myLeads().filter(l => (leadSrc === 'all' || l.source === leadSrc) && (!leadQ || (l.name + l.phone + l.id + (l.email || '')).toLowerCase().includes(leadQ.toLowerCase()))
+      && (fOwner === 'all' || l.owner === fOwner) && (fStage === 'all' || l.stage === fStage) && (fTag === 'all' || l.tags.includes(fTag)) && (!perMs || new Date(l.created) >= new Date(t0.getTime() - (perMs - 1) * 864e5)));
+    const fOn = [fOwner, fStage, fPer, fTag, leadSrc].some(x => x !== 'all') || leadQ;
     el.innerHTML = `
     <div class="row wrap" style="margin-bottom:16px;gap:10px">
       <div class="seg"><button class="${leadMode === 'kanban' ? 'on' : ''}" onclick="XP.leadMode('kanban')">▦ Huni (Kanban)</button><button class="${leadMode === 'list' ? 'on' : ''}" onclick="XP.leadMode('list')">☰ Liste</button></div>
@@ -96,6 +99,16 @@
       <button class="btn" onclick="XP.importModal()">⇪ Excel'den içe aktar</button>
       <button class="btn gold" onclick="XP.newLeadModal()">＋ Yeni Lead</button>
     </div>
+    <div class="row wrap fbar" style="gap:8px;margin:-4px 0 16px">
+      <span class="small muted">Filtre:</span>
+      ${XP.role === 'Satış Temsilcisi' ? '' : `<select class="inp" onchange="XP.lf('o',this.value)"><option value="all">Tüm satışçılar</option>${S.users.filter(u => u.role === 'Satış Temsilcisi').map(u => `<option value="${u.id}" ${fOwner === u.id ? 'selected' : ''}>${u.name}</option>`).join('')}</select>`}
+      <select class="inp" onchange="XP.lf('s',this.value)"><option value="all">Tüm aşamalar</option>${S.stages.map(s => `<option value="${s.id}" ${fStage === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
+      <select class="inp" onchange="XP.lf('p',this.value)">${[['all', 'Tüm zamanlar'], ['today', 'Bugün gelen'], ['d7', 'Son 7 gün'], ['d30', 'Son 30 gün'], ['d90', 'Son 90 gün']].map(([v, t]) => `<option value="${v}" ${fPer === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <select class="inp" onchange="XP.lf('t',this.value)"><option value="all">Tüm etiketler</option>${['Sıcak', 'VIP', 'Taksit', 'Kombine', 'Video görüşme', 'Referans', 'Excel', 'Kampanya'].map(t => `<option ${fTag === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      ${fOn ? `<button class="btn sm ghost" onclick="XP.lf('clear')">✕ Filtreyi temizle</button>` : ''}
+      ${leadMode === 'kanban' ? '<span class="small muted">· Toplu işlem için Liste görünümüne geçin</span>' : ''}
+    </div>
+    <div id="bulkBar" class="bulk" style="display:none"></div>
     <div id="leadBody"></div>`;
     const body = el.querySelector('#leadBody');
     if (leadMode === 'kanban') {
@@ -106,8 +119,8 @@
       }).join('')}</div>`;
       dnd(body);
     } else {
-      body.innerHTML = `<div class="card" style="overflow:auto"><table class="tb"><thead><tr><th>Lead</th><th>Ülke / Dil</th><th>Kaynak · Kampanya</th><th>Aşama</th><th>Skor</th><th>Temsilci</th><th class="num">Tahmini değer</th><th>Geliş</th></tr></thead><tbody>
-      ${L.slice(0, 120).map(l => `<tr class="cl" onclick="XP.openLead('${l.id}')"><td><div class="row">${XP.av(l.name, 'sm')}<div><b>${e(l.name)}</b><div class="small muted">${l.phone}</div></div></div></td><td>${XP.flag(l.country)} ${l.countryName} · ${l.lang}</td><td>${XP.srcChip(l.source)} <span class="small muted">${e((S.campaigns.find(c => c.id === l.campaign) || {}).name || '')}</span></td><td>${XP.stageChip(l.stage)}</td><td><span class="score">${l.score}</span></td><td class="small">${XP.userById(l.owner).name}</td><td class="num b">${XP.money(l.value, l.cur)}</td><td class="small muted">${XP.ago(l.created)}</td></tr>`).join('')}</tbody></table></div>`;
+      body.innerHTML = `<div class="card" style="overflow:auto"><table class="tb"><thead><tr><th style="width:34px"><input type="checkbox" onchange="XP.selAll(this.checked,'${L.slice(0, 120).map(l => l.id).join(',')}')"></th><th>Lead</th><th>Ülke / Dil</th><th>Kaynak · Kampanya</th><th>Aşama</th><th>Skor</th><th>Temsilci</th><th class="num">Tahmini değer</th><th>Geliş</th></tr></thead><tbody>
+      ${L.slice(0, 120).map(l => `<tr class="cl" onclick="XP.openLead('${l.id}')"><td onclick="event.stopPropagation()"><input type="checkbox" class="rowck" ${XP.sel && XP.sel.has(l.id) ? 'checked' : ''} onchange="XP.selTog('${l.id}',this.checked)"></td><td><div class="row">${XP.av(l.name, 'sm')}<div><b>${e(l.name)}</b><div class="small muted">${l.phone}</div></div></div></td><td>${XP.flag(l.country)} ${l.countryName} · ${l.lang}</td><td>${XP.srcChip(l.source)} <span class="small muted">${e((S.campaigns.find(c => c.id === l.campaign) || {}).name || '')}</span></td><td>${XP.stageChip(l.stage)}</td><td><span class="score">${l.score}</span></td><td class="small">${XP.userById(l.owner).name}</td><td class="num b">${XP.money(l.value, l.cur)}</td><td class="small muted">${XP.ago(l.created)}</td></tr>`).join('')}</tbody></table></div>`;
     }
   };
   function card(l) {
@@ -131,6 +144,7 @@
   XP.leadMode = m => { leadMode = m; XP.refresh(); };
   XP.leadQ = q => { leadQ = q; clearTimeout(XP._lq); XP._lq = setTimeout(() => { XP.refresh(); const i = document.querySelector('#view input.inp'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }, 250); };
   XP.leadSrc = s => { leadSrc = s; XP.refresh(); };
+  XP.lf = (k, v) => { if (k === 'clear') { fOwner = fStage = fPer = fTag = leadSrc = 'all'; leadQ = ''; } else ({ o: () => fOwner = v, s: () => fStage = v, p: () => fPer = v, t: () => fTag = v })[k](); XP.refresh(); };
   XP.moveStage = (id, st) => {
     const l = S.leads.find(x => x.id === id); if (!l || l.stage === st) return;
     const old = l.stage; l.stage = st; l.fresh = false;
@@ -292,7 +306,7 @@
     <div class="note" style="margin-top:14px">💡 Sütunlar otomatik eşleştirilir (Ad Soyad, Telefon, E-posta, Ülke, Kaynak, İşlem, Not). Sistemde zaten kayıtlı telefonlar mükerrer sayılır ve atlanır.</div></div>
     <div class="mf"><button class="btn" onclick="XP.closeModal()">Vazgeç</button></div>`);
     setTimeout(() => { const d = document.getElementById('impDrop'); if (!d) return;
-      d.addEventListener('dragover', ev => { ev.preventDefault(); d.style.borderColor = 'var(--gold,#C9A24B)'; });
+      d.addEventListener('dragover', ev => { ev.preventDefault(); d.style.borderColor = 'var(--gold,#0E7C86)'; });
       d.addEventListener('dragleave', () => { d.style.borderColor = ''; });
       d.addEventListener('drop', ev => { ev.preventDefault(); d.style.borderColor = ''; const f = ev.dataTransfer.files[0]; if (f) XP.impFile(f); }); }, 20);
   };
@@ -431,7 +445,7 @@
         ${fol.map(f => `<div class="tl ${f.status === 'Tamamlandı' ? 'done' : f.status === 'Gecikti' ? 'late' : ''}"><div class="h">${f.t}</div><div class="s">${f.due ? XP.date(f.due) : ''} · ${f.status === 'Gecikti' ? '<b style="color:var(--red)">Gecikti — hatırlatma gönderilecek</b>' : f.status}</div><div class="s">Otomatik: ${f.day === 1 ? 'yıkama videosu (hasta dilinde)' : f.day === 365 ? 'final foto + Google yorum ricası' : f.day === 30 ? 'şok dökülme bilgilendirmesi' : 'WhatsApp foto isteği + doktora iletim'}</div></div>`).join('')}</div></div></div>
         ${p && p.satisfaction ? `<div class="card" style="margin-top:14px"><div class="bd row"><div style="font-size:30px">⭐</div><div><b>Memnuniyet: ${p.satisfaction}/10</b><div class="small muted">10. gün anketinden · Google yorum ricası 12. ayda tüm hastalara aynı şekilde gönderilir.</div></div></div></div>` : ''}`;
     } else if (tab === 'belge') {
-      T.innerHTML = `<div class="grid g3">${['Ön', 'Tepe', 'Arka (donör)', 'Op. sonrası 1. gün', '3. ay', '6. ay'].map((t, i) => `<div class="card" style="overflow:hidden"><div style="height:130px;background:linear-gradient(135deg,#1A2B78,#0B1640);display:grid;place-items:center;color:var(--gold-2);position:relative">${headSvg(i)}<span class="chip" style="position:absolute;left:8px;top:8px;background:rgba(0,0,0,.4);color:#fff;border:0">${t}</span></div><div class="bd small row" style="padding:10px 12px"><span>${i < 3 ? XP.date(l.created) : p && i < 5 ? XP.date(p.followups[i === 3 ? 0 : 3].due) : 'Bekleniyor'}</span><span class="sp"></span>${i < 3 || (p && i < 5) ? '<span class="chip g">yüklendi</span>' : '<span class="chip">—</span>'}</div></div>`).join('')}</div>
+      T.innerHTML = `<div class="grid g3">${['Ön', 'Tepe', 'Arka (donör)', 'Op. sonrası 1. gün', '3. ay', '6. ay'].map((t, i) => `<div class="card" style="overflow:hidden"><div style="height:130px;background:linear-gradient(135deg,#1F3A63,#021130);display:grid;place-items:center;color:var(--gold-2);position:relative">${headSvg(i)}<span class="chip" style="position:absolute;left:8px;top:8px;background:rgba(0,0,0,.4);color:#fff;border:0">${t}</span></div><div class="bd small row" style="padding:10px 12px"><span>${i < 3 ? XP.date(l.created) : p && i < 5 ? XP.date(p.followups[i === 3 ? 0 : 3].due) : 'Bekleniyor'}</span><span class="sp"></span>${i < 3 || (p && i < 5) ? '<span class="chip g">yüklendi</span>' : '<span class="chip">—</span>'}</div></div>`).join('')}</div>
       <div class="card" style="margin-top:16px"><div class="hd"><h3>Dijital onam & belgeler</h3></div><div class="bd" style="padding:6px 0"><table class="tb"><tbody>
       ${[['Saç ekimi aydınlatılmış onam formu', p ? 'İmzalandı (e-imza)' : 'Gönderilmedi'], ['KVKK aydınlatma metni', l.kvkk ? 'Onaylandı' : 'Bekliyor'], ['Fotoğraf kullanım izni (sosyal medya)', 'Hasta tercihi: Hayır'], ['Kan tahlili sonuçları', p ? 'Yüklendi (PDF)' : '—'], ['Pasaport kopyası', l.country !== 'TR' ? 'Yüklendi' : '—']].map(r => `<tr><td>📄 ${r[0]}</td><td><span class="chip ${/İmza|Onay|Yüklendi/.test(r[1]) ? 'g' : ''}">${r[1]}</span></td><td class="num"><button class="btn sm" onclick="XP.toast('Onam linki gönderildi','Hasta telefonundan imzalayabilir','✍')">${/Gönderilmedi|Bekliyor/.test(r[1]) ? 'İmzaya gönder' : 'Görüntüle'}</button></td></tr>`).join('')}</tbody></table></div></div>`;
     } else {
@@ -467,7 +481,7 @@
   };
   XP.addNote = id => { const l = S.leads.find(x => x.id === id); const v = document.getElementById('noteIn').value.trim(); if (!v) return; l.notes.unshift({ by: XP.user.id, at: new Date().toISOString(), text: v }); XP.save(); XP.openLead(id, 'ozet'); };
   function headSvg(i) {
-    const hair = i === 1 ? '<ellipse cx="50" cy="40" rx="26" ry="20" fill="#E3C77A" opacity=".18"/>' : '';
+    const hair = i === 1 ? '<ellipse cx="50" cy="40" rx="26" ry="20" fill="#089FA6" opacity=".18"/>' : '';
     return `<svg width="90" height="90" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="28" ry="34" fill="#E8C9A8" opacity=".85"/>${hair}<path d="M24 44c2-18 14-28 26-28s24 10 26 28c-6-8-14-12-26-12s-20 4-26 12z" fill="#3a2a1a" opacity="${i >= 3 ? .9 : .45}"/></svg>`;
   }
 
@@ -482,16 +496,16 @@
     return `<div class="grid g2"><div class="card"><div class="hd"><h3>Bölge seçimi</h3><span class="r small muted">Tıklayarak ekleyin/çıkarın</span></div><div class="bd" style="display:flex;justify-content:center">
       <svg viewBox="0 0 220 240" width="250">
         <ellipse cx="110" cy="130" rx="86" ry="100" fill="#F1DCC3" stroke="#d8bfa3"/>
-        <path class="zone" data-z="z1" onclick="XP.toggleZone('${l.id}','z1')" d="M58 70 Q110 30 162 70 L156 88 Q110 62 64 88Z" fill="${sel.includes('z1') ? '#C9A24B' : '#e9d6bd'}" stroke="#fff" stroke-width="2"/>
+        <path class="zone" data-z="z1" onclick="XP.toggleZone('${l.id}','z1')" d="M58 70 Q110 30 162 70 L156 88 Q110 62 64 88Z" fill="${sel.includes('z1') ? '#0E7C86' : '#e9d6bd'}" stroke="#fff" stroke-width="2"/>
         <path class="zone" data-z="z2" onclick="XP.toggleZone('${l.id}','z2')" d="M64 88 Q110 62 156 88 L150 128 Q110 112 70 128Z" fill="${sel.includes('z2') ? '#B38B36' : '#e9d6bd'}" stroke="#fff" stroke-width="2"/>
-        <path class="zone" data-z="z3" onclick="XP.toggleZone('${l.id}','z3')" d="M70 128 Q110 112 150 128 Q150 168 110 176 Q70 168 70 128Z" fill="${sel.includes('z3') ? '#9C7A2E' : '#e9d6bd'}" stroke="#fff" stroke-width="2"/>
+        <path class="zone" data-z="z3" onclick="XP.toggleZone('${l.id}','z3')" d="M70 128 Q110 112 150 128 Q150 168 110 176 Q70 168 70 128Z" fill="${sel.includes('z3') ? '#017B7E' : '#e9d6bd'}" stroke="#fff" stroke-width="2"/>
         <path class="zone" data-z="z4" onclick="XP.toggleZone('${l.id}','z4')" d="M40 92 L58 72 L64 90 L54 120Z M180 92 L162 72 L156 90 L166 120Z" fill="${sel.includes('z4') ? '#D9B868' : '#e9d6bd'}" stroke="#fff" stroke-width="2"/>
         <path d="M30 150 Q110 225 190 150 Q186 200 110 228 Q34 200 30 150Z" fill="#4a3624" opacity=".85"/>
-        <text x="110" y="214" text-anchor="middle" font-size="10" fill="#F4E3B0">DONÖR BÖLGE</text>
+        <text x="110" y="214" text-anchor="middle" font-size="10" fill="#D6F1F1">DONÖR BÖLGE</text>
         <text x="110" y="20" text-anchor="middle" font-size="10" fill="var(--muted)">ÜSTTEN GÖRÜNÜM</text></svg></div></div>
       <div class="card"><div class="hd"><h3>Greft hesaplayıcı</h3></div><div class="bd">
         <div class="fld"><label>Norwood skalası</label><div class="seg">${[2, 3, 4, 5, 6, 7].map(n => `<button class="${l.norwood === n ? 'on' : ''}" onclick="XP.setNorwood('${l.id}',${n})">${n}</button>`).join('')}</div></div>
-        <div class="fld"><label>Hedef yoğunluk (greft/cm²)</label><input type="range" min="25" max="55" value="${l.density || 40}" style="width:100%;accent-color:#C9A24B" oninput="XP.setDensity('${l.id}',this.value)"><div class="small muted"><span id="denV">${l.density || 40}</span> greft/cm²</div></div>
+        <div class="fld"><label>Hedef yoğunluk (greft/cm²)</label><input type="range" min="25" max="55" value="${l.density || 40}" style="width:100%;accent-color:#0E7C86" oninput="XP.setDensity('${l.id}',this.value)"><div class="small muted"><span id="denV">${l.density || 40}</span> greft/cm²</div></div>
         <div class="fld"><label>Donör kalitesi</label><div class="seg"><button class="on">Çok iyi</button><button>İyi</button><button>Orta</button></div></div>
         <div id="graftOut"></div></div></div></div>`;
   }
@@ -597,7 +611,7 @@
       ${S.branches.length > 1 ? `<div class="seg">${S.branches.map(b => `<button class="${calBr === b.id ? 'on' : ''}" onclick="XP.calBr('${b.id}')">${b.name}</button>`).join('')}</div>` : ''}
       <button class="btn sm" onclick="XP.calOff(-6)">‹</button><button class="btn sm" onclick="XP.calOff(0,1)">Bugün</button><button class="btn sm" onclick="XP.calOff(6)">›</button>
       <b>${days[0].dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })} – ${days[5].dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}</b>
-      <span class="sp"></span><div class="legend"><span><i style="background:var(--gold)"></i>Operasyon</span><span><i style="background:var(--blue)"></i>Analiz/Görüşme</span><span><i style="background:var(--green)"></i>Kontrol</span><span><i style="background:var(--purple)"></i>PRP</span></div>
+      <span class="sp"></span><div class="legend"><span><i style="background:var(--navy-900)"></i>Operasyon</span><span><i style="background:var(--blue)"></i>Analiz/Görüşme</span><span><i style="background:var(--green)"></i>Kontrol</span><span><i style="background:var(--purple)"></i>PRP</span></div>
       </div>
     <div class="grid" style="grid-template-columns:1fr 280px">
     <div class="cal"><div class="ch" style="border-left:0"></div>${days.map(d => `<div class="ch ${d.off === 0 ? 'today' : ''}">${d.dt.toLocaleDateString('tr-TR', { weekday: 'short', day: 'numeric' })}</div>`).join('')}

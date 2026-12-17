@@ -28,7 +28,7 @@
   XP.flag = cc => cc ? `<img class="fl" src="https://flagcdn.com/w40/${cc.toLowerCase()}.png" alt="${cc}" title="${cc}">` : '';
   XP.flagTxt = cc => cc || '';
   XP.initials = n => n.replace(/^Dr\. /, '').split(' ').map(x => x[0]).slice(0, 2).join('').toUpperCase();
-  const avColors = ['#1A2B78', '#2A3F9E', '#9C7A2E', '#4F6BD8', '#7B5CE0', '#2FA36B', '#C9A24B', '#E0789A', '#3B8BB0'];
+  const avColors = ['#1F3A63', '#506F89', '#017B7E', '#4F6BD8', '#7B5CE0', '#2FA36B', '#0E7C86', '#E0789A', '#3B8BB0'];
   XP.av = (n, cls = '', col) => `<span class="av ${cls}" style="background:${col || avColors[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % avColors.length]}">${XP.esc(XP.initials(n))}</span>`;
   XP.userById = id => S.users.find(u => u.id === id) || { name: '—', color: '#999' };
   XP.src = id => S.sources.find(s => s.id === id) || { name: id, short: id, color: '#999' };
@@ -79,15 +79,10 @@
     set: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
   };
+  XP._P = P;
   XP.ic = (n, w = 18) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n] || ''}</svg>`;
 
-  XP.logo = (size = 44) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="XPRIME">
-    <defs><linearGradient id="lg${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E3B0"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8E6B22"/></linearGradient>
-    <radialGradient id="rg${size}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#22358F"/><stop offset="1" stop-color="#0A1440"/></radialGradient></defs>
-    <circle cx="50" cy="50" r="48" fill="url(#rg${size})" stroke="url(#lg${size})" stroke-width="2.2"/>
-    <path d="M34 30l5-9 5.5 6.5L50 18l5.5 9.5L61 21l5 9z" fill="url(#lg${size})"/>
-    <text x="50" y="69" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="33" fill="url(#lg${size})">XP</text>
-    <text x="50" y="82" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="600" font-size="7.5" letter-spacing="1.6" fill="#E3C77A">XPRIME</text></svg>`;
+  XP.logo = (size = 44, color) => `<img src="${(window.XP_LOGO || {})[color ? 'c' : 'w']}" alt="XPRIME Hair Transplant" style="height:${size}px;width:auto;display:block">`;
 
   // ---------- roller & menü ----------
   XP.ROLES = {
@@ -110,7 +105,7 @@
     $('#menu').innerHTML = XP.MENU.map(([g, items]) => {
       const vis = items.filter(([id]) => XP.can(id));
       if (!vis.length) return '';
-      return `<div class="grp">${g}</div>` + vis.map(([id, t, ic]) => `<a data-v="${id}" class="${XP.view === id ? 'on' : ''}" onclick="XP.go('${id}')">${XP.ic(ic)}<span>${t}</span>${id === 'leads' && newCount ? `<span class="bd r">${newCount}</span>` : ''}${id === 'inbox' && unread ? `<span class="bd">${unread}</span>` : ''}${id === 'ai' ? '<span class="ai">YZ</span>' : ''}</a>`).join('');
+      return `<div class="grp">${g}</div>` + vis.map(([id, t, ic]) => `<a data-v="${id}" class="${XP.view === id ? 'on' : ''}" onclick="XP.go('${id}')">${XP.ic(ic)}<span>${t}</span>${id === 'leads' && newCount ? `<span class="bd r">${newCount}</span>` : ''}${id === 'inbox' && unread ? `<span class="bd">${unread}</span>` : ''}${id === 'ai' ? '<span class="ai">YZ</span>' : ''}${XP.menuBadge ? XP.menuBadge(id) : ''}</a>`).join('');
     }).join('');
   }
   XP.renderMenu = renderMenu;
@@ -134,7 +129,7 @@
   XP.toast = (title, text, icon = '✓', color = 'var(--gold)', actions) => {
     const t = document.createElement('div');
     t.className = 'toast';
-    t.innerHTML = `<div class="ti" style="background:${color};color:#0B1640">${icon}</div><div style="flex:1"><b>${title}</b><span>${text || ''}</span>${actions ? `<div class="ta">${actions}</div>` : ''}</div>`;
+    t.innerHTML = `<div class="ti" style="background:${color};color:#fff">${icon}</div><div style="flex:1"><b>${title}</b><span>${text || ''}</span>${actions ? `<div class="ta">${actions}</div>` : ''}</div>`;
     $('#toasts').appendChild(t);
     setTimeout(() => { t.style.transition = '.3s'; t.style.opacity = 0; t.style.transform = 'translateY(10px)'; setTimeout(() => t.remove(), 300); }, actions ? 9000 : 4200);
   };
@@ -164,7 +159,7 @@
 
   // ---------- grafikler (bağımlılıksız SVG) ----------
   XP.chart = {
-    area(series, labels, { h = 220, colors = ['#E3C77A', '#6C8CFF'], fmt = XP.kfmt } = {}) {
+    area(series, labels, { h = 220, colors = ['#089FA6', '#9AAFC2'], fmt = XP.kfmt } = {}) {
       const W = 640, H = h, pl = 46, pr = 12, pt = 14, pb = 26;
       const max = Math.max(...series.flatMap(s => s.data)) * 1.12 || 1;
       const x = i => pl + i * (W - pl - pr) / (labels.length - 1);
@@ -182,7 +177,7 @@
       });
       return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="display:block">${g}</svg>`;
     },
-    bars(items, { h = 220, color = '#2A3F9E', fmt = XP.kfmt, color2 } = {}) {
+    bars(items, { h = 220, color = '#506F89', fmt = XP.kfmt, color2 } = {}) {
       const W = 640, H = h, pl = 40, pb = 28, pt = 12;
       const max = Math.max(...items.map(i => Math.max(i.v, i.v2 || 0))) * 1.15 || 1;
       const bw = (W - pl - 10) / items.length;
@@ -202,7 +197,7 @@
       items.forEach(it => { const len = c * it.v / tot; g += `<circle r="${r}" cx="85" cy="85" fill="none" stroke="${it.c}" stroke-width="22" stroke-dasharray="${len} ${c - len}" stroke-dashoffset="${-off}" transform="rotate(-90 85 85)"><title>${it.l}: ${it.v}</title></circle>`; off += len; });
       return `<svg viewBox="0 0 170 170" width="${size}" height="${size}">${g}<text x="85" y="84" text-anchor="middle" font-size="24" font-weight="800" fill="var(--text)">${label}</text><text x="85" y="104" text-anchor="middle" font-size="11" fill="var(--muted)">${sub}</text></svg>`;
     },
-    spark(data, color = '#C9A24B', w = 90, h = 32) {
+    spark(data, color = '#0E7C86', w = 90, h = 32) {
       const max = Math.max(...data), min = Math.min(...data);
       const pts = data.map((v, i) => `${(i * w / (data.length - 1)).toFixed(1)},${(h - 3 - (h - 6) * (v - min) / ((max - min) || 1)).toFixed(1)}`).join(' ');
       return `<svg width="${w}" height="${h}" class="spark"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -234,7 +229,7 @@
 
   // ---------- giriş ----------
   function boot() {
-    $('#lgLogo').innerHTML = XP.logo(58); $('#sbLogo').innerHTML = XP.logo(40);
+    $('#lgLogo').innerHTML = XP.logo(118); $('#sbLogo').innerHTML = XP.logo(62);
     const rp = $('#rolePick');
     let picked = 'Yönetici';
     rp.innerHTML = Object.keys(XP.ROLES).map(r => `<button type="button" class="${r === picked ? 'on' : ''}" data-r="${r}">${r}</button>`).join('');
@@ -250,7 +245,7 @@
     $('#branchSel').onchange = e => { XP.branch = e.target.value; XP.refresh(); };
     const sess = localStorage.getItem('xp-session');
     if (sess && XP.ROLES[sess]) login(sess, true);
-    if (localStorage.getItem('xp-theme') !== 'light') document.documentElement.dataset.theme = 'dark'; else document.documentElement.dataset.theme = '';
+    document.documentElement.dataset.theme = localStorage.getItem('xp-theme2') === 'dark' ? 'dark' : '';
   }
   function login(role, silent) {
     XP.role = role; XP.user = XP.userById(XP.ROLES[role].user);
@@ -263,6 +258,6 @@
     if (!silent) setTimeout(() => XP.toast('Hoş geldiniz, ' + XP.user.name.split(' ')[0] + (XP.user.name.startsWith('Dr') ? ' ' + XP.user.name.split(' ')[1] : '') + ' 👋', role === 'Yönetici' ? 'Günün özeti ve yapılacaklar listesi hazır.' : 'Rolünüze göre ekranlar hazırlandı.', '★'), 500);
   }
   XP.logout = () => { localStorage.removeItem('xp-session'); location.hash = ''; location.reload(); };
-  XP.theme = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('xp-theme', d.dataset.theme || 'light'); };
+  XP.theme = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('xp-theme2', d.dataset.theme || 'light'); };
   XP.boot = boot;
 })();
