@@ -103,9 +103,9 @@
   V.dashboard = (el, a) => {
     dash0(el, a);
     const M = myTasks().filter(t => isLate(t) || isToday(t)).sort((x, y) => new Date(x.due) - new Date(y.due));
-    const box = document.createElement('div'); box.className = 'card'; box.style.marginBottom = '20px';
-    box.innerHTML = `<div class="hd"><h3>⏰ Bugünkü görevlerim</h3><span class="r row" style="gap:8px"><span class="small muted">${M.filter(isLate).length} geciken · ${M.filter(isToday).length} bugün</span><button class="btn sm" onclick="XP.go('tasks')">Tümü →</button></span></div><div class="bd tks">${M.slice(0, 5).map(t => taskRow(t)).join('') || '<div class="small muted">Bugün için görev yok.</div>'}</div>`;
-    const hero = el.querySelector('.hero'); if (hero) hero.after(box); else el.prepend(box);
+    const box = document.createElement('div'); box.className = 'card';
+    box.innerHTML = `<div class="hd"><h3>⏰ Bugünkü görevlerim</h3><span class="r row" style="gap:8px"><span class="small muted">${M.filter(isLate).length} geciken · ${M.filter(isToday).length} bugün</span><button class="btn sm" onclick="XP.go('tasks')">Tümü →</button></span></div><div class="bd tks">${M.slice(0, 6).map(t => taskRow(t)).join('') || '<div class="small muted">Bugün için görev yok.</div>'}</div>`;
+    const slot = el.querySelector('#dashTasks'); if (slot) slot.replaceWith(box); else el.prepend(box);
   };
 
   /* ---------- Arama kaydı ---------- */
@@ -238,6 +238,7 @@
       <div class="fld"><label>Çalışma saatleri</label><input class="inp" value="${e(G.hours)}" onchange="XP.gSet('hours',this.value)"></div>
       <div class="fld"><label>Çalışma günleri</label><input class="inp" value="${e(G.days)}" onchange="XP.gSet('days',this.value)"></div></div>
       ${[['autoWelcome', 'Yeni lead gelince otomatik WhatsApp karşılaması gönder'], ['autoAssign', 'Yeni lead\'i dile göre satışçıya otomatik ata'], ['remind', 'Geciken görevleri yöneticiye bildir']].map(([k, t]) => `<label class="row small" style="gap:10px;margin-top:12px"><input type="checkbox" ${G[k] ? 'checked' : ''} onchange="XP.gSet('${k}',this.checked)"> ${t}</label>`).join('')}
+      <div class="fld" style="margin-top:22px"><label>Görünüm</label><div class="skins">${[['beyaz', 'Beyaz', '#fff'], ['lacivert', 'Lacivert', 'linear-gradient(#0A2347,#021130)'], ['okyanus', 'Okyanus', 'linear-gradient(#064456,#021130)']].map(([k, t, c]) => `<button class="${(document.documentElement.dataset.skin || 'beyaz') === k ? 'on' : ''}" onclick="XP.skin('${k}')"><i><b style="background:${c};border-right:1px solid #E6EAF0"></b><s></s></i>${t}</button>`).join('')}</div></div>
       <div class="row" style="gap:8px;margin-top:20px"><button class="btn" onclick="XP.exportLeads()">⇩ Tüm lead'leri yedekle (Excel)</button><button class="btn" onclick="XP.exportPatients()">⇩ Hastaları yedekle (Excel)</button></div>`; }
     el.innerHTML = `<div class="card"><div class="hd"><div class="tabs" style="margin:0;border:0">${tabs.map(([k, t]) => `<button class="${stTab === k ? 'on' : ''}" onclick="XP.stTab('${k}')">${t}</button>`).join('')}</div></div><div class="bd">${body}</div></div>`;
   };
@@ -254,6 +255,7 @@
   XP.lrSet = (i, v) => { S.lostReasons[i] = v; XP.save(); };
   XP.lrDel = i => { S.lostReasons.splice(i, 1); ok('Neden silindi'); };
   XP.lrAdd = () => { const v = $('lrNew').value.trim(); if (!v) return; S.lostReasons.push(v); ok('Neden eklendi'); };
+  XP.skin = k => { document.documentElement.dataset.skin = k; localStorage.setItem(XP.skinKey, k); XP.refresh(); };
   XP.gSet = (k, v) => { S.settings[k] = v; XP.save(); XP.toast('Ayar kaydedildi', '', '⚙'); };
 
   /* ---------- Lead kartı: düğmeler + görevler ---------- */

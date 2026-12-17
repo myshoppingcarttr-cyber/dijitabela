@@ -447,3 +447,58 @@ header.top h1{font-size:18px;font-weight:700;color:var(--text)}
 .tk.lt{background:var(--card);border-color:var(--line);box-shadow:inset 3px 0 0 #D64545}
 .side .brand img{height:62px}
 .l-brand img{height:118px}
+
+/* =========================================================
+   TEMA v6 · yeni düzen + 3 görünüm (beyaz · lacivert · okyanus)
+   ========================================================= */
+:root{--bg:#F6F8FA;--line:#E6EAF0;--line-2:#EEF1F5;--radius:14px;--shadow:0 1px 2px rgba(2,17,48,.04);--side-w:248px}
+.pghead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:2px 0 22px}
+.pghead .pgk{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d)}
+.pghead h2{margin:6px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.025em;color:var(--navy-900)}
+[data-theme=dark] .pghead h2{color:var(--text)}
+.pghead p{margin:0;color:var(--muted);font-size:13.5px}
+#view{padding:26px 30px 40px}
+.grid{gap:18px}
+.card .hd{padding:18px 20px 0}.card .bd{padding:16px 20px 20px}
+.card .hd h3{font-size:14.5px}
+.kpi{padding:18px 20px}
+.kpi .lb{color:var(--muted)}
+.kpi .vl{font-size:28px;margin-top:12px}
+.ki{width:32px;height:32px;border-radius:9px}
+#dashTasks+*{margin:0}
+.lg-c{display:none}
+/* --- beyaz (varsayılan) --- */
+html[data-skin=beyaz] aside.side,html:not([data-skin]) aside.side{background:#fff;border-right:1px solid var(--line);color:var(--text)}
+html[data-skin=beyaz] .lg-w,html:not([data-skin]) .lg-w{display:none}
+html[data-skin=beyaz] .lg-c,html:not([data-skin]) .lg-c{display:block}
+html[data-skin=beyaz] .side .brand,html:not([data-skin]) .side .brand{border-bottom:1px solid var(--line)}
+html[data-skin=beyaz] .menu .grp,html:not([data-skin]) .menu .grp{color:#97A4B5}
+html[data-skin=beyaz] .menu a,html:not([data-skin]) .menu a{color:#3E4F66}
+html[data-skin=beyaz] .menu a svg,html:not([data-skin]) .menu a svg{color:#7B8BA0}
+html[data-skin=beyaz] .menu a:hover,html:not([data-skin]) .menu a:hover{background:#F2F5F8;color:var(--navy-900)}
+html[data-skin=beyaz] .menu a.on,html:not([data-skin]) .menu a.on{background:#E7F5F5;color:#016A6E;font-weight:700}
+html[data-skin=beyaz] .menu a.on svg,html:not([data-skin]) .menu a.on svg{color:#089FA6}
+html[data-skin=beyaz] .menu a.on:before,html:not([data-skin]) .menu a.on:before{display:none}
+html[data-skin=beyaz] .side .me,html:not([data-skin]) .side .me{border-top:1px solid var(--line)}
+html[data-skin=beyaz] .side .me .nm,html:not([data-skin]) .side .me .nm{color:var(--navy-900)}
+html[data-skin=beyaz] .side .me .icon-btn,html:not([data-skin]) .side .me .icon-btn{color:#5F6E84!important;border-color:var(--line)!important}
+/* --- lacivert --- */
+html[data-skin=lacivert] aside.side{background:linear-gradient(180deg,#0A2347 0%,#021130 100%)}
+html[data-skin=lacivert]{--bg:#F1F4F8}
+html[data-skin=lacivert] .btn.gold{background:linear-gradient(90deg,#089FA6,#12B5A0);border:0}
+html[data-skin=lacivert] .btn.gold:hover{background:linear-gradient(90deg,#017B7E,#0E9A88)}
+html[data-skin=lacivert] .kpi{border-top:3px solid var(--teal)}
+/* --- okyanus --- */
+html[data-skin=okyanus]{--bg:#EEF5F6;--line:#DCE8EA;--line-2:#E6EFF0}
+html[data-skin=okyanus] aside.side{background:linear-gradient(180deg,#064456 0%,#032536 60%,#021130 100%)}
+html[data-skin=okyanus] .menu a.on{background:rgba(255,255,255,.12)}
+html[data-skin=okyanus] header.top{background:#fff}
+html[data-skin=okyanus] .kpi .ki{background:linear-gradient(135deg,#089FA6,#39C6BE);color:#fff}
+html[data-skin=okyanus] .btn.pri{background:#064456;border-color:#064456}
+.skins{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.skins button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;width:150px;text-align:left;font-weight:600;font-size:12.5px;color:var(--navy-900)}
+.skins button.on{border-color:var(--teal)}
+.skins i{display:flex;height:54px;border-radius:8px;overflow:hidden;margin-bottom:6px;border:1px solid var(--line)}
+.skins i b{width:32%}.skins i s{flex:1;background:#F6F8FA}
+@media(max-width:760px){#view{padding:16px}.pghead h2{font-size:21px}.pghead .row{width:100%}.pghead .row .btn{flex:1;justify-content:center}}
+.kpi .spark{top:18px;right:18px;bottom:auto;opacity:.85}.kpi .lb{padding-right:96px}

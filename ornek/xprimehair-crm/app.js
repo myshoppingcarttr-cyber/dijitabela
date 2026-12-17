@@ -229,7 +229,7 @@
 
   // ---------- giriş ----------
   function boot() {
-    $('#lgLogo').innerHTML = XP.logo(118); $('#sbLogo').innerHTML = XP.logo(62);
+    $('#lgLogo').innerHTML = XP.logo(118); $('#sbLogo').innerHTML = `<span class="lg-w">${XP.logo(62)}</span><span class="lg-c">${XP.logo(62, 1)}</span>`; XP.skinKey = 'xp-skin-' + (window.XP_DEFAULT_SKIN || 'x'); { const q = (location.search.match(/skin=(beyaz|lacivert|okyanus)/) || [])[1]; document.documentElement.dataset.skin = q || localStorage.getItem(XP.skinKey) || window.XP_DEFAULT_SKIN || 'beyaz'; }
     const rp = $('#rolePick');
     let picked = 'Yönetici';
     rp.innerHTML = Object.keys(XP.ROLES).map(r => `<button type="button" class="${r === picked ? 'on' : ''}" data-r="${r}">${r}</button>`).join('');

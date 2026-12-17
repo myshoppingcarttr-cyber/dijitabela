@@ -38,10 +38,10 @@
     const hr = new Date().getHours(), greet = hr < 12 ? 'Günaydın' : hr < 18 ? 'İyi günler' : 'İyi akşamlar';
     const fn = XP.user.name.startsWith('Dr') ? XP.user.name.split(' ').slice(0, 2).join(' ') + ' Bey' : XP.user.name.split(' ')[0] + ' Bey';
     el.innerHTML = `
-    <div class="hero"><div class="hi"><small>XPRIME Hair · ${XP.role}</small><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · klinik için günün özeti</p><div class="row wrap" style="gap:8px;margin-top:14px"><button class="btn gold sm" onclick="XP.newLeadModal()">＋ Yeni Lead</button><button class="btn sm" onclick="XP.importModal()">⇪ Excel'den lead aktar</button></div></div>
-      <div class="hs"><div><b>${newToday}</b><span>yeni lead</span></div><div><b>${opsToday.length}</b><span>operasyon</span></div><div><b>${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length}</b><span>randevu</span></div><div><b>${S.leads.filter(l => l.stage === 'offer').length}</b><span>açık teklif</span></div></div></div>
+    <div class="pghead"><div><div class="pgk">${XP.role} paneli</div><h2>${greet}, ${fn}</h2><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · bugün ${newToday} yeni lead, ${opsToday.length} operasyon, ${S.appts.filter(a => a.day === 0 && a.type !== 'Operasyon' && XP.inBranch(a)).length} randevu var.</p></div>
+      <div class="row wrap" style="gap:8px"><button class="btn" onclick="XP.importModal()">⇪ Excel'den aktar</button><button class="btn gold" onclick="XP.newLeadModal()">＋ Yeni Lead</button></div></div>
     <div class="grid g4">
-      <div class="card kpi gold"><div class="lb"><span class="ki">${XP.ic('lead', 17)}</span>Bugün gelen lead</div><div class="vl">${newToday}</div><div class="tr"><b class="up" style="color:#7EE2A8">▲ %18</b> dünün aynı saatine göre</div>${XP.chart.spark([4, 7, 5, 9, 8, 11, 9, 13, newToday + 6], '#089FA6')}</div>
+      <div class="card kpi"><div class="lb"><span class="ki">${XP.ic('lead', 17)}</span>Bugün gelen lead</div><div class="vl">${newToday}</div><div class="tr"><b class="up" style="color:#7EE2A8">▲ %18</b> dünün aynı saatine göre</div>${XP.chart.spark([4, 7, 5, 9, 8, 11, 9, 13, newToday + 6], '#089FA6')}</div>
       <div class="card kpi"><div class="lb"><span class="ki" style="--c:#E5484D">${XP.ic('inbox', 17)}</span>Cevap bekleyen</div><div class="vl" style="color:${waiting.length ? 'var(--red)' : 'var(--green)'}">${waiting.length}</div><div class="tr">Ort. ilk dönüş: <b>6 dk</b> · hedef 15 dk</div>${XP.chart.spark([22, 18, 15, 12, 9, 8, 7, 6], '#2FA36B')}</div>
       <div class="card kpi"><div class="lb"><span class="ki" style="--c:#3B6CF0">${XP.ic('rep', 17)}</span>Lead → Hasta dönüşümü</div><div class="vl">%${conv || 14}</div><div class="tr"><b class="up">▲ 3,2 puan</b> son 60 gün</div>${XP.chart.spark([9, 10, 11, 10, 12, 13, 13, 15], '#506F89')}</div>
       <div class="card kpi"><div class="lb"><span class="ki" style="--c:#2FA36B">${XP.ic('offer', 17)}</span>Bu ay tahsilat</div><div class="vl">${XP.money(inc + (XP.branch === 'all' ? 2850000 : 640000))}</div><div class="tr">Açık teklif hacmi: <b>${XP.money(pipeline)}</b></div>${XP.chart.spark([3, 4, 3.6, 4.8, 5.1, 4.9, 6.2, 6.8], '#0E7C86')}</div>
@@ -49,13 +49,8 @@
 
     <div class="grid g21" style="margin-top:18px">
       <div class="card"><div class="hd"><h3>Aylık ciro · 12 ay</h3><div class="r legend"><span><i style="background:#089FA6"></i>Bu yıl</span><span><i style="background:#9AAFC2"></i>Geçen yıl</span></div></div>
-        <div class="bd">${XP.chart.area([{ data: revS }, { data: revS.map((v, i) => Math.round(v * (0.62 + 0.05 * Math.cos(i)))) }], months, { h: 250 })}</div></div>
-      <div class="card"><div class="hd"><h3>📌 Bugün yapılacaklar</h3><span class="r small muted">otomatik hatırlatma listesi</span></div><div class="bd" style="padding-top:6px">
-        ${insight('🔥', '#E5484D', `${waiting.length || 3} sıcak lead cevap bekliyor`, `En eskisi ${waiting.length ? XP.ago(waiting[waiting.length - 1].created) : '41 dk önce'} düştü. İlk 15 dakikada dönülen lead'lerde satış 3,4 kat.`, `XP.go('leads')`, 'Lead\'lere git')}
-        ${insight('💶', '#0E7C86', `${S.leads.filter(l => l.stage === 'offer').length} teklif cevap bekliyor · ${XP.money(S.leads.filter(l => l.stage === 'offer').reduce((s, l) => s + XP.toTRY(l.value, l.cur), 0))}`, 'Teklif gönderileli 3 günü geçenler için takip araması yapılmalı.', `XP.go('offer')`, 'Teklifleri gör')}
-        ${insight('📅', '#506F89', `Bugün ${S.appts.filter(a => a.day === 0 && XP.inBranch(a)).length} randevu / operasyon`, 'Hastalara 24 saat önce WhatsApp onay mesajı gitti; gelmeyenler takvimde işaretlenir.', `XP.go('calendar')`, 'Takvimi aç')}
-        ${!isRep ? insight('₺', '#2FA36B', `${S.patients.filter(p => p.total - p.paid > 0).length} hastada açık bakiye · ${XP.money(recv)}`, 'Operasyon öncesi kalan ödemeler hasta kartında ve ödeme takibinde listelenir.', `XP.go('offer')`, 'Ödeme takibi') : ''}
-      </div></div>
+        <div class="bd">${XP.chart.area([{ data: revS }, { data: revS.map((v, i) => Math.round(v * (0.62 + 0.05 * Math.cos(i)))) }], months, { h: 340 })}</div></div>
+      <div id="dashTasks"></div>
     </div>
 
     <div class="grid g3" style="margin-top:18px">
