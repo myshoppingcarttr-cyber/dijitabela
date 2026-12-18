@@ -1,0 +1,24 @@
+XPRIME Hair — Prototip 4 "Klinik" görselleri
+Tüm fotoğraflar gerçek stok fotoğraflardır: Pexels Lisansı (https://www.pexels.com/license/), Unsplash Lisansı (https://unsplash.com/license) ve Pixabay İçerik Lisansı (https://pixabay.com/service/license-summary/).
+Ticari kullanım serbest, atıf zorunlu değil. Kırpıldı, yeniden boyutlandırıldı, sıkıştırıldı. Yapay zekâ görseli YOKTUR.
+Öncesi/sonrası kartı: iki farklı kişinin tepe/arka baş stok fotoğrafıyla kurulmuş TEMSİLİ çifttir (aynı kırpım, eşitlenmiş renk). Gerçek hasta sonucu değildir;
+sitede "Temsili görseller · kliniğin kendi hasta sonuçları eklenecek" notu vardır. Teslimden sonra klinik kendi hasta onaylı fotoğraflarını koyacaktır.
+
+hero.jpg          Pexels   https://www.pexels.com/photo/32260064/  (drharorswellness, saç ekimi uygulaması; önlükteki isim bulanıklaştırıldı, dikey kırpıldı)
+ba1-before.jpg    Pixabay  https://pixabay.com/photos/hair-man-hair-loss-head-248049/  (Pixabay İçerik Lisansı, ticari kullanım serbest)
+ba1-after.jpg     Pexels   https://www.pexels.com/photo/5485626/  (kırpıldı, renk tonu "öncesi"ne eşitlendi)
+res-hairline.jpg  Pexels   https://www.pexels.com/photo/12474260/  (receding hairline)
+res-grafts.jpg    Pexels   https://www.pexels.com/photo/27138340/  (drmkhawarnazir, greft ayırma)
+doctor.jpg        Pexels   https://www.pexels.com/photo/confident-male-doctor-in-white-lab-coat-portrait-37272295/
+operation.jpg     Pexels   https://www.pexels.com/photo/medical-team-performing-hair-transplant-procedure-36963686/
+surgeon.jpg       Pexels   https://www.pexels.com/photo/17792878/  (alkady)
+stem.jpg          Pexels   https://www.pexels.com/photo/close-up-photo-of-a-blood-samples-in-a-blood-collection-tubes-4248219/
+beard.jpg         Pexels   https://www.pexels.com/photo/portrait-of-bearded-man-16406343/
+eyebrow.jpg       Pexels   https://www.pexels.com/photo/3762665/  (arama: pexels.com/search/thick%20eyebrows/)
+hotel.jpg         Pexels   https://www.pexels.com/photo/elegant-hotel-room-with-cozy-bedding-40624417/
+transfer.jpg      Pexels   https://www.pexels.com/photo/close-up-shot-of-a-person-opening-the-door-of-a-black-car-8425057/
+av1.jpg           Pexels   https://www.pexels.com/photo/portrait-of-man-with-stylish-beard-and-hair-30782417/  (yüz kırpımı)
+av2.jpg           Pexels   https://www.pexels.com/photo/2379005/  (Italo Melo, yüz kırpımı)
+av3.jpg           Pexels   https://www.pexels.com/photo/bearded-man-touching-his-hair-8367711/  (yüz kırpımı)
+av4.jpg           Pexels   https://www.pexels.com/photo/a-bearded-man-touching-his-hair-14622878/  (yüz kırpımı)
+xprime-logo*.png  Müşterinin kendi logosu
