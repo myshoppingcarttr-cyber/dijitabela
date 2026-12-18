@@ -1,0 +1,23 @@
+XPRIME Hair — Prototip 5 "3D Deneyim": görsel ve model kaynakları
+Tüm insan fotoğrafları GERÇEK stok fotoğraflardır (yapay zekâ üretimi değil).
+Pexels Lisansı (https://www.pexels.com/license/) ve Unsplash Lisansı (https://unsplash.com/license):
+ticari kullanım serbest, atıf zorunlu değil. TEMSİLİDİR; yayından önce kliniğin kendi fotoğraflarıyla değiştirilecek.
+Dosyalar kırpıldı, 760 px genişliğe küçültüldü, hafif koyulaştırıldı.
+
+about.jpg     Pexels    https://www.pexels.com/photo/portrait-of-man-with-stylish-beard-and-hair-30782417/
+t-sac.jpg     Pexels    https://www.pexels.com/photo/a-doctor-doing-operation-7584493/
+t-kok.jpg     Unsplash  https://images.unsplash.com/photo-1733685373279-a10ac3f255e7 (arama: unsplash.com/s/photos/hair-transplant)
+t-sakal.jpg   Unsplash  https://images.unsplash.com/photo-1629189784191-9afdcbcb0398 (arama: unsplash.com/s/photos/man-hair)
+t-kadin.jpg   Pexels    https://www.pexels.com/photo/professional-eyebrow-shaping-at-beauty-salon-29588096/
+t-kas.jpg     Pexels    https://www.pexels.com/photo/close-up-photo-of-a-client-receives-an-eyebrow-beauty-procedure-8558250/
+ekip.jpg      Pexels    https://www.pexels.com/photo/medical-team-performing-hair-transplant-procedure-36963686/
+
+hero-fallback.jpg  Kendi 3D render'ımız (aşağıdaki baş modelinden), WebGL çalışmazsa gösterilir.
+
+3D model
+models/LeePerrySmith.glb  "Lee Perry-Smith head" — Infinite-Realities, CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/ — three.js örnek deposundan (examples/models/gltf/LeePerrySmith).
+  Atıf sayfa altında yazılıdır.
+
+Yazı tipleri: Cormorant Garamond, Inter — SIL Open Font License, yerel olarak barındırılır (fonts/).
+three.js r160 — MIT lisansı (js/vendor/).
