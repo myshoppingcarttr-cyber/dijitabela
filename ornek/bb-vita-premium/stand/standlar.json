@@ -1,0 +1,124 @@
+[
+ {
+  "no": 1,
+  "ad": "Lotus Taç",
+  "tema": "Klasik lüks · lotus",
+  "aciklama": "Markanızın lotus simgesinden ilham alan taç silüetli, mor zemin üzerine altın kabartmalı klasik lüks stand. Resepsiyonda ilk bakışta B&B Vita Premium'u hatırlatır; misafir QR'ı okutarak ya da telefonunu dokundurarak yorum sayfasına ulaşır.",
+  "olcu_mm": [
+   132.0,
+   68.0,
+   167.0
+  ],
+  "renkler": [
+   "Mor ipek PLA (gövde, taban)",
+   "Altın ipek PLA (lotus, yazılar, çerçeve)",
+   "Beyaz + siyah (QR plakası)"
+  ],
+  "parca_sayisi": 4,
+  "parcalar": [
+   "Ön panel (kabartmalı)",
+   "Değiştirilebilir QR plakası 46×46 mm",
+   "NFC kapağı Ø25,8 mm (altında Ø25 mm NFC etiketi)",
+   "Taban"
+  ],
+  "gram": 99.3,
+  "gram_not": "TAHMİN (hacimden; Bambu dilimi yapılmadı)",
+  "baski_suresi": "~5 sa 12 dk",
+  "baski_suresi_not": "TAHMİN (A1, 4 renk AMS, renk değişimleri dahil)",
+  "tablalar": 1,
+  "nfc": "Ön yüzde Ø26 mm yuva; Ø25 mm NFC etiketi yuvaya yapıştırılır, üstüne altın ikonlu kapak takılır. Etikete QR ile aynı Google yorum bağlantısı yazılır.",
+  "qr_hedef": "https://g.page/r/CYntJn3TLbwDEBM/review",
+  "qr_modul": "29×29, modül 1.358 mm",
+  "qr_dogrulandi": true,
+  "gorseller": {
+   "on34": "stand-1.jpg",
+   "on": "stand-1-on.jpg",
+   "arka": "stand-1-arka.jpg"
+  },
+  "glb": "stand-1.glb",
+  "glb_not": "Draco sıkıştırmalı: three.js GLTFLoader + DRACOLoader (decoder: https://www.gstatic.com/draco/versioned/decoders/1.5.7/). Y yukarı, metre.",
+  "notlar": "QR plakası ve NFC kapağı sıkı geçme (0,1 mm/yan) — gerekirse 1 damla yapıştırıcı. Numune basılmadı; geçme toleransı, NFC okuma ve QR telefon okuması numunede doğrulanacak."
+ },
+ {
+  "no": 2,
+  "ad": "Medikal Omurga",
+  "tema": "Temiz, klinik · medikal masaj vurgusu",
+  "aciklama": "Kenarında altın omurga dizisi bulunan, omurga eğrisini takip eden beyaz gövdeli klinik tasarım. 'Medikal Masaj' vurgusuyla bel, boyun ve sırt odaklı hizmetinizi ilk bakışta anlatır.",
+  "olcu_mm": [
+   139.0,
+   68.0,
+   152.3
+  ],
+  "renkler": [
+   "Beyaz PLA (panel)",
+   "Mor PLA (yazılar, NFC kapağı, taban)",
+   "Altın ipek PLA (omurga, lotus, taban yazısı)",
+   "Siyah (QR)"
+  ],
+  "parca_sayisi": 4,
+  "parcalar": [
+   "Ön panel (kabartmalı)",
+   "Değiştirilebilir QR plakası 46×46 mm",
+   "NFC kapağı Ø25,8 mm (altında Ø25 mm NFC etiketi)",
+   "Taban"
+  ],
+  "gram": 113.7,
+  "gram_not": "TAHMİN (hacimden; Bambu dilimi yapılmadı)",
+  "baski_suresi": "~5 sa 50 dk",
+  "baski_suresi_not": "TAHMİN (A1, 4 renk AMS, renk değişimleri dahil)",
+  "tablalar": 1,
+  "nfc": "Ön yüzde Ø26 mm yuva; Ø25 mm NFC etiketi yuvaya yapıştırılır, üstüne altın ikonlu kapak takılır. Etikete QR ile aynı Google yorum bağlantısı yazılır.",
+  "qr_hedef": "https://g.page/r/CYntJn3TLbwDEBM/review",
+  "qr_modul": "29×29, modül 1.358 mm",
+  "qr_dogrulandi": true,
+  "gorseller": {
+   "on34": "stand-2.jpg",
+   "on": "stand-2-on.jpg",
+   "arka": "stand-2-arka.jpg"
+  },
+  "glb": "stand-2.glb",
+  "glb_not": "Draco sıkıştırmalı: three.js GLTFLoader + DRACOLoader (decoder: https://www.gstatic.com/draco/versioned/decoders/1.5.7/). Y yukarı, metre.",
+  "notlar": "QR plakası ve NFC kapağı sıkı geçme (0,1 mm/yan) — gerekirse 1 damla yapıştırıcı. Numune basılmadı; geçme toleransı, NFC okuma ve QR telefon okuması numunede doğrulanacak."
+ },
+ {
+  "no": 3,
+  "ad": "Sıcak Taş",
+  "tema": "Spa / zen · dengeli taş yığını",
+  "aciklama": "Sıcak taş masajını anımsatan, üst üste dengelenmiş üç masaj taşı tabanına oturan çakıl taşı formunda panel. Altın kontur ve lotus ile spa atmosferini masanıza taşır.",
+  "olcu_mm": [
+   152.0,
+   86.0,
+   190.1
+  ],
+  "renkler": [
+   "Mor ipek PLA (panel, orta taş)",
+   "Siyah PLA (alt ve üst taş, NFC kapağı)",
+   "Altın ipek PLA (kontur, lotus, yazılar, taş halkası)",
+   "Beyaz (QR)"
+  ],
+  "parca_sayisi": 4,
+  "parcalar": [
+   "Ön panel (kabartmalı)",
+   "Değiştirilebilir QR plakası 46×46 mm",
+   "NFC kapağı Ø25,8 mm (altında Ø25 mm NFC etiketi)",
+   "Taban (3 taş tek parça)"
+  ],
+  "gram": 157.6,
+  "gram_not": "TAHMİN (hacimden; Bambu dilimi yapılmadı)",
+  "baski_suresi": "~7 sa 44 dk",
+  "baski_suresi_not": "TAHMİN (A1, 4 renk AMS, renk değişimleri dahil)",
+  "tablalar": 2,
+  "nfc": "Ön yüzde Ø26 mm yuva; Ø25 mm NFC etiketi yuvaya yapıştırılır, üstüne altın ikonlu kapak takılır. Etikete QR ile aynı Google yorum bağlantısı yazılır.",
+  "qr_hedef": "https://g.page/r/CYntJn3TLbwDEBM/review",
+  "qr_modul": "29×29, modül 1.358 mm",
+  "qr_dogrulandi": true,
+  "gorseller": {
+   "on34": "stand-3.jpg",
+   "on": "stand-3-on.jpg",
+   "arka": "stand-3-arka.jpg"
+  },
+  "glb": "stand-3.glb",
+  "glb_not": "Draco sıkıştırmalı: three.js GLTFLoader + DRACOLoader (decoder: https://www.gstatic.com/draco/versioned/decoders/1.5.7/). Y yukarı, metre.",
+  "notlar": "QR plakası ve NFC kapağı sıkı geçme (0,1 mm/yan) — gerekirse 1 damla yapıştırıcı. Numune basılmadı; geçme toleransı, NFC okuma ve QR telefon okuması numunede doğrulanacak."
+ }
+]

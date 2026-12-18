@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>B&amp;B Vita Premium · Masa standı ve web sitesi tasarımları</title>
+<meta name="description" content="B&B Vita Premium için hazırlanan 3 NFC + QR masa standı ve 3 web sitesi tasarımı. Beğendiğinizi seçin.">
+<meta name="theme-color" content="#2a0d38">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+:root{--mor:#2a0d38;--mor2:#3d1552;--mor3:#5b2478;--altin:#d8b26a;--altin2:#f1dca6;--krem:#f7f1e8;--yazi:#efe6f3;--soluk:#b9a6c4;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--mor);color:var(--yazi);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.ipek{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1200px 700px at 85% -10%,rgba(155,70,190,.35),transparent 60%),
+ radial-gradient(900px 600px at -10% 30%,rgba(216,178,106,.12),transparent 60%),
+ radial-gradient(1000px 800px at 50% 120%,rgba(91,36,120,.6),transparent 60%),var(--mor)}
+.kap{width:min(1180px,92vw);margin:0 auto}
+header.ust{padding:28px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marka{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marka svg{width:42px;height:42px}
+.marka b{font:700 26px/1 'Cormorant Garamond',serif;color:var(--altin2);letter-spacing:.02em}
+.marka small{display:block;font:600 11px/1.2 Manrope;letter-spacing:.28em;text-transform:uppercase;color:var(--altin)}
+.etiket{font:700 11px/1 Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--altin);border:1px solid rgba(216,178,106,.4);padding:9px 14px;border-radius:99px;white-space:nowrap}
+.giris{padding:72px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+h1{font:600 clamp(40px,6vw,74px)/1.02 'Cormorant Garamond',serif;color:#fff;letter-spacing:-.01em}
+h1 em{color:var(--altin2);font-style:italic}
+.giris p.lead{margin-top:22px;font-size:18px;color:var(--soluk);max-width:560px}
+.adimlar{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:600px}
+.adim{background:rgba(255,255,255,.04);border:1px solid rgba(216,178,106,.18);border-radius:14px;padding:14px}
+.adim i{font:700 28px/1 'Cormorant Garamond',serif;color:var(--altin);font-style:normal}
+.adim span{display:block;font-size:13px;margin-top:6px;color:var(--yazi)}
+.telefon{position:relative;justify-self:center;width:280px;aspect-ratio:9/18.5;border-radius:42px;background:#0e0414;border:8px solid #1a0a22;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(216,178,106,.25);overflow:hidden}
+.telefon .ekran{position:absolute;inset:0;padding:46px 20px 20px;background:linear-gradient(180deg,#fff, #f6f1f8);color:#202124;font-size:12.5px}
+.g-bas{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.g-bas span{width:26px;height:26px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0)}
+.yildizlar{margin:18px 0 8px;display:flex;gap:6px;justify-content:center}
+.yildizlar b{font-size:32px;color:#dadce0;transition:color .25s}
+.yildizlar b.on{color:#fbbc05}
+.kutu{height:84px;border:1px solid #dadce0;border-radius:8px;padding:8px;color:#5f6368}
+.gonder{margin-top:12px;background:#1a73e8;color:#fff;border-radius:18px;text-align:center;padding:8px;font-weight:700}
+.dalga{position:absolute;left:50%;top:-60px;width:120px;height:120px;margin-left:-60px;border-radius:50%;border:2px solid var(--altin);opacity:0;animation:dalga 3s infinite}
+.dalga.d2{animation-delay:1s}.dalga.d3{animation-delay:2s}
+@keyframes dalga{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.ipucu{position:absolute;bottom:14px;left:0;right:0;padding:0 16px;text-align:center;font-size:11px;color:#5f6368}
+section{padding:64px 0}
+.bolum-bas{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+.bolum-bas small{font:700 12px/1 Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--altin)}
+h2{font:600 clamp(32px,4.4vw,50px)/1.05 'Cormorant Garamond',serif;color:#fff;margin-top:10px}
+.bolum-bas p{max-width:460px;color:var(--soluk)}
+.kartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kart{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(216,178,106,.2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.kart:hover{transform:translateY(-4px);border-color:rgba(216,178,106,.55);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.kart.secili{border-color:var(--altin);box-shadow:0 0 0 2px var(--altin),0 24px 60px rgba(0,0,0,.35)}
+.gorsel{position:relative;aspect-ratio:4/3.4;background:radial-gradient(circle at 50% 40%,#f7eef9,#d9c6e2);overflow:hidden}
+.gorsel img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
+.gorsel img.arka{position:absolute;inset:0;opacity:0}
+.gorsel:hover img.arka{opacity:1}
+.gorsel model-viewer{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 50% 40%,#fbf6fc,#dccbe4);--poster-color:transparent}
+.site .gorsel{aspect-ratio:16/11;background:#1b0824}
+.site .gorsel img{object-position:top}
+.no{position:absolute;top:14px;left:14px;z-index:2;background:rgba(42,13,56,.85);color:var(--altin2);font:700 12px/1 Manrope;letter-spacing:.16em;padding:8px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.d3{position:absolute;bottom:12px;right:12px;z-index:2;border:0;cursor:pointer;background:#fff;color:var(--mor);font:800 12px/1 Manrope;padding:9px 12px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ic{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ic h3{font:600 28px/1.05 'Cormorant Garamond',serif;color:#fff}
+.ic p{font-size:14.5px;color:var(--soluk)}
+.ozellik{list-style:none;display:grid;gap:7px;font-size:13.5px}
+.ozellik li{display:flex;gap:9px}
+.ozellik li:before{content:"";flex:0 0 7px;height:7px;margin-top:8px;border-radius:50%;background:var(--altin)}
+.olcu{display:flex;flex-wrap:wrap;gap:6px}
+.olcu span{font:600 11.5px/1 Manrope;background:rgba(216,178,106,.12);color:var(--altin2);padding:7px 9px;border-radius:8px}
+.butonlar{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.btn{flex:1;min-width:120px;text-align:center;text-decoration:none;border:1px solid rgba(216,178,106,.5);color:var(--altin2);padding:12px 14px;border-radius:12px;font:700 14px/1 Manrope;cursor:pointer;background:transparent;transition:background .2s,color .2s}
+.btn:hover{background:rgba(216,178,106,.12)}
+.btn.dolu{background:linear-gradient(135deg,#e9cf8f,#c79a4c);color:#2a0d38;border-color:transparent}
+.btn.dolu:hover{filter:brightness(1.06)}
+.nasil{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nasil div{border-top:1px solid rgba(216,178,106,.35);padding-top:16px}
+.nasil b{display:block;font:600 22px/1.1 'Cormorant Garamond',serif;color:#fff;margin-bottom:6px}
+.nasil p{font-size:14px;color:var(--soluk)}
+.secim{position:sticky;bottom:16px;z-index:50;margin:0 auto;width:min(760px,92vw);display:flex;align-items:center;gap:14px;justify-content:space-between;background:rgba(26,8,36,.92);backdrop-filter:blur(14px);border:1px solid rgba(216,178,106,.45);border-radius:18px;padding:12px 12px 12px 20px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.secim span{font-size:14px;color:var(--soluk)}
+.secim span b{color:var(--altin2)}
+.secim .btn{flex:0 0 auto}
+.secim .btn[disabled]{opacity:.45;cursor:not-allowed}
+footer{padding:50px 0 110px;color:var(--soluk);font-size:13px;text-align:center}
+.not{margin-top:26px;font-size:13px;color:var(--soluk);border-left:2px solid var(--altin);padding-left:14px}
+@media (max-width:960px){.giris{grid-template-columns:1fr}.kartlar{grid-template-columns:1fr}.nasil{grid-template-columns:1fr 1fr}.telefon{width:240px}}
+@media (max-width:560px){.adimlar{grid-template-columns:1fr}.nasil{grid-template-columns:1fr}.etiket{display:none}.secim{flex-direction:column;align-items:stretch;text-align:center}}
+</style>
+</head>
+<body>
+<div class="ipek" aria-hidden="true"></div>
+<div class="kap">
+<header class="ust">
+  <a class="marka" href="#">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#d8b26a" stroke-width="2.2" stroke-linejoin="round"><path d="M32 12c6 7 6 19 0 28-6-9-6-21 0-28z"/><path d="M32 40c-8-2-15-9-17-19 9 1 15 7 17 19z"/><path d="M32 40c8-2 15-9 17-19-9 1-15 7-17 19z"/><path d="M14 46c10 4 26 4 36 0"/></g></svg>
+    <span><b>B&amp;B</b><small>Vita Premium</small></span>
+  </a>
+  <span class="etiket">Size özel hazırlandı · Aralık 2026</span>
+</header>
+
+<div class="giris">
+  <div>
+    <h1>Müşteriniz masadan kalkmadan <em>Google'da</em> sizi anlatsın.</h1>
+    <p class="lead">Salonunuz için iki iş hazırladık: telefon dokundurunca ya da QR okutunca doğrudan Google yorum ekranını açan bir masa standı ve Google profilinize bağlanacak web siteniz. Her ikisinden üçer tasarım var, beğendiğinizi seçmeniz yeterli.</p>
+    <div class="adimlar">
+      <div class="adim"><i>01</i><span>Stand tasarımınızı seçin</span></div>
+      <div class="adim"><i>02</i><span>Site tasarımınızı seçin</span></div>
+      <div class="adim"><i>03</i><span>Seçiminizi WhatsApp'tan iletin</span></div>
+    </div>
+  </div>
+  <div class="telefon" aria-label="Telefon dokundurunca açılan Google yorum ekranı canlandırması">
+    <div class="dalga"></div><div class="dalga d2"></div><div class="dalga d3"></div>
+    <div class="ekran">
+      <div class="g-bas"><span></span>B&amp;B VİTA PREMİUM</div>
+      <p style="margin-top:8px;color:#5f6368">Herkese açık olarak yayınlanıyor</p>
+      <div class="yildizlar" id="yildiz"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></div>
+      <div class="kutu">Deneyiminizi paylaşın…</div>
+      <div class="gonder">Yayınla</div>
+      <div class="ipucu">NFC'ye dokununca veya QR'ı okutunca bu ekran açılır</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<section id="stand">
+<div class="kap">
+  <div class="bolum-bas">
+    <div><small>Bölüm 1 · Masa standı</small><h2>Üç stand tasarımı</h2></div>
+    <p>Kendi 3D yazıcılarımızda, markanızın mor ve altın renklerinde basılır. İçinde NFC etiketi ve değiştirilebilir QR plakası var. Görselin üstüne gelince düz önü, "3D çevir" ile modelin kendisi görünür.</p>
+  </div>
+  <div class="kartlar" id="standlar"></div>
+  <div class="nasil" style="margin-top:44px">
+    <div><b>Dokun</b><p>Müşteri telefonunu standın üzerindeki NFC alanına yaklaştırır, Google yorum ekranı açılır. Uygulama gerekmez.</p></div>
+    <div><b>Okut</b><p>NFC'si olmayan telefonlarda kamerayla QR okutulur, aynı ekran açılır.</p></div>
+    <div><b>Değiştir</b><p>QR plakası çıkarılıp takılabilir. Bağlantı değişirse yalnız plaka yeniden basılır.</p></div>
+    <div><b>Kurallara uygun</b><p>Bağlantı her müşteriye aynı şekilde gider. Google kuralları gereği yalnız memnun müşteriyi yönlendirme veya hediye karşılığı yorum isteme yoktur.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="site">
+<div class="kap">
+  <div class="bolum-bas">
+    <div><small>Bölüm 2 · Web sitesi</small><h2>Üç site tasarımı</h2></div>
+    <p>Google İşletme Profilinize eklenecek siteniz. Üçü de Konyaaltı'nda "masaj", "medikal masaj", "bel ağrısı masajı" aramaları için hazırlandı ve telefonda kusursuz çalışır. "Siteyi aç" ile içinde gezebilirsiniz.</p>
+  </div>
+  <div class="kartlar" id="siteler"></div>
+  <p class="not">Sitelerde ve standlarda görülen fiyatlar Instagram'daki açılış kampanyanızdan alındı. Diğer bilgiler (saatler, hizmet açıklamaları, fotoğraflar) sizinle birlikte son haline getirilecek. Tasarımların üzerindeki "Dijitabela örnek" yazısı onay sonrası kaldırılır.</p>
+</div>
+</section>
+
+<div class="secim" id="secim">
+  <span>Seçiminiz: <b id="sStand">Stand —</b> · <b id="sSite">Site —</b></span>
+  <a class="btn dolu" id="gonder" aria-disabled="true">WhatsApp'tan ilet</a>
+</div>
+
+<footer>B&amp;B Vita Premium için <b style="color:var(--altin2)">Dijitabela</b> tarafından hazırlanmıştır · Liman Mah. 20. Sk. No:23 Konyaaltı / Antalya</footer>
+
+<script>
+(function(){
+  // Telefon canlandırması: yıldızlar sırayla dolar
+  var y=document.querySelectorAll('#yildiz b'),i=0;
+  setInterval(function(){y.forEach(function(b,k){b.classList.toggle('on',k<i)});i=(i+1)%7},450);
+
+  var STAND_YEDEK=[
+    {no:1,ad:"Lotus",aciklama:"Markanızdaki lotus çiçeğinden doğan taç formlu panel. Altın kabartma ve mor ipek dokusu ile lüks bir karşılama."},
+    {no:2,ad:"Medikal Denge",aciklama:"Panelin kenarında yükselen stilize omurga. Medikal masaj uzmanlığınızı ilk bakışta anlatır."},
+    {no:3,ad:"Sıcak Taş",aciklama:"Dengede duran masaj taşları üzerine oturan panel. Sıcak taş ritüelinizin masadaki sembolü."}
+  ];
+  var SITELER=[
+    {no:1,ad:"Mor İpek",aciklama:"Markanızın mor ve altın dünyasında, sinematik ve lüks bir vitrin.",oz:["Açılış kampanyası vitrini","Çift masajı hediye çeki tasarlayıcı","Hizmet galerisi ve WhatsApp randevu"]},
+    {no:2,ad:"Medikal Denge",aciklama:"Ferah ve güven veren klinik çizgi. Ağrı yaşayan ziyaretçiyi doğru hizmete yönlendirir.",oz:["Çalışan ağrı haritası: bölge seç, hizmet önerisi al","\"Belim ağrıyor, ne yapmalıyım?\" soru-cevapları","Google ve yapay zekâ aramalarına uygun yapı"]},
+    {no:3,ad:"Randevu Uygulaması",aciklama:"Telefonda uygulama gibi çalışan, randevuyu dört adımda bitiren site.",oz:["4 adımlı randevu sihirbazı","Paket ve üyelik tasarruf hesaplayıcı","Semtinizden salona yol tarifi"]}
+  ];
+  var secim={stand:null,site:null};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  function standCiz(liste){
+    var h="";
+    liste.forEach(function(s){
+      var o=[];
+      if(s.olcu_mm&&s.olcu_mm.length===3)o.push((s.olcu_mm[0]/10).toFixed(1).replace(".",",")+" × "+(s.olcu_mm[2]/10).toFixed(1).replace(".",",")+" cm");
+      if(s.renkler&&s.renkler.length)o.push(s.renkler.length+" renk");
+      if(s.parca_sayisi)o.push(s.parca_sayisi+" parça");
+      o.push("NFC + QR");
+      h+='<article class="kart" data-tur="stand" data-no="'+s.no+'">'+
+        '<div class="gorsel"><span class="no">STAND '+s.no+'</span>'+
+        '<img src="stand/stand-'+s.no+'.jpg" alt="Stand '+s.no+' '+esc(s.ad)+' ön görünüm" loading="lazy" onerror="this.style.display=\'none\'">'+
+        '<img class="arka" src="stand/stand-'+s.no+'-on.jpg" alt="Stand '+s.no+' düz ön görünüm" loading="lazy" onerror="this.remove()">'+
+        '<button class="d3" type="button" data-glb="stand/stand-'+s.no+'.glb">3D çevir</button></div>'+
+        '<div class="ic"><h3>'+esc(s.ad)+'</h3><p>'+esc(s.aciklama)+'</p>'+
+        '<div class="olcu">'+o.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")+'</div>'+
+        '<div class="butonlar"><button class="btn dolu sec" type="button">Bunu seçiyorum</button></div></div></article>';
+    });
+    document.getElementById("standlar").innerHTML=h;
+  }
+  function siteCiz(){
+    document.getElementById("siteler").innerHTML=SITELER.map(function(s){
+      return '<article class="kart site" data-tur="site" data-no="'+s.no+'">'+
+        '<div class="gorsel"><span class="no">SİTE '+s.no+'</span><img src="site-'+s.no+'/kapak.jpg" alt="Site '+s.no+' '+esc(s.ad)+' ana sayfa" loading="lazy"></div>'+
+        '<div class="ic"><h3>'+esc(s.ad)+'</h3><p>'+esc(s.aciklama)+'</p><ul class="ozellik">'+s.oz.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
+        '<div class="butonlar"><a class="btn" href="site-'+s.no+'/index.html">Siteyi aç</a><button class="btn dolu sec" type="button">Bunu seçiyorum</button></div></div></article>';
+    }).join("");
+  }
+  siteCiz();
+  fetch("stand/standlar.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    standCiz(j.map(function(s,k){var y=STAND_YEDEK[k]||{};return{no:s.no||k+1,ad:s.ad||y.ad,aciklama:s.aciklama||y.aciklama,olcu_mm:s.olcu_mm,renkler:s.renkler,parca_sayisi:s.parca_sayisi}}));
+  }).catch(function(){standCiz(STAND_YEDEK)});
+
+  document.addEventListener("click",function(e){
+    var d=e.target.closest(".d3");
+    if(d){
+      var g=d.parentNode,mv=g.querySelector("model-viewer");
+      if(mv){mv.remove();d.textContent="3D çevir";return}
+      mv=document.createElement("model-viewer");
+      mv.setAttribute("src",d.dataset.glb);mv.setAttribute("camera-controls","");mv.setAttribute("auto-rotate","");
+      mv.setAttribute("shadow-intensity","1");mv.setAttribute("exposure","1.05");mv.setAttribute("camera-orbit","20deg 75deg auto");
+      mv.setAttribute("alt","Döndürülebilir 3D stand modeli");mv.setAttribute("touch-action","pan-y");
+      g.insertBefore(mv,d);d.textContent="Fotoğrafa dön";return;
+    }
+    var s=e.target.closest(".sec");
+    if(s){
+      var k=s.closest(".kart"),tur=k.dataset.tur;
+      document.querySelectorAll('.kart[data-tur="'+tur+'"]').forEach(function(x){x.classList.toggle("secili",x===k)});
+      secim[tur]={no:k.dataset.no,ad:k.querySelector("h3").textContent};
+      guncelle();
+    }
+  });
+  function guncelle(){
+    document.getElementById("sStand").textContent=secim.stand?"Stand "+secim.stand.no+" · "+secim.stand.ad:"Stand —";
+    document.getElementById("sSite").textContent=secim.site?"Site "+secim.site.no+" · "+secim.site.ad:"Site —";
+    var b=document.getElementById("gonder");
+    if(secim.stand||secim.site){
+      var m="Merhaba, B&B Vita Premium için seçimimiz: "+(secim.stand?"Stand "+secim.stand.no+" ("+secim.stand.ad+")":"stand henüz seçilmedi")+" ve "+(secim.site?"Site "+secim.site.no+" ("+secim.site.ad+")":"site henüz seçilmedi")+".";
+      b.href="https://wa.me/905019452184?text="+encodeURIComponent(m);b.target="_blank";b.rel="noopener";b.removeAttribute("aria-disabled");
+    }
+  }
+})();
+</script>
+</body>
+</html>
