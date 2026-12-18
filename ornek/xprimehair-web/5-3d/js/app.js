@@ -17,7 +17,7 @@ $$('[data-wa]').forEach(a => a.addEventListener('click', e => { e.preventDefault
 const hdr = $('#hdr'), prog = $('#progress');
 function onScrollUI() {
   const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
-  hdr.classList.toggle('solid', y > innerHeight * 2.9 || (y > 40 && y > $('#top').offsetHeight - innerHeight));
+  hdr.classList.toggle('solid', y > 10);
   prog.style.transform = `scaleX(${H > 0 ? y / H : 0})`;
 }
 addEventListener('scroll', onScrollUI, { passive: true }); onScrollUI();
@@ -71,7 +71,7 @@ const nwBald = { II: 'M10 9 Q18 5 26 9 L24 13 Q18 10 12 13Z', III: 'M9 9 Q18 3 2
 Object.keys(NW).forEach(k => {
   const b = document.createElement('button'); b.type = 'button'; b.dataset.nw = k; b.setAttribute('aria-pressed', k === st.norwood);
   b.setAttribute('aria-label', `Norwood ${k}`);
-  b.innerHTML = `<svg viewBox="0 0 36 42" aria-hidden="true"><ellipse cx="18" cy="21" rx="14" ry="17.5" fill="rgba(80,111,137,.18)" stroke="currentColor" stroke-width="1"/><path d="${nwBald[k]}" fill="currentColor" opacity=".55"/><path d="M15 38.5h6" stroke="currentColor" stroke-width="1"/></svg>${k}`;
+  b.innerHTML = `<svg viewBox="0 0 36 42" aria-hidden="true"><ellipse cx="18" cy="21" rx="14" ry="17.5" fill="#4A3528" stroke="currentColor" stroke-width="1"/><path d="${nwBald[k]}" fill="#F2D8C6"/><path d="M15 38.5h6" stroke="currentColor" stroke-width="1"/></svg>${k}`;
   b.addEventListener('click', () => {
     st.norwood = k; st.sel = new Set(NW[k].z); st.density = NW[k].d; $('#density').value = st.density;
     $$('button', nwBox).forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -288,7 +288,7 @@ async function init3D() {
       const u = hv.mat.uniforms;
       u.uSkin.value = skin; u.uZone.value = zones; u.uHair.value = grow;
       for (let i = 1; i < 7; i++) u.uSel.value[i] = i >= 5 ? 0.7 : 1;
-      hv.wireMat.opacity = wire * 0.16; hv.ptsMat.opacity = wire * 0.55;
+      hv.wireMat.opacity = wire * 0.42; hv.ptsMat.opacity = wire * 0.5;
       hv.wire.visible = wire > 0.01; hv.pts.visible = wire > 0.01;
       const scanT = (now / 1000 * 0.55) % 1;
       u.uScan.value = 4.2 - scanT * 8.4; u.uScanOn.value = wire;
@@ -303,7 +303,7 @@ async function init3D() {
       target.set(0, ty, 0);
       camPos.set(0, Math.sin(el) * dist, Math.cos(el) * dist).add(target);
       hcam.position.copy(camPos); hcam.lookAt(target);
-      hv.ring.material.opacity = 0.35 * (1 - smooth(0.25, 0.42, sp));
+      hv.ring.material.opacity = 0.45 * (1 - smooth(0.25, 0.42, sp));
       hv.resize(); hv.render();
       hv.updateLabels(zones);
     }

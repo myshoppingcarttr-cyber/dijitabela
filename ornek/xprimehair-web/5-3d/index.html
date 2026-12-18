@@ -6,14 +6,13 @@
 <title>XPRIME Hair — İstanbul'da saç ekimi, 3D saç planı</title>
 <meta name="description" content="XPRIME Hair İstanbul: saç ekiminizi 3D baş modeli üzerinde planlayın. Bölgeleri seçin, greft sayınızı görün, planınızı ücretsiz değerlendirme için gönderin.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#020A1C">
+<meta name="theme-color" content="#EEF5F6">
 <meta property="og:title" content="XPRIME Hair — 3D saç ekimi planı">
 <meta property="og:description" content="Saç ekiminizi 3D baş modeli üzerinde planlayın; ekibimiz planınızı ücretsiz değerlendirsin.">
 <meta property="og:image" content="img/hero-fallback.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/logo-beyaz-sm.png">
-<link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/logo-sm.png">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="js/vendor/three.module.min.js">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
@@ -53,9 +52,15 @@
   </defs>
 </svg>
 
+<div class="topbar">
+  <div class="topbar-in">
+    <ul><li><a href="#iletisim" data-wa><svg aria-hidden="true"><use href="#i-cam"/></svg>Instagram</a></li><li><a href="#iletisim" data-wa><svg aria-hidden="true"><use href="#i-globe"/></svg>YouTube</a></li></ul>
+    <div class="tb-r"><span><svg aria-hidden="true"><use href="#i-clock"/></svg>Online danışmanlık 7/24</span><a href="#iletisim" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Destek</a></div>
+  </div>
+</div>
 <header class="hdr" id="hdr">
   <div class="hdr-in">
-    <a class="logo" href="#top" aria-label="XPRIME Hair ana sayfa"><img src="img/logo-beyaz-sm.png" alt="XPRIME Hair Transplant" width="240" height="159"></a>
+    <a class="logo" href="#top" aria-label="XPRIME Hair ana sayfa"><img src="img/logo-sm.png" alt="XPRIME Hair Transplant" width="260" height="171"></a>
     <nav class="nav" aria-label="Ana menü">
       <a href="#planlayici">3D Deneyim</a>
       <a href="#hakkimizda">Hakkımızda</a>
@@ -66,8 +71,7 @@
       <a href="#iletisim">İletişim</a>
     </nav>
     <div class="hdr-cta">
-      <a class="btn btn-line btn-wa-line" href="#iletisim" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>Ücretsiz danışma</a>
-      <a class="btn btn-solid" href="#plan">Randevu al</a>
+      <a class="btn btn-solid" href="#plan">Hemen Randevu Al</a>
     </div>
     <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
@@ -93,7 +97,8 @@
     <div class="labels" id="heroLabels" aria-hidden="true"></div>
     <div class="hero-copy">
       <div class="act on" data-act="0" data-enter>
-        <h1 class="h1">Her baş farklı bir <em>harita.</em></h1>
+        <span class="rating"><i><svg aria-hidden="true"><use href="#i-cube"/></svg></i><b>3D</b> saç planı · İstanbul</span>
+        <h1 class="h1">Her baş farklı bir <em>harita</em></h1>
         <p>Önce tam bir tarama yapıyoruz: yoğunluk, çıkış yönü, kıl kalınlığı ve donör kapasitesi tek bir greft planlanmadan önce ölçülür.</p>
         <div class="btns">
           <a class="btn btn-solid" href="#planlayici"><svg aria-hidden="true"><use href="#i-cube"/></svg>3D'de keşfet</a>
@@ -106,14 +111,14 @@
         </div>
       </div>
       <div class="act" data-act="1">
-        <p class="h1">Plan <em>sizin üzerinize</em> çizilir.</p>
+        <p class="h1">Plan <em>sizin üzerinize</em> çizilir</p>
         <p>Saç çizgisi, orta bölge, tepe ve şakaklar yüz oranlarınıza göre haritalanır. Hazır bir şablona göre değil.</p>
         <div class="btns">
           <a class="btn btn-solid" href="#planlayici"><svg aria-hidden="true"><use href="#i-cube"/></svg>Planı kendin dene</a>
         </div>
       </div>
       <div class="act" data-act="2">
-        <p class="h1">On iki ay sonra, <em>sadece sizin.</em></p>
+        <p class="h1">On iki ay sonra, <em>sadece sizin</em></p>
         <p>Tam yoğunluk, yumuşak ve doğal bir saç çizgisi. Sizinle birlikte uzayan, ağaran, yaşlanan saçlar.</p>
         <div class="btns">
           <a class="btn btn-solid" href="#planlayici"><svg aria-hidden="true"><use href="#i-cube"/></svg>3D'de keşfet</a>
@@ -126,7 +131,7 @@
       <button data-go="1" aria-label="Perde 2: Plan"></button>
       <button data-go="2" aria-label="Perde 3: Sonuç"></button>
       <span class="hero-bar"><i id="heroBar"></i></span>
-      <span class="hero-hint">Kaydırarak başlayın</span>
+      <span class="hero-hint">Kaydırarak başlayın ↓</span>
     </div>
     <div class="hero-loc" id="heroLoc"><b id="heroLocT">Tarama</b>XPRIME Hair · İstanbul</div>
   </div>
@@ -136,7 +141,7 @@
 <section class="sec planner" id="planlayici" aria-labelledby="pl-h">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="rule"></span>
+      <span class="kicker">3D saç planlayıcı</span>
       <h2 id="pl-h"><span class="num" id="plTitleN">4.000</span> greft. <em>Yeni bir siz.</em></h2>
       <p class="lead">Başı tutup çevirin, bölgelere dokunun. Seçtiğiniz her bölge greft sayınızı anında günceller; planınızı tek tıkla ekibimize gönderin.</p>
     </div>
@@ -193,7 +198,7 @@
   <div class="wrap">
     <div class="plan-card">
       <div class="plan-l">
-        <span class="rule"></span>
+        <span class="kicker">Kişisel planınız</span>
         <h2 id="plan-h">Bunu <em>planınıza</em> dönüştürün.</h2>
         <p class="lead">Size en yakın dökülme tipini seçin, bölgeleri yukarıda ayarlayın ve gönderin. Tıbbi ekibimiz oluşturduğunuz planı inceler; greft sayınızı, size uygun tekniği ve her şey dahil fiyatı iletir.</p>
         <div class="nw-head"><span class="fl">Dökülme tipiniz</span><span>Size en yakın olanı seçin</span></div>
@@ -259,7 +264,7 @@
       <figcaption class="cap">O an geldiğinde<small>XPRIME Hair · İstanbul</small></figcaption>
     </figure>
     <div class="about-tx">
-      <span class="rule"></span>
+      <span class="kicker">Kısaca biz kimiz?</span>
       <h2 id="ab-h">Saç sadece <em>görünüş</em> değildir.</h2>
       <p class="big">XPRIME Hair'de saçı bir görünüş meselesi olarak değil; <em>özgüven, kimlik ve yaşam kalitesi</em> olarak görüyoruz.</p>
       <p>Deneyimli hekimlerimiz ve uzman sağlık ekibimizle doğal görünen, kalıcı sonuçlara odaklanıyoruz. Safir FUE ve DHI gibi güncel teknikleri, her hastanın saç yapısına ve yüz oranlarına göre uyguluyoruz.</p>
@@ -284,7 +289,7 @@
 <section class="sec" id="tedaviler" aria-labelledby="tr-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="rule"></span>
+      <span class="kicker">Hizmetlerimiz</span>
       <h2 id="tr-h">Tek klinik, <em>beş tedavi.</em></h2>
       <p class="lead">Aşağıdaki her tedavi aynı hekim ekibi tarafından, aynı klinikte ve aynı standartla yapılır. İster tam bir saç ekimi olsun, ister kaşa birkaç yüz greft.</p>
     </div>
@@ -327,7 +332,7 @@
 <section class="sec" id="teknikler" aria-labelledby="tq-h" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <span class="rule"></span>
+      <span class="kicker">Teknikler</span>
       <h2 id="tq-h">Saçınıza göre <em>teknik.</em></h2>
       <p class="lead">Kıl kalınlığı, kıvrımı ve donör yoğunluğu her hastada farklıdır. Tekniği önce saçınıza göre seçer, sonra planlarız.</p>
     </div>
@@ -348,8 +353,8 @@
     <div class="diag" id="diag" aria-hidden="true">
       <svg viewBox="0 0 400 420" fill="none">
         <defs>
-          <linearGradient id="dg-derm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2F5C" stop-opacity=".9"/><stop offset="1" stop-color="#061738" stop-opacity="0"/></linearGradient>
-          <radialGradient id="dg-bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#39EFE0" stop-opacity=".55"/><stop offset="1" stop-color="#39EFE0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="dg-derm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+          <radialGradient id="dg-bulb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#017B7E" stop-opacity=".55"/><stop offset="1" stop-color="#017B7E" stop-opacity="0"/></radialGradient>
         </defs>
         <rect class="fade" x="0" y="196" width="400" height="224" fill="url(#dg-derm)"/>
         <path class="fade" d="M0 196 C80 190 140 202 200 196 S320 190 400 197" stroke="#506F89" stroke-width="1"/>
@@ -357,17 +362,17 @@
         <text class="fade" x="22" y="186">DERİ YÜZEYİ</text>
         <text class="fade" x="22" y="236">DERMİS</text>
         <!-- üç folikül -->
-        <path class="draw" style="--len:600" d="M214 40 C160 84 158 136 200 176 C238 212 236 252 206 290 C190 310 190 330 200 344" stroke="#39EFE0" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="draw" style="--len:600" d="M214 40 C160 84 158 136 200 176 C238 212 236 252 206 290 C190 310 190 330 200 344" stroke="#017B7E" stroke-width="2.4" stroke-linecap="round"/>
         <path class="draw" style="--len:520" d="M128 70 C94 110 100 150 132 186 C154 212 150 246 130 276 C120 292 122 306 128 316" stroke="#089FA6" stroke-width="1.6" stroke-linecap="round"/>
         <path class="draw" style="--len:520" d="M298 62 C330 104 322 146 290 184 C270 208 272 240 290 270 C298 286 296 300 290 310" stroke="#089FA6" stroke-width="1.6" stroke-linecap="round"/>
         <circle class="fade" cx="200" cy="350" r="26" fill="url(#dg-bulb)"/>
-        <ellipse class="fade" cx="200" cy="350" rx="13" ry="10" stroke="#39EFE0" stroke-width="1.4"/>
+        <ellipse class="fade" cx="200" cy="350" rx="13" ry="10" stroke="#017B7E" stroke-width="1.4"/>
         <ellipse class="fade" cx="128" cy="321" rx="9" ry="7" stroke="#089FA6" stroke-width="1.2"/>
         <ellipse class="fade" cx="290" cy="315" rx="9" ry="7" stroke="#089FA6" stroke-width="1.2"/>
         <!-- açı -->
-        <path class="fade" d="M200 196 L252 196" stroke="#39EFE0" stroke-width="1"/>
-        <path class="fade" d="M240 196 A40 40 0 0 0 226 168" stroke="#39EFE0" stroke-width="1"/>
-        <text class="fade" x="258" y="182" fill="#39EFE0" style="fill:#39EFE0">35–45°</text>
+        <path class="fade" d="M200 196 L252 196" stroke="#017B7E" stroke-width="1"/>
+        <path class="fade" d="M240 196 A40 40 0 0 0 226 168" stroke="#017B7E" stroke-width="1"/>
+        <text class="fade" x="258" y="182" fill="#017B7E" style="fill:#017B7E">35–45°</text>
         <path class="fade" d="M226 350 H300" stroke="#506F89"/>
         <text class="fade" x="306" y="354">FOLİKÜL</text>
         <path class="fade" d="M232 120 H318" stroke="#506F89"/>
@@ -376,7 +381,7 @@
       </svg>
     </div>
     <div>
-      <span class="rule"></span>
+      <span class="kicker">Doğal sonuç</span>
       <h2 id="ds-h">Doğal saç çizgisi <em>tesadüf değildir.</em></h2>
       <p class="lead">Saç derinin altında da kıvrılarak çıkar. Greftleri düz bir hatta değil, her kılın kendi çıkış açısına ve yönüne göre yerleştiririz. Sonuç, kimsenin fark etmediği bir saç çizgisidir.</p>
       <ul class="steps4">
@@ -390,18 +395,18 @@
 </section>
 
 <!-- YOLCULUK -->
-<section class="sec" id="yolculuk" aria-labelledby="jr-h" style="padding-top:0">
+<section class="sec journey" id="yolculuk" aria-labelledby="jr-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="rule"></span>
+      <span class="kicker">İşte bu kadar basit</span>
       <h2 id="jr-h">İlk aramadan <em>tam saça.</em></h2>
       <p class="lead">Tek paket, sıfır belirsizlik. İstanbul'a indiğiniz andan itibaren her şeyi biz üstleniriz.</p>
     </div>
     <ol class="tl">
-      <li><small>Adım 1 · Uzaktan</small><h3>Ücretsiz danışma</h3><p>Fotoğraflarınızı gönderin; 24 saat içinde kişisel greft planınızı, takviminizi ve her şey dahil fiyatınızı alın.</p></li>
-      <li><small>Adım 2 · İstanbul</small><h3>VIP karşılama</h3><p>Havalimanında özel transfer, otel konaklaması ve süreç boyunca yanınızda tercüman.</p></li>
-      <li><small>Adım 3 · Klinik</small><h3>Operasyon günü</h3><p>Cerrahi ekibimizle 6–8 rahat saat. Lokal anestezi, müzik, molalar; elinizde telefonunuz.</p></li>
-      <li><small>Adım 4 · Evde</small><h3>12 ay takip</h3><p>Yıkama seti, PRP desteği ve planlı kontroller. Sonucunuz fotoğraflanana kadar yanınızdayız.</p></li>
+      <li><small>01.<span>Uzaktan</span></small><h3>Ücretsiz danışma</h3><p>Fotoğraflarınızı gönderin; 24 saat içinde kişisel greft planınızı, takviminizi ve her şey dahil fiyatınızı alın.</p></li>
+      <li><small>02.<span>İstanbul</span></small><h3>VIP karşılama</h3><p>Havalimanında özel transfer, otel konaklaması ve süreç boyunca yanınızda tercüman.</p></li>
+      <li><small>03.<span>Klinik</span></small><h3>Operasyon günü</h3><p>Cerrahi ekibimizle 6–8 rahat saat. Lokal anestezi, müzik, molalar; elinizde telefonunuz.</p></li>
+      <li><small>04.<span>Evde</span></small><h3>12 ay takip</h3><p>Yıkama seti, PRP desteği ve planlı kontroller. Sonucunuz fotoğraflanana kadar yanınızdayız.</p></li>
     </ol>
     <figure class="journey-ph">
       <img src="img/ekip.jpg" alt="XPRIME cerrahi ekibi operasyon sırasında" width="1100" height="619" loading="lazy">
@@ -411,10 +416,10 @@
 </section>
 
 <!-- YORUMLAR -->
-<section class="sec" id="yorumlar" aria-labelledby="rv-h" style="padding-top:0">
+<section class="sec" id="yorumlar" aria-labelledby="rv-h">
   <div class="wrap">
     <div class="rv-top">
-      <div><span class="rule"></span><h2 id="rv-h">Hastalarımız <em>ne diyor?</em></h2></div>
+      <div><span class="kicker">Misafirlerimiz</span><h2 id="rv-h">Hastalarımız <em>ne diyor?</em></h2></div>
       <span class="sample">Örnek yorumlar — gerçek yorumlar eklenecek</span>
     </div>
     <div class="rv-grid">
@@ -435,7 +440,7 @@
 <section class="sec contact" id="iletisim" aria-labelledby="ct-h">
   <div class="wrap ct-grid">
     <div>
-      <span class="rule"></span>
+      <span class="kicker">Ücretsiz analiz</span>
       <h2 id="ct-h">Ücretsiz <em>saç analizinizi</em> alın.</h2>
       <p class="lead">Birkaç fotoğraf gönderin; tıbbi ekibimiz kişisel planınızı hazırlasın: greft sayısı, teknik ve her şey dahil fiyat. Hiçbir yükümlülük yok.</p>
       <ul class="ct-list">
@@ -445,7 +450,7 @@
         <li><svg aria-hidden="true"><use href="#i-globe"/></svg><span><b>Diller</b> · Türkçe, English, Deutsch, العربية</span></li>
       </ul>
     </div>
-    <div>
+    <div class="ct-card">
       <form class="ct-form" id="ctForm" novalidate>
         <div class="fld"><label for="cName">Ad soyad</label><input id="cName" autocomplete="name" placeholder="Adınız ve soyadınız" required><span class="em">Adınızı yazın.</span></div>
         <div class="fld"><label for="cPhone">Telefon / WhatsApp</label><input id="cPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ülke koduyla" required><span class="em">Size ulaşabileceğimiz bir numara yazın.</span></div>

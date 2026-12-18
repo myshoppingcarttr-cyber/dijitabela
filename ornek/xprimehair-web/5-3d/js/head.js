@@ -7,11 +7,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 // Bölgeler (index 1..6 shader ile aynı sırada)
 export const ZONES = [
   null,
-  { id: 'hairline', name: 'Saç çizgisi', sub: 'Ön hat ve alın', color: '#39EFE0', area: 30, recipient: true, anchor: [0, 2.78, 1.98] },
-  { id: 'mid', name: 'Orta bölge', sub: 'Tepe önü', color: '#1FA2D6', area: 60, recipient: true, anchor: [0, 3.78, 0.55] },
-  { id: 'crown', name: 'Tepe', sub: 'Vertex', color: '#5B86F2', area: 43.33, recipient: true, anchor: [0, 3.35, -1.35] },
-  { id: 'temples', name: 'Şakaklar', sub: 'İki yan', color: '#9FE6C8', area: 18, recipient: true, anchor: [1.48, 2.6, 0.95] },
-  { id: 'donor', name: 'Donör', sub: 'Alım bölgesi', color: '#E8B04A', reserve: 4600, recipient: false, anchor: [0, 1.85, -1.98] },
+  { id: 'hairline', name: 'Saç çizgisi', sub: 'Ön hat ve alın', color: '#0AAFA9', area: 30, recipient: true, anchor: [0, 2.78, 1.98] },
+  { id: 'mid', name: 'Orta bölge', sub: 'Tepe önü', color: '#2B7FC4', area: 60, recipient: true, anchor: [0, 3.78, 0.55] },
+  { id: 'crown', name: 'Tepe', sub: 'Vertex', color: '#3C78B5', area: 43.33, recipient: true, anchor: [0, 3.35, -1.35] },
+  { id: 'temples', name: 'Şakaklar', sub: 'İki yan', color: '#2FC4B2', area: 18, recipient: true, anchor: [1.48, 2.6, 0.95] },
+  { id: 'donor', name: 'Donör', sub: 'Alım bölgesi', color: '#D99A2B', reserve: 4600, recipient: false, anchor: [0, 1.85, -1.98] },
   { id: 'nape', name: 'Ense', sub: 'Ek alım', color: '#E07A5F', reserve: 900, recipient: false, anchor: [0, 0.62, -1.42] }
 ];
 const CX = -0.06, CZ = 0.06;
@@ -134,11 +134,11 @@ function headMaterial() {
         float fill = max(dot(N,L2),0.0); float back = max(dot(N,L3),0.0);
         float fr = pow(1.0 - max(dot(N,V),0.0), 2.6);
         vec3 H = normalize(L+V); float sp = pow(max(dot(N,H),0.0), 36.0);
-        vec3 skin = vec3(0.66,0.49,0.41);
+        vec3 skin = vec3(0.86,0.70,0.61);
         vec3 sss = vec3(0.55,0.18,0.10)*(wrap-ndl)*0.55;
-        vec3 lit = skin*(0.10 + wrap*0.95) + sss + skin*fill*vec3(0.25,0.42,0.55)*0.55 + vec3(0.25,0.85,0.85)*fr*0.42 + vec3(0.5,0.85,1.0)*back*0.10 + vec3(1.0,0.92,0.85)*sp*0.14;
+        vec3 lit = skin*(0.30 + wrap*0.78) + sss*0.7 + skin*fill*vec3(0.55,0.65,0.72)*0.35 + vec3(0.75,0.95,0.97)*fr*0.22 + vec3(1.0,0.96,0.92)*sp*0.10;
         // tarama gövdesi
-        vec3 scan = vec3(0.012,0.04,0.09) + vec3(0.18,0.85,0.82)*fr*0.95 + vec3(0.05,0.25,0.3)*ndl*0.35;
+        vec3 scan = mix(vec3(0.95,0.98,0.985), vec3(0.80,0.92,0.93), 1.0-wrap) ; scan = mix(scan, vec3(0.02,0.48,0.50), fr*0.75);
         vec3 col = mix(scan, lit, uSkin);
         // saç kökü gölgelemesi (sonuç modunda kafa derisi koyulaşır)
         float zf = zoneOf(vPos); int zi = int(zf + 0.5);
@@ -153,14 +153,14 @@ function headMaterial() {
           vec3 zc = uCol[zi]; float s = uSel[zi];
           float lat = abs(fract(vPos.y*3.2)-0.5); float lon = abs(fract(atan(vPos.x+0.06, vPos.z-0.06)*5.0)-0.5);
           float grid = (1.0 - smoothstep(0.0, 0.035, lat)) + (1.0 - smoothstep(0.0, 0.035, lon));
-          float k = uZone * (0.10 + 0.34*s);
-          col = mix(col, zc*(0.30 + 0.75*wrap), k);
-          col += zc * grid * uZone * (0.10 + 0.30*s);
+          float k = uZone * (0.16 + 0.58*s);
+          col = mix(col, mix(zc, vec3(1.0), 0.22)*(0.62 + 0.45*wrap), k);
+          col = mix(col, zc*0.75, clamp(grid,0.0,1.0) * uZone * (0.18 + 0.45*s));
         }
         float edge = step(0.001, fwidth(zf));
-        col = mix(col, vec3(0.85,1.0,1.0), edge*uZone*0.22);
+        col = mix(col, vec3(1.0), edge*uZone*0.5);
         float d = abs(vPos.y - uScan);
-        col += vec3(0.22,0.93,0.88) * (smoothstep(0.09,0.0,d)*1.1 + smoothstep(0.9,0.0,uScan - vPos.y)*step(vPos.y,uScan)*0.08) * uScanOn;
+        col = mix(col, vec3(0.03,0.62,0.65), clamp(smoothstep(0.09,0.0,d)*0.95 + smoothstep(0.9,0.0,uScan - vPos.y)*step(vPos.y,uScan)*0.10, 0.0, 1.0) * uScanOn);
         gl_FragColor = vec4(col, 1.0);
       }`,
     extensions: { derivatives: true }
@@ -191,7 +191,7 @@ function hairMaterial() {
         vec3 root = vec3(0.045,0.032,0.026), tip = mix(vec3(0.16,0.11,0.075), vec3(0.22,0.15,0.10), vR);
         vec3 c = mix(root, tip, smoothstep(0.0,1.0,vT)) * dif;
         float rim = pow(1.0 - abs(dot(N,V)), 3.0);
-        c += vec3(0.25,0.75,0.78)*rim*0.10 + vec3(0.9,0.8,0.7)*pow(max(dot(reflect(-L,N),V),0.0),18.0)*0.12*vT;
+        c += vec3(0.85,0.95,0.97)*rim*0.08 + vec3(0.9,0.8,0.7)*pow(max(dot(reflect(-L,N),V),0.0),18.0)*0.12*vT;
         gl_FragColor = vec4(c,1.0);
       }`
   });
@@ -210,9 +210,9 @@ export class HeadView {
     this.mat = headMaterial();
     this.head = new THREE.Mesh(assets.geo, this.mat); this.group.add(this.head);
     // tarama tel kafesi + nokta bulutu
-    this.wireMat = new THREE.MeshBasicMaterial({ color: 0x39EFE0, wireframe: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    this.wireMat = new THREE.MeshBasicMaterial({ color: 0x017B7E, wireframe: true, transparent: true, opacity: 0, depthWrite: false });
     this.wire = new THREE.Mesh(assets.geo, this.wireMat); this.wire.scale.setScalar(1.003); this.group.add(this.wire);
-    this.ptsMat = new THREE.PointsMaterial({ color: 0xBFFFF8, size: 0.035, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    this.ptsMat = new THREE.PointsMaterial({ color: 0x089FA6, size: 0.03, transparent: true, opacity: 0, depthWrite: false });
     this.pts = new THREE.Points(assets.geo, this.ptsMat); this.pts.scale.setScalar(1.006); this.group.add(this.pts);
     // saç
     const h = assets.hair;
@@ -223,9 +223,9 @@ export class HeadView {
     this.hair.instanceMatrix = h.mats; this.hair.frustumCulled = false; this.hair.visible = false;
     this.group.add(this.hair);
     // zemin halkası
-    const ring = new THREE.Mesh(new THREE.RingGeometry(2.6, 2.64, 128), new THREE.MeshBasicMaterial({ color: 0x39EFE0, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(2.6, 2.64, 128), new THREE.MeshBasicMaterial({ color: 0x089FA6, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = -3.95; this.scene.add(ring); this.ring = ring;
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(4.2, 64), new THREE.MeshBasicMaterial({ color: 0x089FA6, transparent: true, opacity: 0.07, depthWrite: false }));
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(4.2, 64), new THREE.MeshBasicMaterial({ color: 0x021130, transparent: true, opacity: 0.045, depthWrite: false }));
     disc.rotation.x = -Math.PI / 2; disc.position.y = -3.97; this.scene.add(disc);
     this.visible = true; this.w = 0; this.h = 0;
     this.labels = [];
