@@ -20,5 +20,5 @@
   "p_revizyon": { "metin": "Revizyon. Ortadaki çizgiyi kaydırarak önce ve sonrayı karşılaştırın." },
   "p_kaldim": { "metin": "Asansörde kaldıysanız ne yapmalı? Dört adımlık güvenlik rehberi ve tek dokunuşla arama." },
   "p_bolge": { "metin": "Hizmet bölgeleri. Bir ilçeye dokunun; yayında her ilçenin kendi sayfası olacak." },
-  "p_iletisim": { "metin": "Son olarak adresiniz, yedi gün yirmi dört saat telefonunuz ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "../"] }
+  "p_iletisim": { "metin": "Son olarak adresiniz, yedi gün yirmi dört saat telefonunuz ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "/ornek/"] }
 }

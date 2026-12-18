@@ -19,5 +19,5 @@
   "p_ruhsat": { "metin": "Ruhsat belge listesi. Elinizdeki belgeleri işaretleyin; hazırlık durumu ve eksikleriniz anında çıkıyor." },
   "p_takip": { "metin": "Proje takip ekranı. Kutuya B N L, iki bin dört yüz seksen bir yazıp düğmeye basın; projenin aşamalarını görün." },
   "p_stil": { "metin": "Stil seçici. Bir tarza dokunun; renk paleti ve önerilen malzemeler değişiyor." },
-  "p_iletisim": { "metin": "Son olarak keşif randevusu. Adınızı ve gününüzü yazın, randevu isteği hazır mesaj olarak WhatsApp'a gidiyor. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "../"] }
+  "p_iletisim": { "metin": "Son olarak keşif randevusu. Adınızı ve gününüzü yazın, randevu isteği hazır mesaj olarak WhatsApp'a gidiyor. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "/ornek/"] }
 }

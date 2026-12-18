@@ -19,5 +19,5 @@
   "p_teklif": { "metin": "Teklif sepeti. Ürün, ebat, kumaş, baskı ve adedi seçip ekleyin; firma adınız ve teslim tarihiyle tek mesajda gönderin." },
   "p_sektor": { "metin": "Sektörünüze göre hazır setler. Birine dokunun, önerilen set ve teklif düğmesi çıksın." },
   "p_surec": { "metin": "Siparişten teslime dört adım: ölçü, tasarım onayı, atölyede üretim ve teslim." },
-  "p_iletisim": { "metin": "Son olarak Bahçelievler'deki atölyeniz, telefonlarınız ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "../"] }
+  "p_iletisim": { "metin": "Son olarak Bahçelievler'deki atölyeniz, telefonlarınız ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "/ornek/"] }
 }

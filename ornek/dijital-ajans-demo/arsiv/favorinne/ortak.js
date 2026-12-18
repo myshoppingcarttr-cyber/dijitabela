@@ -1,7 +1,7 @@
 /* FavorinNe örnek çalışma · ortak veri ve araçlar (Dijitabela, 11 Kasım 2026)
    Ürün adları, fiyatlar ve görseller favorinne.com'dan alındı (6 Kasım 2026). Sağlık iddiası yazılmaz. */
 (function () {
-  var KOK = window.FN_KOK || "../";
+  var KOK = window.FN_KOK || "/ornek/";
   var WA = "905369113935", ESIK = 750;
   // id, marka, ad, fiyat, kategori, adım, cilt etiketleri (yalnız ürün adında yazan bilgi)
   var U = [

@@ -20,5 +20,5 @@
   "p_galeri": { "metin": "Uygulama örnekleri. Yayında burada kendi uygulama fotoğraflarınız yer alacak." },
   "p_kesif": { "metin": "Ücretsiz keşif. İlçeyi, günü ve saat aralığını seçin; randevu talebi doğrudan WhatsApp'a gidiyor." },
   "p_neden": { "metin": "Neden duvar kağıdı? Silinebilir, antibakteriyel ve kumaş baskıda ısı ve ses yalıtımlı." },
-  "p_iletisim": { "metin": "Son olarak Balgat'taki adresiniz, telefonunuz ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "../"] }
+  "p_iletisim": { "metin": "Son olarak Balgat'taki adresiniz, telefonunuz ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "/ornek/"] }
 }

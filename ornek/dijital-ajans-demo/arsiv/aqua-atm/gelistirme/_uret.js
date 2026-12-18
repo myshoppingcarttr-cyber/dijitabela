@@ -7,8 +7,8 @@ const ust = (akt) => `<header class="site-ust"><div class="kap"><a class="site-l
 let h = fs.readFileSync(ESKI, "utf8");
 h = h.replace(/<title>[^<]*<\/title>/, "<title>Aqua ATM · Bayilik sayfası (mevcut sitenize eklenir) · Geliştirme 1</title>")
   .replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">')
-  .replace('href="../ortak/aqua.css">', 'href="../../ortak/aqua.css"><link rel="stylesheet" href="../tema.css">')
-  .replace(/\.\.\/img\//g, "../../img/")
+  .replace('href="../ortak/aqua.css">', 'href="/ornek/ortak/aqua.css"><link rel="stylesheet" href="../tema.css">')
+  .replace(/\.\.\/img\//g, "/ornek/img")
   .replace(/<header class="ust-bar">[\s\S]*?<\/header>/, ust(1) + `
 <div class="kap" style="padding-top:16px"><div class="yeni-bant"><b>YENİ SAYFA</b><span>Bu sayfa mevcut <b style="background:none;color:inherit;padding:0">aquaatm.com.tr</b> sitenize <b style="background:none;color:inherit;padding:0">/bayilik/</b> adresiyle eklenir. Var olan sayfalarınız, tasarımınız ve yönetim paneliniz (WordPress) aynen kalır. Menüde turuncu "YENİ" işaretli bölümler eklenecek olanlardır.</span></div></div>`)
   .replace("Başvuru, ilinize bakan bölge distribütörüne otomatik iletilir (Prototip 3'teki panelde görünür). WhatsApp'tan da yazabilirsiniz.", "Başvuru, ilinize bakan bölge distribütörüne ve merkeze WhatsApp + e-posta ile anında iletilir; WordPress panelinizde liste olarak da görünür.")

@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var WA = "905425784782";
-  var IMG = (document.body.getAttribute("data-img") || "../img/");
+  var IMG = (document.body.getAttribute("data-img") || "/ornek/img");
   function $(s, k) { return (k || document).querySelector(s); }
   function $$(s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); }
   function wa(metin) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(metin); }

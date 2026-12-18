@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var PV = window.PV || {};
-  var WA = PV.wa, AD = PV.ad || "", IMG = document.body.getAttribute("data-img") || "../img/";
+  var WA = PV.wa, AD = PV.ad || "", IMG = document.body.getAttribute("data-img") || "/ornek/img";
   function $(s, k) { return (k || document).querySelector(s); }
   function $$(s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); }
   function wa(m) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(m); }

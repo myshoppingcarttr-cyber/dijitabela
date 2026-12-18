@@ -22,5 +22,5 @@
  "p_yazilar": { "metin": "Blog ve yönetim paneli. Başlık ve özet yazıp ekle düğmesine basın; yazı hemen listede görünür. Yayında bu panel şifreli yönetim ekranınızda olacak." },
  "p_sss": { "metin": "Sık sorulan sorular. Danışanların ilk aklına gelen soruların cevapları." },
  "p_hakkimda": { "metin": "Hakkımda bölümü. Eğitim ve deneyim bilgilerinizle birlikte dolduracağız." },
- "p_iletisim": { "metin": "Son olarak Seferihisar'daki çalışma adresiniz, telefonunuz ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "../"] }
+ "p_iletisim": { "metin": "Son olarak Seferihisar'daki çalışma adresiniz, telefonunuz ve yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "/ornek/"] }
 }

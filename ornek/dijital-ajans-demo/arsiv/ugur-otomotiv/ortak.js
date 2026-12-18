@@ -28,7 +28,7 @@
   ];
   /* Gerçek ilan fotoğrafı olan araçlar (arabam.com galerisi; plaka bulanık). Yıl/km/fiyat ÖRNEKTİR. */
   U.fotolu = function () { return U.arac.filter(function (a) { return a.foto; }); };
-  U.resim = function (a, kls) { return '<img class="arac-foto ' + (kls || "") + '" src="../img/' + a.foto + '" alt="' + a.marka + " " + a.model + ' ilan fotoğrafı" loading="lazy" decoding="async">'; };
+  U.resim = function (a, kls) { return '<img class="arac-foto ' + (kls || "") + '" src="/ornek/img' + a.foto + '" alt="' + a.marka + " " + a.model + ' ilan fotoğrafı" loading="lazy" decoding="async">'; };
   U.tipAd = { hatchback: "Hatchback", sedan: "Sedan", suv: "SUV", pickup: "Pikap" };
   U.tl = function (n) { return Number(n).toLocaleString("tr-TR") + " TL"; };
   U.kmf = function (n) { return Number(n).toLocaleString("tr-TR") + " km"; };

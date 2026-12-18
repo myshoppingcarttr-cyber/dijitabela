@@ -19,5 +19,5 @@
   "p_ders": { "metin": "Ders çalışmaya uygun saatler. Grafikte şu anki saat vurgulu; sakin saat önerisi de yazıyor." },
   "p_kampanya": { "metin": "Kampanyalar ve ofis siparişi. Coffy App bağlantısı ve toplu sipariş talebi burada." },
   "p_instagram": { "metin": "Şubenizin Instagram paylaşımları burada akıyor; yeni ürün paylaştığınızda sitede de görünecek." },
-  "p_iletisim": { "metin": "Son olarak konum, saatler ve metrodan yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "../"] }
+  "p_iletisim": { "metin": "Son olarak konum, saatler ve metrodan yol tarifi. Beğendiyseniz diğer tasarımlara da göz atın.", "dugme": ["Tüm tasarımlar", "/ornek/"] }
 }
