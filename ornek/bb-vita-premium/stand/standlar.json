@@ -5,9 +5,9 @@
   "tema": "Klasik lüks · lotus",
   "aciklama": "Markanızın lotus simgesinden ilham alan taç silüetli, mor zemin üzerine altın kabartmalı klasik lüks stand. Resepsiyonda ilk bakışta B&B Vita Premium'u hatırlatır; misafir QR'ı okutarak ya da telefonunu dokundurarak yorum sayfasına ulaşır.",
   "olcu_mm": [
-   132.0,
-   68.0,
-   167.0
+   132,
+   68,
+   167
   ],
   "renkler": [
    "Mor ipek PLA (gövde, taban)",
@@ -41,19 +41,19 @@
  },
  {
   "no": 2,
-  "ad": "Medikal Omurga",
-  "tema": "Temiz, klinik · medikal masaj vurgusu",
-  "aciklama": "Kenarında altın omurga dizisi bulunan, omurga eğrisini takip eden beyaz gövdeli klinik tasarım. 'Medikal Masaj' vurgusuyla bel, boyun ve sırt odaklı hizmetinizi ilk bakışta anlatır.",
+  "ad": "Omurga · Revize 1",
+  "tema": "Koyu mor · beyaz omurga",
+  "aciklama": "Seçtiğiniz tasarımın revize hâli: gövde Sıcak Taş standındaki koyu mor tonda, kenardaki omurga beyaz, yazılar ve lotus altın. \"Medikal Masaj\" yazısı kaldırıldı.",
   "olcu_mm": [
-   139.0,
-   68.0,
+   139,
+   68,
    152.3
   ],
   "renkler": [
-   "Beyaz PLA (panel)",
-   "Mor PLA (yazılar, NFC kapağı, taban)",
-   "Altın ipek PLA (omurga, lotus, taban yazısı)",
-   "Siyah (QR)"
+   "Mor ipek PLA (panel, taban)",
+   "Beyaz PLA (omurga, QR zemini)",
+   "Altın ipek PLA (yazılar, lotus, NFC ikonu)",
+   "Siyah (QR, NFC kapağı)"
   ],
   "parca_sayisi": 4,
   "parcalar": [
@@ -78,7 +78,8 @@
   },
   "glb": "stand-2.glb",
   "glb_not": "Draco sıkıştırmalı: three.js GLTFLoader + DRACOLoader (decoder: https://www.gstatic.com/draco/versioned/decoders/1.5.7/). Y yukarı, metre.",
-  "notlar": "QR plakası ve NFC kapağı sıkı geçme (0,1 mm/yan) — gerekirse 1 damla yapıştırıcı. Numune basılmadı; geçme toleransı, NFC okuma ve QR telefon okuması numunede doğrulanacak."
+  "notlar": "QR plakası ve NFC kapağı sıkı geçme (0,1 mm/yan) — gerekirse 1 damla yapıştırıcı. Numune basılmadı; geçme toleransı, NFC okuma ve QR telefon okuması numunede doğrulanacak.",
+  "revize": "18 Ara müşteri: Medikal Masaj yazısı silindi, panel koyu mor, omurga beyaz"
  },
  {
   "no": 3,
@@ -86,8 +87,8 @@
   "tema": "Spa / zen · dengeli taş yığını",
   "aciklama": "Sıcak taş masajını anımsatan, üst üste dengelenmiş üç masaj taşı tabanına oturan çakıl taşı formunda panel. Altın kontur ve lotus ile spa atmosferini masanıza taşır.",
   "olcu_mm": [
-   152.0,
-   86.0,
+   152,
+   86,
    190.1
   ],
   "renkler": [
