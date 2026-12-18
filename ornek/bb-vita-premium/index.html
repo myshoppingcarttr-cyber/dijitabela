@@ -192,9 +192,9 @@ footer{padding:50px 0 110px;color:var(--soluk);font-size:13px;text-align:center}
       o.push("NFC + QR");
       h+='<article class="kart" data-tur="stand" data-no="'+s.no+'">'+
         '<div class="gorsel"><span class="no">STAND '+s.no+'</span>'+
-        '<img src="stand/stand-'+s.no+'.jpg" alt="Stand '+s.no+' '+esc(s.ad)+' ön görünüm" loading="lazy" onerror="this.style.display=\'none\'">'+
-        '<img class="arka" src="stand/stand-'+s.no+'-on.jpg" alt="Stand '+s.no+' düz ön görünüm" loading="lazy" onerror="this.remove()">'+
-        '<button class="d3" type="button" data-glb="stand/stand-'+s.no+'.glb">3D çevir</button></div>'+
+        '<img src="stand/stand-'+s.no+'.jpg?v=r1" alt="Stand '+s.no+' '+esc(s.ad)+' ön görünüm" loading="lazy" onerror="this.style.display=\'none\'">'+
+        '<img class="arka" src="stand/stand-'+s.no+'-on.jpg?v=r1" alt="Stand '+s.no+' düz ön görünüm" loading="lazy" onerror="this.remove()">'+
+        '<button class="d3" type="button" data-glb="stand/stand-'+s.no+'.glb?v=r1">3D çevir</button></div>'+
         '<div class="ic"><h3>'+esc(s.ad)+'</h3><p>'+esc(s.aciklama)+'</p>'+
         '<div class="olcu">'+o.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")+'</div>'+
         '<div class="butonlar"><button class="btn dolu sec" type="button">Bunu seçiyorum</button></div></div></article>';
@@ -210,7 +210,7 @@ footer{padding:50px 0 110px;color:var(--soluk);font-size:13px;text-align:center}
     }).join("");
   }
   siteCiz();
-  fetch("stand/standlar.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  fetch("stand/standlar.json?v=r1").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
     standCiz(j.map(function(s,k){var y=STAND_YEDEK[k]||{};return{no:s.no||k+1,ad:s.ad||y.ad,aciklama:s.aciklama||y.aciklama,olcu_mm:s.olcu_mm,renkler:s.renkler,parca_sayisi:s.parca_sayisi}}));
   }).catch(function(){standCiz(STAND_YEDEK)});
 
