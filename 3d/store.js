@@ -1,4 +1,4 @@
-import {products,quote,standDesigns,standColors,standPacks,standSku} from "./catalog.mjs?v=anahtarlik-1912";
+import {products,quote,standDesigns,standColors,standPacks,standSku} from "./catalog.mjs?v=checkout-1912";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -230,11 +230,24 @@ function renderBasket() {
   byId("vat").textContent = display(summary.vat);
   byId("total").textContent = display(summary.gross);
   const order = byId("order");
+  const checkout = byId("checkout");
+  let pieces = 0;
+  let stands = 0;
+  for (const item of summary.items) {
+    if (item.sku.startsWith("ST-")) stands += item.qty * Number(item.sku.split("-").at(-1));
+    else pieces += item.qty * (item.sku.startsWith("CR-") ? Number(item.sku.slice(3)) : 1);
+  }
+  const smallPackage = (stands === 0 && pieces <= 10) || (stands === 1 && pieces === 0);
+  byId("shipping").textContent = summary.items.length ? (smallPackage ? display(19900) : "Teyit bekliyor") : "—";
+  checkout.hidden = !summary.items.length;
   order.hidden = !summary.items.length;
   if (!summary.items.length) {
     order.removeAttribute("href");
+    checkout.removeAttribute("href");
     return;
   }
+  const query = new URLSearchParams({basket: summary.items.map(item => item.sku + ":" + item.qty).join(",")});
+  checkout.href = "https://dijitabela-sunucu.tailc24b89.ts.net/moraca-siparis/sepet/?" + query;
   const details = summary.items.map(item => item.product.name + " · " + item.label + " × " + item.qty + " · " + display(item.gross));
   if (summary.gift) details.push("Hediye: 1 stand");
   order.href = whatsApp(["Merhaba, Moraca 3D sepetim için yazıyorum.",...details,"Ürünler toplamı: "+ display(summary.gross),"Kargo ücretini ve siparişimi teyit edebilir misiniz?"]);

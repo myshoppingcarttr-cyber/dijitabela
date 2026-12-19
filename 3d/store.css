@@ -54,3 +54,5 @@ article { scroll-margin-top:20px; }
 .tier-table dt { font-weight:600; }
 .tier-table dd { text-align:right; margin:0; white-space:nowrap; }
 .product-note { font-size:.82rem!important; }
+
+@media (max-width:490px) { nav { gap:.48rem;font-size:.8rem; } nav a:nth-child(2) { display:none; } header { min-height:65px; } }
