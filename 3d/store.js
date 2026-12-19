@@ -1,4 +1,4 @@
-import {products,quote,standDesigns,standColors,standPacks,standSku} from "./catalog.mjs";
+import {products,quote,standDesigns,standColors,standPacks,standSku} from "./catalog.mjs?v=anahtarlik-1912";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -137,6 +137,11 @@ function renderProducts() {
       body.append(element("h3",product.name),element("p",product.description));
       if (product.caption) body.append(element("p",product.caption,"product-note"));
       if (product.standardPricing) body.append(element("strong",display(4800) + " / adet"));
+      if (product.volume) {
+        const group = product.volume[0];
+        const lowest = group.prices.at(-1);
+        body.append(element("strong",display(lowest.unitNet * 1.2) + " / adet · " + lowest.quantity.toLocaleString("tr-TR") + " adet, " + group.name));
+      }
       if (product.request) addProductRequest(body,product);
       article.append(img,body);
       byId(destination).append(article);
