@@ -43,3 +43,14 @@ p { line-height:1.55; }
 footer { display:flex; flex-wrap:wrap; gap:1em; padding:25px 0 40px; font-size:.9rem; }
 @media (max-width:760px) { .cards {grid-template-columns:repeat(2,minmax(0,1fr));} .hero {grid-template-columns:1fr;} .hero img {max-height:300px;object-fit:cover;} }
 @media (max-width:490px) { .cards {grid-template-columns:1fr;} .wrap {width:calc(100% - 28px);} nav a:first-child {display:none;} }
+
+#isletmeler,#atolye-urunleri { margin:46px 0 25px; }
+article { scroll-margin-top:20px; }
+.order-details { border-top:1px solid #e7e0eb; padding-top:.6rem; }
+.order-details summary { color:#503478; cursor:pointer; font-weight:650; }
+.order-details form { display:grid; gap:.65rem; padding-top:.65rem; }
+.tier-total { font-weight:700; }
+.tier-table { display:grid; grid-template-columns:auto 1fr; gap:.35rem .65rem; font-size:.85rem; margin:.7rem 0; }
+.tier-table dt { font-weight:600; }
+.tier-table dd { text-align:right; margin:0; white-space:nowrap; }
+.product-note { font-size:.82rem!important; }

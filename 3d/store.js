@@ -25,14 +25,123 @@ function change(sku, increment) {
   try { localStorage.setItem(storageKey, JSON.stringify(basket)); } catch {}
   renderBasket();
 }
+function whatsApp(lines) {
+  return "https://wa.me/905019452184?text=" + encodeURIComponent(lines.join("\n"));
+}
+
+function addProductRequest(body, product) {
+  const details = element("details",null,"order-details");
+  details.append(element("summary","Sipariş bilgileri"));
+  const form = element("form");
+  let selection;
+  let table;
+  const quantity = element("input");
+  if (product.volume) {
+    selection = element("select");
+    for (const group of product.volume) {
+      const choices = element("optgroup");
+      choices.label = group.name;
+      for (const price of group.prices) {
+        const option = element("option",group.name + " · " + price.quantity.toLocaleString("tr-TR") + " adet");
+        option.value = JSON.stringify({ ...price, version:group.name });
+        choices.append(option);
+      }
+      selection.append(choices);
+    }
+    const packageLabel = element("label","Paket");
+    packageLabel.append(selection);
+    form.append(packageLabel,table = element("p",null,"tier-total"));
+    function updatePrice() {
+      const price = JSON.parse(selection.value);
+      table.textContent = display(price.unitNet * 1.2) + " / adet · " + display(price.quantity * price.unitNet * 1.2) + " toplam";
+    }
+    selection.addEventListener("change",updatePrice);
+    updatePrice();
+
+    const prices = element("details",null,"order-details");
+    prices.append(element("summary","Tüm paket fiyatlarını gör"));
+    for (const group of product.volume) {
+      const list = element("dl",null,"tier-table");
+      list.append(element("dt",group.name),element("dd","Adet / paket · KDV dahil"));
+      for (const price of group.prices) {
+        list.append(element("dt",price.quantity.toLocaleString("tr-TR") + " adet"),
+                    element("dd",display(price.unitNet * 1.2) + " / " + display(price.quantity * price.unitNet * 1.2)));
+      }
+      prices.append(list);
+    }
+    body.append(prices);
+  } else {
+    quantity.type = "number";
+    quantity.min = "1";
+    quantity.max = "100000";
+    quantity.required = true;
+    quantity.value = "1";
+    const qtyLabel = element("label","Adet");
+    qtyLabel.append(quantity);
+    form.append(qtyLabel);
+  }
+
+  const customText = element("input");
+  customText.required = true;
+  customText.maxLength = 75;
+  const customLabel = element("label",product.customText);
+  customLabel.append(customText);
+  form.append(customLabel);
+  const link = element("input");
+  if (product.link) {
+    link.type = "url";
+    link.placeholder = "https://";
+    const linkLabel = element("label","Açılacak bağlantı (varsa)");
+    linkLabel.append(link);
+    form.append(linkLabel);
+  }
+  const button = element("button","Sipariş için yaz");
+  button.type = "submit";
+  form.append(button);
+  form.addEventListener("submit",event => {
+    event.preventDefault();
+    const lines = ["Merhaba, Moraca 3D üzerinden " + product.name + " için yazıyorum."];
+    if (selection) {
+      const price = JSON.parse(selection.value);
+      lines.push(price.version + " · " + price.quantity.toLocaleString("tr-TR") + " adet");
+      lines.push("Ürün toplamı: " + display(price.quantity * price.unitNet * 1.2));
+      lines.push("100 adet üzeri anahtarlık sipariş hediyesi: 1 stand.");
+    } else {
+      lines.push("Adet: " + quantity.value);
+      if (product.standardPricing) {
+        const count = quantity.valueAsNumber;
+        lines.push("Ürün toplamı: " + display(count * (count >= 20 ? 2400 : 4800)));
+        if (count >= 100) lines.push("100 adet ve üzeri anahtarlık sipariş hediyesi: 1 stand.");
+      }
+    }
+    lines.push(product.customText + ": " + customText.value.trim());
+    if (link.value) lines.push("Bağlantı: " + link.value);
+    lines.push("Tasarım, üretim süresi ve kargo bilgisini teyit edebilir misiniz?");
+    window.location.assign(whatsApp(lines));
+  });
+  details.append(form);
+  body.append(details);
+}
+
 function renderProducts() {
   for (const product of products) {
     const article = element("article",null,"card");
+    article.id = product.id;
     const img = element("img");
     img.src = product.image;
     img.alt = product.name;
     img.loading = "lazy";
     const body = element("div",null,"card-body");
+    const destination = product.category === "keys" ? "anahtarliklar" : product.category === "business" ? "business-products" : "products";
+    if (!product.variants.length) {
+      body.append(element("h3",product.name),element("p",product.description));
+      if (product.caption) body.append(element("p",product.caption,"product-note"));
+      if (product.standardPricing) body.append(element("strong",display(4800) + " / adet"));
+      if (product.request) addProductRequest(body,product);
+      article.append(img,body);
+      byId(destination).append(article);
+      continue;
+    }
     const price = element("strong");
     const fields = [];
     let currentSku;
@@ -61,9 +170,9 @@ function renderProducts() {
         price.textContent = display(quote({[currentSku]:1}).gross);
       };
     } else {
-      const select = addSelect(product.id === "anahtarlik" ? "Renk" : "Paket",product.variants.map(item => ({ ...item,id:item.sku })));
+      const select = product.variants.length > 1 ? addSelect(product.category === "keys" ? "Renk" : "Paket",product.variants.map(item => ({ ...item,id:item.sku }))) : null;
       update = () => {
-        const choice = product.variants.find(variant => variant.sku === select.value);
+        const choice = select ? product.variants.find(variant => variant.sku === select.value) : product.variants[0];
         currentSku = choice.sku;
         price.textContent = display(quote({[currentSku]:1}).gross);
         img.src = choice.image || product.image;
@@ -87,7 +196,7 @@ function renderProducts() {
     });
     body.append(element("h3",product.name),element("p",product.description),...fields,price,qtyLabel,button);
     article.append(img,body);
-    byId("products").append(article);
+    byId(destination).append(article);
   }
 }
 function renderBasket() {
@@ -123,8 +232,7 @@ function renderBasket() {
   }
   const details = summary.items.map(item => item.product.name + " · " + item.label + " × " + item.qty + " · " + display(item.gross));
   if (summary.gift) details.push("Hediye: 1 stand");
-  const message = ["Merhaba, Moraca 3D sepetim için yazıyorum.",...details,"Ürünler toplamı: "+ display(summary.gross),"Kargo ücretini ve siparişimi teyit edebilir misiniz?"].join("\n");
-  order.href = "https://wa.me/905019452184?text=" + encodeURIComponent(message);
+  order.href = whatsApp(["Merhaba, Moraca 3D sepetim için yazıyorum.",...details,"Ürünler toplamı: "+ display(summary.gross),"Kargo ücretini ve siparişimi teyit edebilir misiniz?"]);
 }
 renderProducts();
 renderBasket();
