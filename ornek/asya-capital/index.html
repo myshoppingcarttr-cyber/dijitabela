@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asya Capital Yapı · Dijital kimlik ön izlemesi</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Asya Capital Yapı için hazırlanan dijital kurumsal kimlik teklif ve ön izleme sayfası. Fiyatlar, kurumsal e-posta aylık maliyeti, alan adları, logo çeşitleri, web sitesi özellikleri, Instagram içerikleri ve Google kaydı tek sayfada; sunum ve site bağlantılarıyla. Krem ve meşe tonlarında sade bir teklif sayfası.">
+<style>
+@font-face{font-family:Marcellus;src:url(sunum/fontlar/Marcellus-Regular.ttf)}
+@font-face{font-family:Jost;src:url("sunum/fontlar/Jost[wght].ttf");font-weight:100 900}
+:root{color-scheme:light;--krem:#F6F1E8;--kum:#ECE3D4;--tas:#B49A7A;--mese:#8A6A48;--altin:#C9A46A;--ant:#2E2A25}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--krem);color:var(--ant);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--ant);color:var(--krem);padding:52px 20px 60px}
+.w{max-width:1140px;margin:0 auto}
+.marka{font:400 15px/1 Marcellus,serif;letter-spacing:.08em;color:var(--altin)}
+h1{font:400 clamp(32px,5vw,52px)/1.08 Marcellus,serif;margin:18px 0 14px;max-width:18ch}
+header p{max-width:62ch;color:#e9dfcf;margin:0}
+nav{background:var(--kum);position:sticky;top:0;z-index:5;border-bottom:1px solid #e0d4c0}
+nav .w{display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav a{flex:none;padding:14px 12px;text-decoration:none;font-size:15px;color:#4d443b}
+nav a:hover,nav a:focus-visible{color:var(--mese);outline:none}
+section{padding:56px 20px;border-bottom:1px solid #e6dccb}
+section:nth-of-type(even){background:#fff}
+h2{font:400 clamp(28px,3.6vw,38px)/1.12 Marcellus,serif;margin:0 0 10px}
+.alt{color:#5a5148;max-width:68ch;margin:0 0 26px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.kart{background:#fff;border:1px solid var(--kum);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.kart img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:var(--kum)}
+.kart div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kart h3{font:400 22px/1.15 Marcellus,serif;margin:0}
+.kart p{margin:0;color:#5a5148}
+.kart span{margin-top:auto;padding-top:8px;color:var(--mese);font-weight:500}
+.kart:hover,.kart:focus-visible{border-color:var(--tas);outline:none}
+.fiyat{display:grid;gap:22px}
+.blok{background:var(--krem);border:1px solid var(--kum);border-radius:6px;padding:22px 22px 8px}
+.blok h3{font:400 22px/1.2 Marcellus,serif;margin:0 0 4px}
+.blok .k{font-size:14px;color:#6a6056;margin:0 0 10px}
+.sat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:14px 0;border-top:1px solid #e3d8c6}
+.sat b{font-weight:500}
+.sat small{grid-column:1;color:#6a6056;font-size:14px}
+.sat .t{font:400 22px/1.2 Marcellus,serif;white-space:nowrap;text-align:end;grid-row:1}
+.sat .t em{display:block;font:400 13px/1.4 Jost,sans-serif;font-style:normal;color:#6a6056}
+.buyuk{background:var(--ant);color:var(--krem);border-color:var(--ant)}
+.buyuk .k,.buyuk .sat small,.buyuk .sat .t em{color:#cfc4b2}
+.buyuk .sat{border-color:#4a443c}
+.buyuk .t{color:var(--altin)}
+.iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}
+.gor img{width:100%;display:block;border-radius:4px;border:1px solid var(--kum)}
+.gor p{font-size:14px;color:#6a6056;margin:8px 0 0}
+ul.liste{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.liste li{padding:12px 16px;background:var(--krem);border-radius:6px;border:1px solid var(--kum)}
+ul.liste b{font-weight:500}
+section:nth-of-type(odd) ul.liste li{background:#fff}
+.not{font-size:14px;color:#6a6056;margin-top:14px}
+.logo-tablo{max-width:900px;margin:22px auto 0}
+.logo-tablo img{width:100%;display:block;border:1px solid var(--kum)}
+.adim{counter-reset:a;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.adim div{background:#fff;border:1px solid var(--kum);border-radius:6px;padding:18px}
+.adim div::before{counter-increment:a;content:counter(a);font:400 30px/1 Marcellus,serif;color:var(--altin);display:block;margin-bottom:8px}
+footer{background:var(--ant);color:#cfc4b2;padding:24px 20px;font-size:14px;text-align:center}
+@media(max-width:600px){.sat{grid-template-columns:1fr}.sat .t{grid-row:auto;text-align:start}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="marka">ASYA CAPITAL YAPI</div>
+<h1>Kurumsal kimlik ve dijital başlangıç teklifi</h1>
+<p>Toplantıda istediğiniz her şey bu sayfada: logo seçenekleri, alan adları, kurumsal e-posta ve aylık maliyeti, web sitesi, Instagram içerikleri, Google kaydı ve ücretler.</p>
+</div></header>
+<nav><div class="w">
+<a href="#ozet">Özet</a><a href="#ucret">Ücretler</a><a href="#eposta">E-posta</a><a href="#alanadi">Alan adları</a><a href="#logo">Logo</a><a href="#site">Web sitesi</a><a href="#instagram">Instagram</a><a href="#google">Google</a><a href="#baslangic">Başlangıç</a>
+</div></nav>
+
+<section id="ozet"><div class="w">
+<h2>Üç bağlantıda her şey</h2>
+<p class="alt">Sunum dosyası bütün çalışmayı sırayla anlatır. Web sitesi gezilebilir durumda. Logo seçenekleri numaralı tabloda.</p>
+<div class="kartlar">
+<a class="kart" href="sunum/sunum.html"><img src="slayt/s04.webp" alt="Sunumdan logo ailesi sayfası"><div><h3>Sunum dosyası</h3><p>Logo, renkler, alan adları, e-posta, Instagram, site ve Google kaydı tek dosyada.</p><span>Sunumu aç →</span></div></a>
+<a class="kart" href="site/index.html"><img src="sunum/img/site-anasayfa.jpg" alt="Web sitesi ana sayfası"><div><h3>Kurumsal web sitesi</h3><p>Sade, firmanın kendi renklerinde. Türkçe ve İngilizce, telefonda da açılır.</p><span>Siteyi gez →</span></div></a>
+<a class="kart" href="#logo"><img src="logolar/Asya-Capital-Tum-Logolar.png" alt="Logo seçenekleri tablosu"><div><h3>Logo seçenekleri</h3><p>Çalışılan tüm logolar numaralı. Seçilen logo sunuma ve siteye işlenir.</p><span>Logoları gör ↓</span></div></a>
+</div>
+</div></section>
+
+<section id="ucret"><div class="w">
+<h2>Ücretler</h2>
+<p class="alt">Bize ödenen ücretler ile firmanın kendi adına doğrudan ödediği hizmetler ayrı gösterildi. Tüm tutarlar KDV hariçtir.</p>
+<div class="fiyat">
+<div class="blok buyuk"><h3>Kurumsal kimlik ve dijital başlangıç paketi</h3><p class="k">Tek seferlik · Dijitabela'ya ödenir</p>
+<div class="sat"><b>Paketin tamamı</b><small>Logo ve kimlik seti, sade kurumsal web sitesi (Türkçe ve İngilizce), 5 kurumsal e-posta kurulumu ve imzalar, alan adı ve güvenlik ayarları, Instagram hesabı ve ilk 9 gönderi, Google İşletme Profili kurulumu, WhatsApp karşılama, KVKK ve çerez metinleri</small><span class="t">34.900 TL<em>+ KDV</em></span></div>
+<div class="sat"><b>Ödeme planı</b><small>Yarısı sözleşmede, kalanı site yayına girince</small><span class="t">2 × 17.450 TL<em>+ KDV</em></span></div>
+</div>
+
+<div class="blok"><h3>Tekrarlayan hizmetler</h3><p class="k">Dijitabela'ya ödenir · barındırma zorunlu, diğerleri isteğe bağlı</p>
+<div class="sat"><b>Barındırma</b><small>Sitenin yayında kalması, SSL sertifikası, DNS yönetimi</small><span class="t">2.390 TL<em>yıllık</em></span></div>
+<div class="sat"><b>Site bakımı</b><small>Güncelleme, yedekleme, izleme, içerik değişiklikleri</small><span class="t">990 TL<em>aylık · isteğe bağlı</em></span></div>
+<div class="sat"><b>Instagram ve Facebook yönetimi</b><small>Haftada 3 gönderi ve 1 Reels, hikâyeler, mesajlara yönlendirme, aylık rapor</small><span class="t">10.000 TL<em>aylık · isteğe bağlı</em></span></div>
+<div class="sat"><b>Meta reklam yönetimi</b><small>Instagram ve Facebook reklamlarının kurulumu ve takibi; reklam bütçesi hariç</small><span class="t">8.000 TL<em>aylık · isteğe bağlı</em></span></div>
+</div>
+
+<div class="blok"><h3>Firmanın kendi adına ödedikleri</h3><p class="k">Hizmet sağlayıcıya doğrudan, şirket kartıyla ödenir · fiyatlar 17 Aralık 2026'da sağlayıcı sayfalarında görüldü, satın alırken teyit edilir</p>
+<div class="sat"><b>5 alan adı (.com)</b><small>Natro · alan adı başına ilk yıl kampanyalı yaklaşık 153 TL, sonraki yıllar 22,99 $</small><span class="t">≈ 765 TL<em>ilk yıl, 5 adet</em></span></div>
+<div class="sat"><b>Google kurumsal e-posta, 5 hesap</b><small>Google Workspace Business Starter · kişi başı 71,20 TL + KDV · Gmail, 30 GB, Takvim, Drive, Meet</small><span class="t">356 TL<em>aylık + KDV (427,20 TL KDV dahil)</em></span></div>
+<div class="sat"><b>Google kurumsal e-posta, 2 hesap + ortak adresler</b><small>Daha ekonomik yol: 2 kişiye lisans; info@, satis@, muhasebe@ ücretsiz ortak adres olarak bu kişilere düşer</small><span class="t">142,40 TL<em>aylık + KDV (170,88 TL KDV dahil)</em></span></div>
+<div class="sat"><b>Alternatif: Natro Kurumsal 5</b><small>5 e-posta hesabı, her biri 50 GB; Outlook, Gmail uygulaması ve iPhone Mail ile çalışır</small><span class="t">4,45 $<em>aylık kampanya (normalde 13,19 $)</em></span></div>
+<div class="sat"><b>Reklam bütçesi</b><small>Yalnız reklam verilirse; doğrudan Meta'ya ödenir. Önerilen başlangıç</small><span class="t">15.000–30.000 TL<em>aylık · isteğe bağlı</em></span></div>
+</div>
+</div>
+</div></section>
+
+<section id="eposta"><div class="w">
+<h2>Kurumsal e-posta</h2>
+<p class="alt">Beş adresle başlanır; personel geldikçe aynı düzene eklenir. Herkese aynı görünümde kurumsal imza hazırlanır, e-postalar telefona ve bilgisayara kurulur, spam'e düşmemesi için güvenlik kayıtları (SPF, DKIM, DMARC) yapılır.</p>
+<div class="iki">
+<div class="gor"><img src="slayt/s09.webp" alt="Beş kurumsal e-posta adresi" loading="lazy"><p>Önerilen beş adres: info, satış, muhasebe ve iki yönetici.</p></div>
+<div class="gor"><img src="slayt/s10.webp" alt="Kurumsal e-posta imzası" loading="lazy"><p>Herkes için aynı düzende e-posta imzası.</p></div>
+</div>
+</div></section>
+
+<section id="alanadi"><div class="w">
+<h2>Altı özgün .com adresi</h2>
+<p class="alt">asyacapital.com başkasına kayıtlı. Onunla karışmayacak, kimsede olmayan altı .com adresi tek tek sorgulandı ve şu an boşta. Önerimiz asyacap.com; en az beşi alınarak ad korunur.</p>
+<div class="gor"><img src="slayt/s07.webp" alt="Alınabilir altı .com alan adı" loading="lazy"></div>
+</div></section>
+
+<section id="logo"><div class="w">
+<h2>Logo seçenekleri ve çeşitleri</h2>
+<p class="alt">Seçilen logo tek bir dosya olarak gelmez, bütün kullanım alanları için bir aile olarak hazırlanır: yatay, dikey, yalnız sembol, açık ve koyu zemin, küçük boyut, site ikonu ve Instagram profil görseli. Renkler firmanın kendi paletidir.</p>
+<div class="iki">
+<div class="gor"><img src="slayt/s04.webp" alt="Logo ailesi" loading="lazy"><p>Logo ailesi: her zemin ve boyut için bir sürüm.</p></div>
+<div class="gor"><img src="slayt/s06.webp" alt="Logo kartvizit, tabela ve sitede" loading="lazy"><p>Kullanımda: kartvizit, şantiye panosu, web sitesi.</p></div>
+<div class="gor"><img src="slayt/s05.webp" alt="Renk ve yazı" loading="lazy"><p>Firmanın renkleri ve yazı tipleri.</p></div>
+</div>
+<div class="logo-tablo"><img src="logolar/Asya-Capital-Tum-Logolar.png" alt="Numaralı logo seçenekleri tablosu" loading="lazy"></div>
+<p class="not" style="text-align:center">Beğendiğiniz logonun numarasını iletmeniz yeterli. Sunumdaki ve sitedeki logo seçiminize göre güncellenir.</p>
+</div></section>
+
+<section id="site"><div class="w">
+<h2>Web sitesi ve özellikleri</h2>
+<p class="alt">Sade ve kurumsal: firmanın kim olduğunu, ne yaptığını ve nasıl ulaşılacağını gösterir. Firma büyüdükçe yeni projeler aynı düzene eklenir.</p>
+<div class="iki">
+<div class="gor"><img src="slayt/s13.webp" alt="Web sitesi ana sayfa ve mobil görünüm" loading="lazy"><p><a href="site/index.html">Siteyi gezin →</a></p></div>
+<ul class="liste">
+<li><b>Sayfalar:</b> Ana sayfa, Kurumsal, Projeler, Gümüşlük Projesi, İletişim</li>
+<li><b>Proje sayfası:</b> villa 3+1 ve daire 2+1, büyük görseller, kat planları, konum</li>
+<li><b>İletişim:</b> talep formu, WhatsApp düğmesi, harita, kurumsal e-posta</li>
+<li><b>İki dil:</b> Türkçe ve İngilizce; yabancı alıcı aynı içeriği görür</li>
+<li><b>Telefon uyumu:</b> her ekranda düzgün görünür, hızlı açılır</li>
+<li><b>Google'da bulunma:</b> başlıklar, site haritası ve firma bilgileri arama motorlarına hazır</li>
+<li><b>Yasal metinler:</b> KVKK aydınlatma metni ve çerez politikası</li>
+<li><b>Güvenlik:</b> SSL sertifikası (https) ve düzenli yedek</li>
+</ul>
+</div>
+<div class="gor" style="margin-top:22px"><img src="slayt/s14.webp" alt="Site sayfaları" loading="lazy"></div>
+</div></section>
+
+<section id="instagram"><div class="w">
+<h2>Instagram hesabı ve içerikleri</h2>
+<p class="alt">Hesap firma adına açılır; profil, öne çıkan kapakları ve ilk dokuz gönderi hazır gelir. Profile giren kişi ilk bakışta projeyi, konumu ve iletişim yolunu görür.</p>
+<div class="iki">
+<div class="gor"><img src="slayt/s11.webp" alt="Instagram profil tasarımı" loading="lazy"><p>Profil, biyografi ve öne çıkan kapaklar.</p></div>
+<div class="gor"><img src="slayt/s12.webp" alt="İlk dokuz gönderi" loading="lazy"><p>Açılıştaki ilk dokuz gönderi.</p></div>
+</div>
+<ul class="liste" style="margin-top:22px">
+<li><b>Aylık yönetim seçilirse:</b> haftada 3 gönderi ve 1 Reels</li>
+<li><b>İçerik konuları:</b> villa ve daire görselleri, kat planları, konum ve yaşam, inşaat ilerleme fotoğrafları, ziyaret daveti</li>
+<li><b>Reels:</b> görsellerden gündüzden akşama geçişli kısa tanıtım videoları</li>
+</ul>
+</div></section>
+
+<section id="google"><div class="w">
+<h2>Google'da doğrulanmış kayıt</h2>
+<p class="alt">Google İşletme Profili firmanın gerçek ofis adresiyle açılır ve doğrulanır. Haritada, aramada ve yorumlarda firma resmî olarak görünür.</p>
+<div class="gor"><img src="slayt/s15.webp" alt="Google İşletme Profili" loading="lazy"></div>
+</div></section>
+
+<section id="baslangic"><div class="w">
+<h2>Başlamak için gerekenler</h2>
+<p class="alt">Bu bilgiler geldiğinde alan adı, e-posta, Instagram ve Google kayıtları aynı gün açılır.</p>
+<div class="adim">
+<div><b>Alan adı seçimi</b><br>Altı adresten biri; önerimiz asyacap.com</div>
+<div><b>Logo seçimi</b><br>Tablodaki numara</div>
+<div><b>Telefon ve WhatsApp</b><br>Sitede, Google'da ve imzada yer alacak numara</div>
+<div><b>Ofis adresi ve çalışma saatleri</b><br>Google kaydı ve iletişim sayfası için</div>
+<div><b>Ticari unvan, vergi ve MERSİS</b><br>Sitenin alt bilgisi ve KVKK metni için</div>
+<div><b>Sözleşme ve ön ödeme</b><br>Yarısı sözleşmede; kurulum aynı hafta başlar</div>
+</div>
+</div></section>
+
+<footer>Örnek · Dijitabela · Bu sayfa ön izleme içindir; fiyatlar KDV hariçtir.</footer>
+<script src="/ornek/_dijitabela/izle.js" defer></script><script src="/ornek/_dijitabela/wa-buton.js" defer></script><script src="/ornek/_dijitabela/tabela-oto.js" defer></script><script src="/ornek/_dijitabela/filigran.js" defer></script></body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asya Capital Yapı — Kurumsal Kimlik ve Dijital Başlangıç</title>
+<script>
+/* ===== TEK AYAR: önerilen alan adı. Değiştirmek için yalnız bu satırı düzenleyin. ===== */
+const ALAN_ADI = "asyacap.com";
+/* Filigran (ödeme öncesi "Örnek · Dijitabela" işareti): true / false */
+const FILIGRAN = true;
+</script>
+<style>
+@font-face{font-family:Jost;src:url(fontlar/Jost[wght].ttf);font-weight:100 900}
+@font-face{font-family:Marcellus;src:url(fontlar/Marcellus-Regular.ttf)}
+:root{--z:#2E2A25;--z2:#26231F;--k:#F6F1E8;--k2:#ECE3D4;--b:#8A6A48;--b2:#C9A46A;--m:#26241F;--g:#6B655B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1E211B}
+body{font-family:Jost,system-ui,sans-serif;color:var(--m);-webkit-font-smoothing:antialiased}
+img{display:block}
+.sar{position:relative;margin:0 auto 18px;overflow:hidden}
+.slayt{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden;background:var(--k);transform-origin:0 0}
+.serif{font-family:Marcellus,serif;font-weight:400}
+.etiket{font:500 13px/1 Jost;letter-spacing:.26em;text-transform:uppercase;color:var(--b)}
+.koyu .etiket{color:var(--b2)}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400}
+h2{font-size:54px;line-height:1.08;letter-spacing:.005em}
+h3{font-size:24px;line-height:1.2}
+p{font-size:19px;line-height:1.6;color:#4A453D}
+.koyu{background:var(--z);color:var(--k)}
+.koyu p{color:#D9D3C6}
+.ic{position:absolute;inset:80px 96px 84px}
+.alt{position:absolute;left:96px;right:96px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#8E877B}
+.koyu .alt{color:#B3A998}
+.alt img{height:22px}
+.filigran{position:absolute;right:28px;bottom:26px;font:500 12px/1 Jost;letter-spacing:.16em;text-transform:uppercase;color:rgba(38,36,31,.62);
+  background:rgba(255,255,255,.75);padding:7px 11px;border-radius:2px;z-index:20}
+.koyu .filigran{color:rgba(244,239,230,.8);background:rgba(0,0,0,.28)}
+.filigransiz .filigran{display:none}
+.alt .sag{margin-right:170px}
+.ust-bas{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:38px}
+.ust-bas p{max-width:560px;font-size:17px}
+.no{font-family:Marcellus;font-size:15px;color:var(--b);margin-bottom:16px;letter-spacing:.06em}
+.koyu .no{color:var(--b2)}
+.kart{background:#fff;border-radius:4px}
+.cizgi{height:1px;background:#D9D0C1}
+/* ---------- kapak ---------- */
+.kapak .sol{position:absolute;left:0;top:0;bottom:0;width:820px;padding:96px}
+.kapak .foto{position:absolute;right:0;top:0;bottom:0;width:780px;background:url(img/villa-aksam.webp) center/cover}
+.kapak .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--z) 0,rgba(56,64,47,0) 28%)}
+.kapak h1{font-size:66px;line-height:1.06;margin:46px 0 28px;color:var(--k)}
+.kapak .tarih{position:absolute;left:96px;bottom:96px;font-size:16px;line-height:1.7;color:#C9CDBE}
+.kapak .tarih b{font-weight:500;color:var(--k)}
+/* ---------- içindekiler ---------- */
+.liste{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid #D9D0C1}
+.liste div{padding:26px 26px 30px 0;border-bottom:1px solid #D9D0C1}
+.liste b{display:block;font-family:Marcellus;font-weight:400;font-size:15px;color:var(--b);margin-bottom:12px}
+.liste span{font-family:Marcellus;font-size:27px;line-height:1.2}
+.liste small{display:block;margin-top:8px;font-size:15px;color:var(--g)}
+/* ---------- logo hikâye ---------- */
+.hik .sembol-alan{position:absolute;left:0;top:0;bottom:0;width:700px;background:var(--z);display:grid;place-items:center}
+.hik .sembol-alan img{width:290px}
+.hik .metin{position:absolute;left:800px;right:96px;top:96px}
+.anlam{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+.anlam div{border-top:1px solid var(--b);padding-top:18px}
+.anlam h3{font-size:23px;margin-bottom:8px}
+.anlam p{font-size:15.5px;line-height:1.55}
+/* ---------- logo set ---------- */
+.set{display:grid;grid-template-columns:1.55fr 1fr 1fr;grid-template-rows:380px 250px;gap:18px}
+.set>div{border-radius:4px;display:grid;place-items:center;position:relative}
+.set small{position:absolute;left:18px;top:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.set .buyuk{grid-row:span 2;background:#fff}
+.set .buyuk img{width:82%}
+/* ---------- renk ---------- */
+.renkler{display:grid;grid-template-columns:1.6fr 1.3fr 1fr 1fr 1fr 1fr 1fr;gap:12px;height:300px}
+.renkler div{border-radius:4px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px}
+.renkler b{font-family:Marcellus;font-weight:400;font-size:21px;display:block;margin-bottom:4px}
+.renkler code{font:14px ui-monospace,Consolas,monospace;opacity:.85}
+.yazi-tip{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.yazi-tip>div{background:#fff;border-radius:4px;padding:26px 30px}
+/* ---------- mockup ---------- */
+.mock3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:18px;height:560px}
+.sahne{border-radius:4px;overflow:hidden;position:relative}
+.sahne .ad{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;z-index:3;background:rgba(255,255,255,.85);padding:6px 9px;border-radius:2px}
+.kv{background:linear-gradient(160deg,#D8CFC1,#BDB2A2)}
+.kvk{position:absolute;width:300px;height:186px;border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 24px -6px rgba(40,30,20,.35),0 30px 60px -20px rgba(40,30,20,.35)}
+.kvk.on{left:40px;top:70px;transform:rotate(-7deg);background:var(--z);display:grid;place-items:center}
+.kvk.on img{width:60px}
+.kvk.ark{left:110px;top:300px;transform:rotate(4deg);background:#FBF8F3;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.kvk.ark img{width:190px}
+.kvk.ark .bilgi{font-size:10.5px;line-height:1.7}
+.kvk.ark .bilgi b{display:block;font-weight:500;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.pano-s{background:url(img/villa-sokak.webp) center 60%/cover}
+.pano-s .zemin{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#B9A88E,#A8977C)}
+.pano{position:absolute;left:6%;right:6%;bottom:17%;height:44%;display:grid;grid-template-columns:44% 56%;box-shadow:0 18px 30px -10px rgba(0,0,0,.45)}
+.pano .s1{background:var(--z);display:grid;place-items:center}
+.pano .s1 img{width:72%}
+.pano .s2{background:url(img/villa-cephe.webp) center/cover;position:relative;overflow:hidden}
+.pano .s2 span{position:absolute;left:0;right:0;bottom:0;background:var(--z);color:var(--k);font-size:9.5px;letter-spacing:.12em;padding:7px 10px;text-align:right}
+.dikme{position:absolute;bottom:5%;width:9px;height:13%;background:#4B4740}
+.tarayici{border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -18px rgba(0,0,0,.4)}
+.tarayici .cb{height:32px;background:#ECE8E2;display:flex;align-items:center;gap:7px;padding:0 12px}
+.tarayici .cb i{width:10px;height:10px;border-radius:50%;background:#CFC8BD}
+.tarayici .cb .url{margin-left:12px;flex:1;max-width:300px;height:20px;border-radius:10px;background:#fff;font-size:11.5px;display:flex;align-items:center;padding-left:12px;color:#6B655B}
+.web-s{background:#D7D0C5;display:grid;place-items:center;padding:28px}
+.hero{position:relative;aspect-ratio:16/10;background:url(img/villa-aksam.webp) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.45),rgba(10,10,10,0) 32%,rgba(10,10,10,0) 55%,rgba(10,10,10,.55))}
+.hero nav{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;z-index:2}
+.hero nav img{height:30px}
+.hero nav ul{display:flex;gap:18px;list-style:none;color:#fff;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.hero .mt{position:absolute;left:22px;bottom:20px;color:#fff;z-index:2}
+.hero .mt h4{font-family:Marcellus;font-weight:400;font-size:26px;line-height:1.12}
+/* ---------- alan adları ---------- */
+.alanlar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.alanlar .a{background:#fff;border-radius:4px;padding:30px 30px 26px;position:relative;border:1px solid transparent;min-height:230px}
+.alanlar .a.secili{background:var(--z);color:var(--k)}
+.alanlar .a.secili p{color:#D9D3C6}
+.alanlar .a .n{font-family:Marcellus;font-size:14px;color:var(--b)}
+.alanlar .a.secili .n{color:var(--b2)}
+.alanlar .a h3{font-size:36px;margin:16px 0 12px;letter-spacing:.01em}
+.alanlar .a p{font-size:16.5px;line-height:1.5}
+.alanlar .a .ornek-ep{margin-top:14px;padding-top:12px;border-top:1px solid #ECE5D9;font-size:14.5px;letter-spacing:.02em;color:var(--b)}
+.alanlar .a.secili .ornek-ep{border-top-color:rgba(244,239,230,.18);color:var(--b2)}
+.rozet{position:absolute;right:18px;top:20px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:6px 9px;border-radius:2px;background:var(--b2);color:var(--z);font-weight:600;display:none}
+.secili .rozet{display:block}
+.durum{display:flex;gap:28px;margin-top:30px;font-size:15.5px;color:#4A453D;align-items:center}
+.durum b{font-weight:500;color:var(--m)}
+.nokta{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6E7A55;margin-right:8px;vertical-align:1px}
+/* ---------- e-posta ---------- */
+.ep{display:grid;grid-template-columns:1fr 1.05fr;gap:22px}
+.adresler{background:#fff;border-radius:4px;padding:10px 30px}
+.adresler div{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid #EAE3D7;font-size:20px}
+.adresler div:last-child{border-bottom:0}
+.adresler span+span{font-size:14px;color:var(--g)}
+.paket{display:grid;gap:16px}
+.paket>div{background:#fff;border-radius:4px;padding:24px 28px}
+.paket .ana{background:var(--z);color:var(--k)}
+.paket .ana p{color:#D9D3C6}
+.paket h3{font-size:25px;margin:8px 0 6px}
+.paket p{font-size:15.5px;line-height:1.55}
+.guv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.guv div{border-top:1px solid #D9D0C1;padding-top:10px;font-size:13.5px;line-height:1.45;color:#4A453D}
+.guv b{display:block;font-weight:600;letter-spacing:.06em;color:var(--m);margin-bottom:3px}
+/* imza */
+.posta{background:#fff;border-radius:8px;box-shadow:0 24px 50px -20px rgba(0,0,0,.35);overflow:hidden}
+.posta .ub{height:40px;background:#F1EEE9;display:flex;align-items:center;padding:0 18px;gap:8px}
+.posta .ub i{width:10px;height:10px;border-radius:50%;background:#D3CCC0}
+.posta .bas{padding:20px 30px;border-bottom:1px solid #EEE8DF;font-size:14.5px;color:#5B554B;line-height:1.8}
+.posta .bas b{color:var(--m);font-weight:500;display:inline-block;width:62px}
+.posta .gv{padding:26px 30px 30px;font-size:15.5px;line-height:1.65;color:#3A372F}
+.imza{margin-top:26px;padding-top:22px;border-top:1px solid #EEE8DF;display:grid;grid-template-columns:auto 1px 1fr;gap:24px;align-items:center}
+.imza .ay{background:#D9D0C1;height:100%}
+.imza img{width:62px}
+.imza .ad{font-family:Marcellus;font-size:21px;color:var(--z)}
+.imza .unvan{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--b);margin:3px 0 10px}
+.imza .bl{font-size:13.5px;line-height:1.7;color:#4A453D}
+.imza .bl span{color:var(--b)}
+/* ---------- instagram ---------- */
+.igd{display:grid;grid-template-columns:1fr 310px 420px;gap:40px;align-items:start}
+.ayar div{display:grid;grid-template-columns:170px 1fr;padding:15px 0;border-bottom:1px solid #DDD4C6;font-size:16.5px;line-height:1.5}
+.ayar div b{font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--b);padding-top:3px}
+.ayar .bio{font-size:15.5px}
+.tel{width:310px;height:630px;border-radius:46px;background:#111;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.ekr{width:100%;height:100%;border-radius:39px;background:#fff;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
+.ekr .ub{height:46px;display:flex;align-items:flex-end;justify-content:center;font-weight:600;font-size:14.5px;padding-bottom:8px}
+.ekr .pr{display:flex;align-items:center;gap:18px;padding:10px 16px 0}
+.av{width:76px;height:76px;border-radius:50%;background:var(--z) center/cover;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #D9D2C7}
+.ekr .isim{font-weight:600;font-size:13.5px}
+.ekr .tur{font-size:12.5px;color:#737373}
+.ekr .bio{padding:10px 16px 0;font-size:12.5px;line-height:1.45}
+.ekr .bio a{color:#00376B;font-weight:500}
+.ekr .dg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 16px 10px}
+.ekr .dg span{background:#EFEFEF;border-radius:8px;text-align:center;font-size:12.5px;font-weight:600;padding:7px 0}
+.ekr .dg span.m{background:#0095F6;color:#fff}
+.oc{display:flex;gap:7px;padding:2px 12px 10px}
+.oc div{text-align:center;font-size:9.5px;width:48px}
+.oc i{display:grid;place-items:center;width:46px;height:46px;margin-left:1px;border-radius:50%;background:var(--z);box-shadow:0 0 0 2px #fff,0 0 0 3px #D9D2C7;margin-bottom:5px}
+.oc svg{width:21px;height:21px}
+.iz{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.iz>div{aspect-ratio:1/1;background:center/cover}
+.tk{display:grid;place-items:center;text-align:center;padding:8%}
+.tk.z{background:var(--z);color:var(--k)}
+.tk.k{background:var(--k2);color:var(--z)}
+.tk span{font-family:Marcellus;line-height:1.15}
+.tk small{display:block;font-family:Jost;font-size:.62em;letter-spacing:.2em;text-transform:uppercase;margin-top:.7em;opacity:.8}
+.izb{width:420px}
+.izb .iz{gap:5px}
+.izb .tk span{font-size:20px}
+.ekr .tk span{font-size:10px}
+.izb .ack{font-size:13.5px;color:var(--g);margin-top:12px;line-height:1.5}
+.ocb{display:flex;gap:22px;margin-top:26px}
+.ocb div{text-align:center;font-size:13.5px}
+.ocb i{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:var(--z);margin:0 auto 8px;box-shadow:0 0 0 3px var(--k),0 0 0 4px #CFC6B8}
+.ocb svg{width:32px;height:32px}
+/* ---------- web ---------- */
+.web{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start}
+.webtel{width:170px;height:350px;border-radius:28px;background:#111;padding:9px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.webtel div{width:100%;height:100%;border-radius:21px;background:url(img/site-mobil.jpg) top/cover}
+.sayfalar{display:grid;gap:0;margin-top:10px}
+.sayfalar div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #DDD4C6;font-size:16.5px}
+.sayfalar span{font-size:14px;color:var(--g)}
+.uc-site{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.uc-site .tarayici img{width:100%;aspect-ratio:1440/900;object-fit:cover;object-position:top}
+.uc-site h3{font-size:22px;margin:18px 0 6px}
+.uc-site p{font-size:15px}
+/* ---------- google ---------- */
+.gbp{display:grid;grid-template-columns:1.25fr 1fr;gap:34px}
+.harita{border-radius:8px;overflow:hidden;position:relative;height:600px;box-shadow:0 24px 50px -20px rgba(0,0,0,.35);background:#CFC9B8 url(img/konum-harita.webp) 85% 50%/cover no-repeat}
+.harita .panel{position:absolute;left:18px;top:18px;bottom:18px;width:330px;background:#fff;border-radius:10px;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;color:#202124;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.harita .panel .f{height:150px;background:url(img/villa-cephe.webp) center/cover}
+.harita .panel .ic2{padding:14px 16px}
+.harita .panel h4{font-size:19px;font-weight:500}
+.harita .panel .kt{font-size:13px;color:#70757A;margin:3px 0 12px}
+.harita .panel .dgm{display:flex;gap:8px;margin-bottom:12px}
+.harita .panel .dgm span{flex:1;border:1px solid #DADCE0;border-radius:16px;text-align:center;font-size:11.5px;padding:7px 0;color:#1A73E8;font-weight:500}
+.harita .panel .sat{font-size:12.5px;padding:8px 0;border-top:1px solid #EEE;color:#3C4043;line-height:1.4}
+.harita .panel .sat em{font-style:normal;color:#B06000}
+.pin{position:absolute;left:72.5%;top:48%;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#EA4335;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.pin:after{content:"";position:absolute;left:11px;top:11px;width:12px;height:12px;border-radius:50%;background:#A50E0E}
+.gbp .bilgi div{padding:14px 0;border-bottom:1px solid #DDD4C6;font-size:16px;line-height:1.55}
+.gbp .bilgi b{display:block;font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--b);margin-bottom:4px}
+.uyari{margin-top:18px;background:#fff;border-left:3px solid var(--b);padding:14px 18px;font-size:15px;line-height:1.55;color:#4A453D}
+/* ---------- ihtiyaç ---------- */
+.ihtiyac{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:10px}
+.ihtiyac>div{display:grid;grid-template-columns:54px 1fr;padding:34px 0;border-bottom:1px solid rgba(244,239,230,.18)}
+.ihtiyac b{font-family:Marcellus;font-weight:400;font-size:22px;color:var(--b2)}
+.ihtiyac h3{font-size:28px;margin-bottom:6px;color:var(--k)}
+.ihtiyac p{font-size:17px;line-height:1.5}
+/* ---------- kapanış ---------- */
+.kapanis{display:grid;place-items:center;text-align:center}
+.kapanis img{width:300px;margin:0 auto}
+.kapanis h2{margin-top:52px;color:var(--k)}
+.kapanis p{margin-top:14px}
+@media print{
+  html,body{background:none}
+  .sar{width:1600px!important;height:900px!important;margin:0!important;break-after:page;page-break-after:always}
+  .slayt{transform:none!important}
+}
+@page{size:1600px 900px;margin:0}
+</style>
+</head>
+<body>
+
+<!-- 1 KAPAK -->
+<div class="sar"><section class="slayt koyu kapak">
+ <div class="sol">
+  <img src="logo/esik-yatay-koyu.svg" style="width:330px" alt="Asya Capital Yapı">
+  <h1>Kurumsal Kimlik ve<br>Dijital Başlangıç</h1>
+  <p style="max-width:560px;font-size:20px">Logo, alan adı, kurumsal e-posta, Instagram, web sitesi ve Google İşletme Profili. Hepsi tek bir planda.</p>
+  <div class="tarih">Hazırlanma: <b>17 Aralık 2026</b><br>Sunum: <b>19 Aralık 2026</b><br>Hazırlayan: <b>Dijitabela</b></div>
+ </div>
+ <div class="foto"></div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 2 İÇİNDEKİLER -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="etiket">İçerik</div>
+  <h2 style="margin-top:18px">Bir inşaat firmasını araştıran<br>herkesin göreceği yedi şey</h2>
+  <div class="liste">
+   <div><b>01</b><span>Logo</span><small>Eşik: kimliğin işareti</small></div>
+   <div><b>02</b><span>Alan adı</span><small>Altı alınabilir .com</small></div>
+   <div><b>03</b><span>Kurumsal e-posta</span><small>Beş adres, imza</small></div>
+   <div><b>04</b><span>Instagram</span><small>Profil ve ilk dokuz gönderi</small></div>
+   <div><b>05</b><span>Web sitesi</span><small>Dört sayfa, Türkçe ve İngilizce</small></div>
+   <div><b>06</b><span>Google İşletme</span><small>Haritada doğrulanmış kayıt</small></div>
+   <div><b>07</b><span>Sizden ihtiyaçlar</span><small>Başlamak için altı bilgi</small></div>
+   <div><b>08</b><span>Sonraki adım</span><small>Onay ve kurulum</small></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;height:200px">
+   <div style="background:url(img/villa-cephe.webp) center/cover;border-radius:3px"></div><div style="background:url(img/villa-salon.webp) center/cover;border-radius:3px"></div>
+   <div style="background:url(img/hero-havadan.webp) center/cover;border-radius:3px"></div><div style="background:url(img/havuz-teras.webp) center/cover;border-radius:3px"></div></div>
+ </div>
+ <div class="alt"><img src="logo/esik-yatay-kucuk-acik.svg" alt=""><span class="sag">İçerik</span></div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 3 LOGO HİKÂYE -->
+<div class="sar"><section class="slayt hik">
+ <div class="sembol-alan"><img src="logo/esik-sembol-koyu.svg" alt=""></div>
+ <div class="metin">
+  <div class="no">01 · Logo</div>
+  <h2>Eşik</h2>
+  <p style="margin-top:18px;font-size:20px">Yeni bir eve adım atmanın işareti. Bodrum evlerinin kemerli kapısını tek, dolu bir form olarak çizdik. İçinde üç anlam var.</p>
+  <div class="anlam">
+   <div><h3>Kapı</h3><p>Bölgenin mimarisinden gelen kemer. Sağlam, sakin, kalıcı.</p></div>
+   <div><h3>Işıktan A</h3><p>Kapıdan sızan ışık Asya’nın “A” harfini çiziyor.</p></div>
+   <div><h3>Ufuk</h3><p>A’nın yatay çizgisi, eşikten görünen Ege ufku.</p></div>
+  </div>
+  <p style="margin-top:40px;font-size:16px;color:var(--g)">Logo, hazır bir ikon değildir; geometrik olarak özel çizildi. Yazılar eğriye çevrildi, harf aralıkları tek tek ayarlandı. 16 piksellik site simgesinden 6 metrelik şantiye panosuna kadar aynı netlikte okunur.</p>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 4 LOGO SETİ -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="ust-bas"><div><div class="no">01 · Logo</div><h2>Logo ailesi</h2></div>
+   <p>Her kullanım için bir sürüm: yatay (site başlığı, antet), dikey (tabela, sosyal medya), sembol (profil resmi, site simgesi) ve tek renk (kaşe, gravür).</p></div>
+  <div class="set">
+   <div class="buyuk"><small>Yatay</small><img src="logo/esik-yatay-acik.svg" alt=""></div>
+   <div style="background:var(--z);color:var(--k)"><small>Dikey · antrasit zemin</small><img src="logo/esik-dikey-koyu.svg" style="width:62%" alt=""></div>
+   <div style="background:var(--k2)"><small>Sembol</small><img src="logo/esik-sembol-acik.svg" style="width:58%" alt=""></div>
+   <div style="background:#fff"><small>Tek renk</small><img src="logo/esik-yatay-tek.svg" style="width:84%" alt=""></div>
+   <div style="background:var(--z);color:var(--k)"><small>Küçük kullanım</small><img src="logo/esik-yatay-kucuk-koyu.svg" style="width:62%" alt=""></div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 5 RENK VE YAZI -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="ust-bas"><div><div class="no">01 · Logo</div><h2>Renk ve yazı</h2></div>
+   <p>Firmanın kendi paleti: Bodrum taşı, meşe ve gün batımı. Logo antrasit, zemin krem; meşe ve altın ince çizgi ve vurgularda, zeytin yalnızca küçük doğa vurgusunda kullanılır.</p></div>
+  <div class="renkler">
+   <div style="background:#2E2A25;color:#F6F1E8"><b>Antrasit</b>Logo, başlık, metin<br><code>#2E2A25</code></div>
+   <div style="background:#F6F1E8;color:#2E2A25;border:1px solid #DDD4C6"><b>Krem</b>Zemin<br><code>#F6F1E8</code></div>
+   <div style="background:#ECE3D4;color:#2E2A25"><b>Kum</b>İkinci zemin<br><code>#ECE3D4</code></div>
+   <div style="background:#B49A7A;color:#2E2A25"><b>Taş</b>Yüzey<br><code>#B49A7A</code></div>
+   <div style="background:#8A6A48;color:#F6F1E8"><b>Meşe</b>YAPI, ince çizgi<br><code>#8A6A48</code></div>
+   <div style="background:#C9A46A;color:#2E2A25"><b>Gün batımı</b>Koyu zeminde vurgu<br><code>#C9A46A</code></div>
+   <div style="background:#6E7A55;color:#F6F1E8"><b>Zeytin</b>Küçük doğa vurgusu<br><code>#6E7A55</code></div>
+  </div>
+  <div class="yazi-tip">
+   <div><div class="etiket">Başlık ve logo yazısı</div><div class="serif" style="font-size:46px;margin:12px 0 6px">Marcellus</div><p style="font-size:15.5px">Taş kitabe harflerinden gelen, sakin ve anıtsal bir yazı. Logoda ve başlıklarda kullanılır.</p></div>
+   <div><div class="etiket">Metin yazısı</div><div style="font-size:46px;margin:12px 0 6px;font-weight:400">Jost</div><p style="font-size:15.5px">Sade, geometrik ve çağdaş. Web sitesi, e-posta, broşür ve sosyal medya metinlerinde kullanılır.</p></div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 6 LOGO UYGULAMA -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="ust-bas" style="margin-bottom:30px"><div><div class="no">01 · Logo</div><h2>Logo kullanımda</h2></div>
+   <p>Kartvizit, şantiye panosu ve web sitesi başlığı. Aynı işaret her yüzeyde aynı karakterle durur.</p></div>
+  <div class="mock3">
+   <div class="sahne kv"><span class="ad">Kartvizit</span>
+    <div class="kvk on"><img src="logo/esik-sembol-koyu.svg" alt=""></div>
+    <div class="kvk ark"><img src="logo/esik-yatay-acik.svg" alt="">
+     <div class="bilgi"><b>Satış Ofisi</b><span class="eposta" data-k="info">info@asyacap.com</span><br><span class="alan">asyacap.com</span><br>Gümüşlük · Bodrum / Muğla</div></div>
+   </div>
+   <div class="sahne pano-s"><span class="ad">Şantiye panosu</span><div class="zemin"></div>
+    <div class="dikme" style="left:20%"></div><div class="dikme" style="right:20%"></div>
+    <div class="pano"><div class="s1"><img src="logo/esik-dikey-koyu.svg" alt=""></div><div class="s2"><span class="alan">asyacap.com</span></div></div>
+   </div>
+   <div class="sahne web-s"><span class="ad">Web sitesi başlığı</span>
+    <div class="tarayici" style="width:100%"><div class="cb"><i></i><i></i><i></i><div class="url alan">asyacap.com</div></div>
+     <div class="hero"><nav><img src="logo/esik-yatay-koyu.svg" alt=""><ul><li>Kurumsal</li><li>Proje</li><li>İletişim</li></ul></nav>
+      <div class="mt"><h4>Gümüşlük’te taşın ve<br>ışığın evleri</h4></div></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 7 ALAN ADLARI -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="ust-bas" style="margin-bottom:30px"><div><div class="no">02 · Alan adı</div><h2>Alınabilir altı .com adresi</h2></div>
+   <p>Hepsi 17 Aralık 2026’da Natro’da tek tek sorgulandı ve şu an alınabilir durumda. Hepsi “Asya” adını taşıyor, kısa ve yurt dışındaki alıcı için de anlaşılır.</p></div>
+  <div class="alanlar" id="alanlar"></div>
+  <div class="durum">
+   <span><i class="nokta"></i><b>Hepsi alınabilir</b> · 17.12.2026’da Natro’da tek tek sorgulandı</span>
+   <span><b>Not:</b> asyacapital.com başka birine kayıtlı.</span>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 8 ALAN ADI ÖNERİSİ -->
+<div class="sar"><section class="slayt koyu">
+ <div class="ic">
+  <div class="no">02 · Alan adı · Önerimiz</div>
+  <div class="serif alan" style="font-size:124px;line-height:1;margin-top:40px;letter-spacing:.01em">asyacap.com</div>
+  <p id="oneri-gerekce" style="font-size:22px;max-width:980px;margin-top:30px"></p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px">
+   <div style="border-top:1px solid var(--b2);padding-top:16px"><div class="etiket">Web sitesi</div><div class="serif" style="font-size:28px;margin-top:10px">www.<span class="alan">asyacap.com</span></div></div>
+   <div style="border-top:1px solid var(--b2);padding-top:16px"><div class="etiket">E-posta</div><div class="serif" style="font-size:28px;margin-top:10px"><span class="eposta" data-k="info">info@asyacap.com</span></div></div>
+   <div style="border-top:1px solid var(--b2);padding-top:16px"><div class="etiket">Instagram</div><div class="serif" style="font-size:28px;margin-top:10px">@<span class="ig">asyacap.official</span></div></div>
+  </div>
+  <p style="margin-top:34px;font-size:15.5px;color:#B3A998">Seçim sizindir. Hangi adı seçerseniz e-posta, Instagram ve site aynı adla kurulur.</p>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 9 E-POSTA -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="ust-bas" style="margin-bottom:30px"><div><div class="no">03 · Kurumsal e-posta</div><h2>Beş kurumsal adres</h2></div>
+   <p>Gmail yerine kendi alan adınızla yazışmak, alıcıya ilk bakışta güven verir. Adresler seçilen alan adıyla açılır.</p></div>
+  <div class="ep">
+   <div class="adresler">
+    <div><span class="eposta" data-k="info">info@asyacap.com</span><span>Genel iletişim</span></div>
+    <div><span class="eposta" data-k="satis">satis@asyacap.com</span><span>Satış ve randevu</span></div>
+    <div><span class="eposta" data-k="nurettin.eroglu">nurettin.eroglu@asyacap.com</span><span>Kişisel</span></div>
+    <div><span class="eposta" data-k="ahmet.kahya">ahmet.kahya@asyacap.com</span><span>Kişisel</span></div>
+    <div><span class="eposta" data-k="muhasebe">muhasebe@asyacap.com</span><span>Fatura ve mali işler</span></div>
+   </div>
+   <div class="paket">
+    <div class="ana"><div class="etiket">Önerilen paket</div><h3>Natro Kurumsal 5</h3>
+     <p>5 hesap · hesap başına 50 GB alan · Türkiye’de barındırma. Telefon, bilgisayar ve webden kullanılır.</p></div>
+    <div><div class="etiket">Alternatif</div><h3>Google Workspace Starter</h3>
+     <p>Tanıdık Gmail arayüzü; Takvim, Drive ve Meet ile birlikte.</p></div>
+    <div><div class="etiket">Güvenlik ayarları · kurulumda yapılır</div>
+     <div class="guv"><div><b>SPF</b>Postanızı yalnız sizin sunucunuzun gönderebileceğini ilan eder.</div><div><b>DKIM</b>Her iletiyi dijital imzayla mühürler.</div><div><b>DMARC</b>Adınızı taklit eden sahte postaları engeller.</div></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 10 E-POSTA İMZASI -->
+<div class="sar"><section class="slayt" style="background:var(--k2)">
+ <div class="ic" style="display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center">
+  <div><div class="no">03 · Kurumsal e-posta</div><h2>E-posta imzası</h2>
+   <p style="margin-top:20px">Her çalışanın imzası aynı düzende: logo, ad, görev, iletişim bilgileri. Sade, mobilde okunur ve görsel olarak kırılmaz.</p></div>
+  <div class="posta">
+   <div class="ub"><i></i><i></i><i></i></div>
+   <div class="bas"><b>Kimden</b>Nurettin Eroğlu &lt;<span class="eposta" data-k="nurettin.eroglu">nurettin.eroglu@asyacap.com</span>&gt;<br><b>Konu</b>Gümüşlük Projesi · kat planları</div>
+   <div class="gv">Merhaba,<br>Görüşmemizde konuştuğumuz villa ve daire kat planlarını ekte bulabilirsiniz. Proje alanını görmek isterseniz uygun olduğunuz bir gün için ziyaret planlayabiliriz.<br><br>Saygılarımla,
+    <div class="imza"><img src="logo/esik-sembol-acik.svg" alt=""><div class="ay"></div>
+     <div><div class="ad">Nurettin Eroğlu</div><div class="unvan" style="text-transform:none">ASYA CAPITAL YAPI A.Ş.</div>
+      <div class="bl"><span>e</span> <span class="eposta" data-k="nurettin.eroglu" style="color:inherit">nurettin.eroglu@asyacap.com</span> · <span>w</span> <span class="alan" style="color:inherit">asyacap.com</span><br>Gümüşlük, Bodrum / Muğla</div></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 11 INSTAGRAM PROFİL -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="no">04 · Instagram</div><h2 style="margin-bottom:30px">Instagram hesabı</h2>
+  <div class="igd">
+   <div class="ayar">
+    <div><b>Kullanıcı adı</b><span>@<span class="ig">asyacap.official</span><br><small id="ig-not" style="font-size:13.5px;color:var(--g)"></small></span></div>
+    <div><b>Profil adı</b><span>Asya Capital Yapı</span></div>
+    <div><b>Kategori</b><span>Gayrimenkul geliştirici</span></div>
+    <div><b>Biyografi</b><span class="bio">Bodrum Gümüşlük’te doğal taş cepheli villalar ve daireler.<br>3+1 Villa · 2+1 Daire · Ziyaret randevuyla.<br><span style="color:var(--g);font-size:13.5px">(102 karakter)</span></span></div>
+    <div><b>Bağlantı</b><span class="alan">asyacap.com</span></div>
+    <div><b>Öne çıkanlar</b><span>Proje · Villa · Daire · Konum · İletişim</span></div>
+   </div>
+   <div class="tel"><div class="ekr">
+    <div class="ub ig-ust">asyacap.official</div>
+    <div class="pr"><div class="av" style="background-image:url(logo/esik-instagram-1080.png)"></div>
+     <div><div class="isim">Asya Capital Yapı</div><div class="tur">Gayrimenkul geliştirici</div></div></div>
+    <div class="bio">Bodrum Gümüşlük’te doğal taş cepheli villalar ve daireler.<br>3+1 Villa · 2+1 Daire · Ziyaret randevuyla.<br><a class="alan">asyacap.com</a></div>
+    <div class="dg"><span class="m">Takip et</span><span>Mesaj</span></div>
+    <div class="oc" id="oc-kucuk"></div>
+    <div class="iz" id="iz-kucuk"></div>
+   </div></div>
+   <div>
+    <div class="etiket">Öne çıkan kapakları</div>
+    <div class="ocb" id="oc-buyuk"></div>
+    <p style="font-size:15.5px;margin-top:28px">Kapaklar logonun çizgi diliyle hazırlandı: antrasit zemin, krem renkli ince çizgi. Profil resmi Eşik sembolüdür; dairesel kırpımda güvenli alanda kalır.</p>
+    <p style="font-size:15.5px;margin-top:14px">Hesabı açmak için doğrulama kodu sizin telefonunuza ya da e‑postanıza gelir; açılışı birlikte yaparız.</p>
+   </div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 12 INSTAGRAM IZGARA -->
+<div class="sar"><section class="slayt" style="background:var(--k2)">
+ <div class="ic" style="display:grid;grid-template-columns:1fr 560px;gap:80px;align-items:center">
+  <div><div class="no">04 · Instagram</div><h2>İlk dokuz gönderi</h2>
+   <p style="margin-top:20px">Hesap açıldığında profil boş görünmez. Proje görselleri ile markalı yazı kartları dönüşümlü dizilir; ızgara bütün olarak tek bir vitrin gibi okunur.</p>
+   <div class="cizgi" style="margin:30px 0 20px"></div>
+   <p style="font-size:16px">Sıralama: dış cephe, iç mekân, havadan görünüm ve proje bilgisi. Görseller proje görselleştirmelerinden alınır; yayında “görsel temsilidir” notu düşülür.</p></div>
+  <div class="izb"><div class="iz" id="iz-buyuk" style="width:560px"></div></div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 13 WEB SİTESİ -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="no">05 · Web sitesi</div>
+  <div class="web">
+   <div class="tarayici"><div class="cb"><i></i><i></i><i></i><div class="url alan">asyacap.com</div></div><img src="img/site-anasayfa.jpg" style="width:100%" alt=""></div>
+   <div>
+    <h2 style="font-size:46px">Sade, kurumsal bir site</h2>
+    <p style="margin-top:16px;font-size:17px">Sizi araştıran biri, kim olduğunuzu, ne yaptığınızı ve size nasıl ulaşacağını bir dakikada görür.</p>
+    <div class="sayfalar">
+     <div>Ana sayfa<span>Kısa tanıtım, öne çıkan proje</span></div>
+     <div>Kurumsal<span>Biz kimiz, ilkelerimiz</span></div>
+     <div>Gümüşlük Projesi<span>Villa ve daireler, görseller</span></div>
+     <div>İletişim<span>Form, WhatsApp, harita</span></div>
+    </div>
+    <div style="display:flex;gap:22px;align-items:flex-end;margin-top:22px">
+     <div class="webtel"><div></div></div>
+     <p style="font-size:15px">Türkçe ve İngilizce. Telefonda ve bilgisayarda test edildi.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 14 WEB SAYFALAR -->
+<div class="sar"><section class="slayt" style="background:var(--k2)">
+ <div class="ic">
+  <div class="ust-bas"><div><div class="no">05 · Web sitesi</div><h2>Sayfalar</h2></div>
+   <p>Her sayfa aynı sakin düzende: büyük görsel, kısa metin, net bir sonraki adım. İngilizce sürüm yabancı alıcı için aynı içeriği taşır.</p></div>
+  <div class="uc-site">
+   <div><div class="tarayici"><div class="cb"><i></i><i></i><i></i></div><img src="img/site-kurumsal.jpg" alt=""></div><h3>Kurumsal</h3><p>Firmanın yaklaşımı ve ilkeleri.</p></div>
+   <div><div class="tarayici"><div class="cb"><i></i><i></i><i></i></div><img src="img/site-proje.jpg" alt=""></div><h3>Gümüşlük Projesi</h3><p>Villa 3+1 ve daire 2+1, görseller ve konum.</p></div>
+   <div><div class="tarayici"><div class="cb"><i></i><i></i><i></i></div><img src="img/site-iletisim.jpg" alt=""></div><h3>İletişim</h3><p>Form, WhatsApp ve harita bir arada.</p></div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 15 GOOGLE -->
+<div class="sar"><section class="slayt">
+ <div class="ic">
+  <div class="no">06 · Google İşletme Profili</div><h2 style="margin-bottom:30px">Haritada doğrulanmış kayıt</h2>
+  <div class="gbp">
+   <div class="harita"><div class="pin"></div>
+    <div class="panel"><div class="f"></div><div class="ic2">
+     <h4>Asya Capital Yapı</h4><div class="kt">Gayrimenkul geliştirici</div>
+     <div class="dgm"><span>Yol tarifi</span><span>Ara</span><span>Web sitesi</span></div>
+     <div class="sat">Adres: <em>gerçek ofis adresi gerekli</em></div>
+     <div class="sat">Telefon: <em>sizden alınacak</em></div>
+     <div class="sat">Saatler: <em>sizden alınacak</em></div>
+     <div class="sat">Web sitesi: <span class="alan">asyacap.com</span></div>
+    </div></div>
+   </div>
+   <div class="bilgi">
+    <div><b>Profil adı</b>Asya Capital Yapı (sahadaki tabelayla birebir aynı)</div>
+    <div><b>Kategori</b>Gayrimenkul geliştirici · ikincil: İnşaat şirketi</div>
+    <div><b>Açıklama</b>Asya Capital Yapı, Bodrum Gümüşlük’te doğayla uyumlu konutlar geliştirir. Gümüşlük Projesi; doğal taş cepheli, havuzlu bahçeli 3+1 villalar ile 2+1 dairelerden oluşur. Kat planlarını ofisimizde paylaşıyor, proje ziyaretlerini randevuyla planlıyoruz.</div>
+    <div class="uyari">Google, profili yalnız gerçek ve personelli bir ofis için onaylar. Doğrulama için açık adres, çalışan bir telefon ve çalışma saatleri gerekir; inşaat alanı tek başına profil olamaz.</div>
+   </div>
+  </div>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 16 İHTİYAÇLAR -->
+<div class="sar"><section class="slayt koyu">
+ <div class="ic">
+  <div class="no">07 · Sizden ihtiyacımız olanlar</div><h2 style="margin-bottom:30px;color:var(--k)">Başlamak için altı bilgi</h2>
+  <div class="ihtiyac">
+   <div><b>1</b><div><h3>Alan adı seçimi</h3><p>Altı seçenekten biri. Önerimiz <span class="alan">asyacap.com</span>.</p></div></div>
+   <div><b>2</b><div><h3>Telefon ve WhatsApp</h3><p>Sitede, Google’da ve imzalarda yer alacak satış hattı.</p></div></div>
+   <div><b>3</b><div><h3>Ofis adresi ve çalışma saatleri</h3><p>Google İşletme Profili doğrulaması ve iletişim sayfası için.</p></div></div>
+   <div><b>4</b><div><h3>Ticari unvan, vergi ve MERSİS</h3><p>Sitedeki yasal bilgiler ve KVKK metni için.</p></div></div>
+   <div><b>5</b><div><h3>Instagram için telefon veya e-posta</h3><p>Doğrulama kodu size gelir; açılışı birlikte yaparız.</p></div></div>
+   <div><b>6</b><div><h3>Ofis ve tabela fotoğrafı</h3><p>Google’da ve sitede gerçek bir yer olduğunuzu gösterir.</p></div></div>
+  </div>
+  <p style="margin-top:40px;font-size:17px;color:#B3A998">Bu bilgiler geldiğinde alan adı, e-posta, Instagram ve Google kayıtları aynı gün açılır; site seçilen adla yayına alınır.</p>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<!-- 17 KAPANIŞ -->
+<div class="sar"><section class="slayt koyu kapanis">
+ <div>
+  <img src="logo/esik-dikey-koyu.svg" alt="Asya Capital Yapı">
+  <h2>Teşekkürler</h2>
+  <p>Onayınızla birlikte alan adı, e-posta, Instagram ve Google kurulumlarına başlıyoruz.</p>
+  <p style="margin-top:44px;font-size:15px;color:#B3A998;letter-spacing:.16em;text-transform:uppercase">Dijitabela · dijitabela.com</p>
+ </div>
+ <div class="filigran">Örnek · Dijitabela</div>
+</section></div>
+
+<script>
+const ALANLAR = [
+ ["asyacap.com","En kısa ve şık seçenek. “Capital” adına bağlanır; söylemesi ve yazması kolay."],
+ ["asyaliving.com","Yaşam markası gibi sıcak. Yurt dışındaki alıcıya da doğal gelir."],
+ ["asyaestates.com","Lüks gayrimenkul çağrışımı. Satış odaklı iletişime uygun."],
+ ["asyadevelopment.com","Gayrimenkul geliştirici kimliği. Kurumsal ve ciddi."],
+ ["asyaconstruction.com","İnşaat firması olduğunu açıkça söyler. Yabancı alıcı için net."],
+ ["asyaresidence.com","Konut projesi markası. Yeni projeler için de kullanılabilir."]
+];
+const IG = {"asyacap.com":["asyacap.official","@asyacap dolu olduğu için “.official” eki önerilir."],
+            "asyaliving.com":["asyaliving","@asyaliving 17.12.2026 itibarıyla boş görünüyor."]};
+const ad = ALAN_ADI.replace(/\.com$/,"");
+const ig = (IG[ALAN_ADI]||[ad,"Kullanılabilirliği hesap açılırken kontrol edilir."]);
+document.querySelectorAll(".alan").forEach(e=>e.textContent=ALAN_ADI);
+document.querySelectorAll(".eposta").forEach(e=>e.textContent=e.dataset.k+"@"+ALAN_ADI);
+document.querySelectorAll(".ig").forEach(e=>e.textContent=ig[0]);
+document.querySelectorAll(".ig-ust").forEach(e=>e.textContent=ig[0]);
+document.getElementById("ig-not").textContent=ig[1];
+const sec = ALANLAR.find(a=>a[0]===ALAN_ADI);
+document.getElementById("oneri-gerekce").textContent = sec ? sec[1] : "";
+document.getElementById("alanlar").innerHTML = ALANLAR.map((a,i)=>
+ `<div class="a${a[0]===ALAN_ADI?" secili":""}"><span class="rozet">Önerimiz</span><div class="n">${String(i+1).padStart(2,"0")}</div><h3>${a[0]}</h3><p>${a[1]}</p><div class="ornek-ep">info@${a[0]}</div></div>`).join("");
+/* öne çıkan ikonları (Eşik çizgi dili) */
+const IK = {
+ "Proje":'<path d="M6 27V13a10 10 0 0 1 20 0v14" /><path d="M3 27h26"/>',
+ "Villa":'<path d="M5 27V15l11-8 11 8v12"/><path d="M13 27v-7h6v7"/>',
+ "Daire":'<rect x="7" y="5" width="18" height="22"/><path d="M12 10h2M18 10h2M12 15h2M18 15h2M12 20h2M18 20h2"/>',
+ "Konum":'<path d="M16 28s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z"/><circle cx="16" cy="14" r="3"/>',
+ "İletişim":'<rect x="4" y="8" width="24" height="16"/><path d="M4 8l12 9 12-9"/>'
+};
+const ikon = k=>`<svg viewBox="0 0 32 32" fill="none" stroke="#F6F1E8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${IK[k]}</svg>`;
+document.getElementById("oc-buyuk").innerHTML = Object.keys(IK).map(k=>`<div><i>${ikon(k)}</i>${k}</div>`).join("");
+document.getElementById("oc-kucuk").innerHTML = Object.keys(IK).map(k=>`<div><i>${ikon(k)}</i>${k}</div>`).join("");
+/* ilk 9 gönderi */
+const G = [
+ 'img:villa-aksam','tk:z:Gümüşlük’te taşın ve ışığın evleri:Gümüşlük Projesi','img:villa-salon',
+ 'img:hero-havadan','img:villa-cephe','tk:k:3+1 Villa<br>2+1 Daire:Kat planları sitede',
+ 'img:bahce-pergola','tk:z:Ziyaret<br>randevuyla:İletişim','img:havuz-teras'];
+const izgara = G.map(g=>{const p=g.split(":");
+  return p[0]==="img"?`<div style="background-image:url(img/${p[1]}.webp)"></div>`
+   :`<div class="tk ${p[1]}"><span>${p[2]}<small>${p[3]}</small></span></div>`}).join("");
+document.getElementById("iz-buyuk").innerHTML = izgara;
+document.getElementById("iz-kucuk").innerHTML = izgara;
+if(!FILIGRAN) document.body.classList.add("filigransiz");
+/* ölçek + ok tuşları */
+function olcekle(){const s=Math.min(window.innerWidth/1600,1);
+  document.querySelectorAll(".sar").forEach(w=>{w.style.width=1600*s+"px";w.style.height=900*s+"px";w.firstElementChild.style.transform=`scale(${s})`})}
+addEventListener("resize",olcekle);olcekle();
+addEventListener("keydown",e=>{const sl=[...document.querySelectorAll(".sar")];
+  const y=scrollY+5;let i=sl.findIndex(w=>w.offsetTop+w.offsetHeight>y);
+  if(["ArrowDown","ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();(sl[i+1]||sl[i]).scrollIntoView({behavior:"smooth"})}
+  if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();(sl[i-1]||sl[0]).scrollIntoView({behavior:"smooth"})}});
+</script>
+<script src="/ornek/_dijitabela/izle.js" defer></script><script src="/ornek/_dijitabela/filigran.js" defer></script></body>
+</html>
