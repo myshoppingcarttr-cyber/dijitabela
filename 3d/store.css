@@ -56,3 +56,5 @@ article { scroll-margin-top:20px; }
 .product-note { font-size:.82rem!important; }
 
 @media (max-width:490px) { nav { gap:.48rem;font-size:.8rem; } nav a:nth-child(2) { display:none; } header { min-height:65px; } }
+
+.product-gallery{display:flex;gap:.6rem;margin-block:.65rem}.product-gallery a{display:block;border-radius:.5rem;overflow:hidden}.product-gallery img{width:4rem;height:4rem;aspect-ratio:1;object-fit:cover;display:block}

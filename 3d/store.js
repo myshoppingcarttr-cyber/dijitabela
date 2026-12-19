@@ -1,4 +1,4 @@
-import {products,quote,standDesigns,standColors,standPacks,standSku} from "./catalog.mjs?v=checkout-1912";
+import {products,quote} from "./catalog.mjs?v=gercek-fotograf-1912";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -82,11 +82,13 @@ function addProductRequest(body, product) {
   }
 
   const customText = element("input");
-  customText.required = true;
-  customText.maxLength = 75;
-  const customLabel = element("label",product.customText);
-  customLabel.append(customText);
-  form.append(customLabel);
+  if (product.customText) {
+    customText.required = true;
+    customText.maxLength = 75;
+    const customLabel = element("label",product.customText);
+    customLabel.append(customText);
+    form.append(customLabel);
+  }
   const link = element("input");
   if (product.link) {
     link.type = "url";
@@ -114,7 +116,7 @@ function addProductRequest(body, product) {
         if (count >= 100) lines.push("100 adet ve üzeri anahtarlık sipariş hediyesi: 1 stand.");
       }
     }
-    lines.push(product.customText + ": " + customText.value.trim());
+    if (product.customText) lines.push(product.customText + ": " + customText.value.trim());
     if (link.value) lines.push("Bağlantı: " + link.value);
     lines.push("Tasarım, üretim süresi ve kargo bilgisini teyit edebilir misiniz?");
     window.location.assign(whatsApp(lines));
@@ -135,6 +137,22 @@ function renderProducts() {
     const destination = product.category === "keys" ? "anahtarliklar" : product.category === "business" ? "business-products" : "products";
     if (!product.variants.length) {
       body.append(element("h3",product.name),element("p",product.description));
+      if (product.photos) {
+        const gallery = element("div",null,"product-gallery");
+        for (const photo of product.photos) {
+          const link = element("a");
+          const thumbnail = element("img");
+          link.href = photo.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          thumbnail.src = photo.url;
+          thumbnail.alt = photo.label;
+          thumbnail.loading = "lazy";
+          link.append(thumbnail);
+          gallery.append(link);
+        }
+        body.append(gallery);
+      }
       if (product.caption) body.append(element("p",product.caption,"product-note"));
       if (product.standardPricing) body.append(element("strong",display(4800) + " / adet"));
       if (product.volume) {
@@ -163,25 +181,12 @@ function renderProducts() {
       control.addEventListener("change",() => update());
       return control;
     }
-    let update;
-    if (product.id === "stand") {
-      const design = addSelect("Tasarım",standDesigns);
-      const color = addSelect("Renk",standColors);
-      const pack = addSelect("Paket",standPacks);
-      update = () => {
-        currentSku = standSku(design.value,color.value,pack.value);
-        img.src = standDesigns.find(item => item.id === design.value).image;
-        img.alt = "QR + NFC standı: " + design.selectedOptions[0].textContent;
-        price.textContent = display(quote({[currentSku]:1}).gross);
-      };
-    } else {
-      const select = product.variants.length > 1 ? addSelect(product.category === "keys" ? "Renk" : "Paket",product.variants.map(item => ({ ...item,id:item.sku }))) : null;
-      update = () => {
-        const choice = select ? product.variants.find(variant => variant.sku === select.value) : product.variants[0];
-        currentSku = choice.sku;
-        price.textContent = display(quote({[currentSku]:1}).gross);
-        img.src = choice.image || product.image;
-      };
+    const select = product.variants.length > 1 ? addSelect(product.category === "keys" ? "Renk" : "Paket",product.variants.map(item => ({ ...item,id:item.sku }))) : null;
+    function update() {
+      const choice = select ? product.variants.find(variant => variant.sku === select.value) : product.variants[0];
+      currentSku = choice.sku;
+      price.textContent = display(quote({[currentSku]:1}).gross);
+      img.src = choice.image || product.image;
     }
     update();
     const qtyLabel = element("label","Sepete eklenecek adet");
@@ -231,13 +236,8 @@ function renderBasket() {
   byId("total").textContent = display(summary.gross);
   const order = byId("order");
   const checkout = byId("checkout");
-  let pieces = 0;
-  let stands = 0;
-  for (const item of summary.items) {
-    if (item.sku.startsWith("ST-")) stands += item.qty * Number(item.sku.split("-").at(-1));
-    else pieces += item.qty * (item.sku.startsWith("CR-") ? Number(item.sku.slice(3)) : 1);
-  }
-  const smallPackage = (stands === 0 && pieces <= 10) || (stands === 1 && pieces === 0);
+  const pieces = summary.items.reduce((count,item) => count + item.qty * (item.sku.startsWith("CR-") ? Number(item.sku.slice(3)) : 1), 0);
+  const smallPackage = pieces <= 10;
   byId("shipping").textContent = summary.items.length ? (smallPackage ? display(19900) : "Teyit bekliyor") : "—";
   checkout.hidden = !summary.items.length;
   order.hidden = !summary.items.length;
