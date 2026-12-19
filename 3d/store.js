@@ -1,4 +1,4 @@
-import {products,quote} from "./catalog.mjs?v=moraca-katalog-20261219-2";
+import {products,quote} from "./catalog.mjs?v=atolye-3d-1";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -204,7 +204,15 @@ function renderProducts() {
       change(currentSku,qty.valueAsNumber || 1);
       byId("status").textContent = product.name + " sepete eklendi.";
     });
-    body.append(element("h3",product.name),element("p",product.description),...fields,price,qtyLabel,button);
+    body.append(element("h3",product.name),element("p",product.description));
+    if (product.id === "cerceve") {
+      const modelButton = element("button","Çerçeveyi 3D’de incele","button-light");
+      modelButton.type = "button";
+      modelButton.dataset.openModel = "";
+      modelButton.hidden = true;
+      body.append(modelButton);
+    }
+    body.append(...fields,price,qtyLabel,button);
     article.append(img,body);
     byId(destination).append(article);
   }
@@ -233,12 +241,13 @@ function renderBasket() {
   byId("count").textContent = summary.items.reduce((sum,item) => sum + item.qty,0);
   byId("net").textContent = display(summary.net);
   byId("vat").textContent = display(summary.vat);
-  byId("total").textContent = display(summary.gross);
   const order = byId("order");
   const checkout = byId("checkout");
   const pieces = summary.items.reduce((count,item) => count + item.qty * (item.sku.startsWith("CR-") ? Number(item.sku.slice(3)) : 1), 0);
   const smallPackage = pieces <= 10;
   byId("shipping").textContent = summary.items.length ? (smallPackage ? display(19900) : "Teyit bekliyor") : "—";
+  byId("total-label").textContent = summary.items.length && !smallPackage ? "Ürünler toplamı" : "Ödenecek toplam";
+  byId("total").textContent = display(summary.gross + (summary.items.length && smallPackage ? 19900 : 0));
   checkout.hidden = !summary.items.length;
   order.hidden = !summary.items.length;
   if (!summary.items.length) {
@@ -254,3 +263,74 @@ function renderBasket() {
 }
 renderProducts();
 renderBasket();
+
+const dialog = byId("model-dialog");
+const spin = byId("model-spin");
+const modelStatus = byId("model-status");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const modelStage = byId("model-stage");
+let viewer;
+let opener;
+let loadingModel;
+
+function setSpin(enabled) {
+  viewer?.toggleAttribute("auto-rotate", enabled);
+  spin.textContent = enabled ? "Durdur" : "Döndür";
+}
+
+async function buildViewer() {
+  try {
+    await import("./vendor/model-viewer-4.4.0.min.js");
+    await customElements.whenDefined("model-viewer");
+    viewer = document.createElement("model-viewer");
+    for (const [name, value] of Object.entries({
+      alt: "Turuncu mıknatıslı Instax çerçevenin üç boyutlu modeli",
+      "camera-controls": "",
+      "camera-orbit": "28deg 53deg auto",
+      exposure: "1.12",
+      "shadow-intensity": "1.1",
+      "interaction-prompt": "none",
+      "auto-rotate-delay": "0",
+      "rotation-per-second": "27deg",
+      "touch-action": "pan-y",
+    })) viewer.setAttribute(name,value);
+    viewer.addEventListener("load",() => {
+      viewer.dataset.ready = "";
+      modelStage.firstElementChild.hidden = true;
+      modelStatus.textContent = "3D model hazır.";
+      spin.hidden = reduceMotion.matches;
+      if (dialog.open && !reduceMotion.matches) setSpin(true);
+    }, {once:true});
+    viewer.addEventListener("error",() => {
+      viewer.remove();
+      viewer = undefined;
+      modelStage.firstElementChild.hidden = false;
+      modelStatus.textContent = "Bu cihazda 3D görünüm açılamadı.";
+      spin.hidden = true;
+    }, {once:true});
+    modelStage.append(viewer);
+    viewer.src = "./media/cerceve-3d.glb";
+  } catch {
+    modelStatus.textContent = "3D görünüm açılamadı.";
+  }
+}
+
+if (typeof dialog.showModal === "function") {
+  for (const button of document.querySelectorAll("[data-open-model]")) {
+    button.hidden = false;
+    button.addEventListener("click",() => {
+      opener = button;
+      dialog.showModal();
+      if (!loadingModel) loadingModel = buildViewer();
+    });
+  }
+  spin.addEventListener("click",() => setSpin(!viewer?.hasAttribute("auto-rotate")));
+  dialog.addEventListener("close",() => {
+    setSpin(false);
+    opener?.focus();
+  });
+  reduceMotion.addEventListener("change",event => {
+    if (event.matches) setSpin(false);
+    spin.hidden = event.matches || !viewer?.hasAttribute("data-ready");
+  });
+}

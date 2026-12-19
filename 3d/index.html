@@ -1,21 +1,109 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-type="product">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moraca 3D | Atölye Mağazası</title>
-<meta name="description" content="Moraca 3D atölyesinden anahtarlıklar, mıknatıslı fotoğraf çerçeveleri ve dekoratif figürler.">
-<link rel="canonical" href="https://dijitabela.com/3d/">
-<link rel="stylesheet" href="store.css?v=moraca-katalog-20261219-2"><script type="module" src="store.js?v=moraca-katalog-20261219-2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <title>Moraca 3D | Atölye Mağazası</title>
+  <meta name="description" content="Moraca 3D atölyesinden hareketli anahtarlıklar, mıknatıslı Instax çerçeveleri ve 3D baskı dekor.">
+  <meta property="og:title" content="Moraca 3D | Atölye Mağazası">
+  <meta property="og:description" content="Hareketli anahtarlıklar, mıknatıslı fotoğraf çerçeveleri ve 3D baskı dekor.">
+  <meta property="og:image" content="https://dijitabela.com/3d/media/cerceve.webp">
+  <link rel="canonical" href="https://dijitabela.com/3d/">
+  <link rel="stylesheet" href="store.css?v=atolye-3d-1">
+  <script type="module" src="store.js?v=atolye-3d-1"></script>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="./">Moraca<span> 3D</span></a><nav aria-label="Mağaza"><a href="#anahtarliklar">Anahtarlıklar</a><a href="#isletmeler">İşletmeler</a><a href="#sepet">Sepet <span id="count">0</span></a><a href="https://dijitabela-sunucu.tailc24b89.ts.net/moraca-siparis/kaydol/">Kaydol</a><a href="https://dijitabela-sunucu.tailc24b89.ts.net/moraca-siparis/">Hesabım</a></nav></header>
-<main class="wrap">
-<section class="hero"><div><p class="eyebrow">MORACA 3D ATÖLYESİ</p><h1>Günlük hayata<br>3D baskı.</h1><p>Mıknatıslı fotoğraf çerçeveleri, renkli anahtarlıklar ve dekoratif 3D baskılar.</p><a class="solid" href="#urunler">Ürünleri keşfet</a></div><img src="media/cerceve.webp" alt="Kırmızı ve turuncu mıknatıslı çerçeveler" fetchpriority="high"></section>
-<section id="urunler" aria-labelledby="products-heading"><h2 id="products-heading">Anahtarlıklar</h2><div class="cards" id="anahtarliklar"></div></section>
-<section id="isletmeler" aria-labelledby="business-heading"><h2 id="business-heading">İşletmelere özel</h2><div class="cards" id="business-products"></div></section>
-<section id="atolye-urunleri" aria-labelledby="workshop-heading"><h2 id="workshop-heading">Atölye ürünleri</h2><div class="cards" id="products"></div></section>
-<section id="toptan" class="wholesale"><h2>Toptan anahtarlık</h2><p>20 adet ve üzeri siparişte birim fiyat, perakende fiyatının yarısına iner. Sepetteki anahtarlık adedi 100’e ulaştığında 1 stand hediye edilir.</p><a href="#anahtarliklar">Anahtarlık seç</a></section>
-<section id="sepet" class="cart" aria-labelledby="basket-heading"><h2 id="basket-heading">Sepetin</h2><div id="lines"></div><dl><div><dt>Ara toplam</dt><dd id="net"></dd></div><div><dt>KDV</dt><dd id="vat"></dd></div><div><dt>Kargo</dt><dd id="shipping">—</dd></div><div class="total"><dt>Ürünler toplamı</dt><dd id="total"></dd></div></dl><p class="checkout-note">Küçük perakende paketlerinde kargo 199 TL. Büyük siparişlerin kargo bedeli ödeme öncesinde teyit edilir.</p><a class="solid" id="checkout" hidden>Siparişe geç</a> <a id="order" hidden>WhatsApp’tan sor</a><p class="notice" role="status" id="status"></p></section>
-</main>
-<footer class="wrap"><span>Moraca 3D · Antalya</span><a href="https://www.instagram.com/3d.moraca/">Instagram</a><a href="https://www.youtube.com/@3d.moraca">YouTube</a><a href="mailto:info@dijitabela.com">İletişim</a></footer>
-</body></html>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">Moraca<span>3D</span></a>
+      <nav class="shop-nav" aria-label="Mağaza">
+        <a href="#urunler">Anahtarlıklar</a>
+        <a href="#atolye-urunleri">Atölye ürünleri</a>
+        <a href="#isletmeler">Toptan</a>
+      </nav>
+      <nav class="account-nav" aria-label="Hesap ve sepet">
+        <a class="signup-link" href="https://dijitabela-sunucu.tailc24b89.ts.net/moraca-siparis/kaydol/">Kaydol</a>
+        <a href="https://dijitabela-sunucu.tailc24b89.ts.net/moraca-siparis/">Hesabım</a>
+        <a class="cart-link" href="#sepet">Sepet <span id="count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="icerik" class="wrap">
+    <section class="hero" aria-labelledby="hero-title" data-enter>
+      <div class="hero-copy">
+        <p class="eyebrow">Moraca 3D Atölyesi</p>
+        <h1 id="hero-title">Atölyeden<br>3D baskılar.</h1>
+        <p class="hero-description">Hareketli anahtarlıklar, anıların için mıknatıslı çerçeveler ve masa üstü dekor.</p>
+        <a class="solid" href="#urunler">Ürünleri keşfet <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-product">
+        <img src="media/cerceve.webp" alt="Kırmızı ve turuncu mıknatıslı Instax Mini çerçeveler" fetchpriority="high">
+        <div class="hero-product-actions">
+          <a href="#cerceve">Mıknatıslı Instax çerçeve</a>
+          <button type="button" class="button-light" data-open-model hidden>3D’de incele <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="urunler" class="catalog-section" aria-labelledby="products-heading">
+      <h2 id="products-heading">Anahtarlıklar</h2>
+      <div class="cards key-cards" id="anahtarliklar"></div>
+    </section>
+    <section id="atolye-urunleri" class="catalog-section" aria-labelledby="workshop-heading">
+      <h2 id="workshop-heading">Atölye ürünleri</h2>
+      <div class="cards workshop-cards" id="products"></div>
+    </section>
+    <section id="isletmeler" class="catalog-section wholesale" aria-labelledby="business-heading">
+      <div class="wholesale-copy">
+        <h2 id="business-heading">İşletmelere özel</h2>
+        <p>Standart anahtarlıklarda 20 adet ve üzeri alımda toptan fiyat geçerli. 100 adet alana bir anahtarlık standı hediye.</p>
+        <a href="#urunler">Standart anahtarlıkları seç <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cards" id="business-products"></div>
+    </section>
+    <section id="sepet" class="catalog-section cart" aria-labelledby="basket-heading">
+      <div class="cart-items">
+        <h2 id="basket-heading">Sepetin</h2>
+        <div id="lines"></div>
+        <p class="notice" id="status" role="status"></p>
+      </div>
+      <div class="cart-summary">
+        <h3>Sipariş özeti</h3>
+        <dl>
+          <div><dt>Ara toplam</dt><dd id="net"></dd></div>
+          <div><dt>KDV</dt><dd id="vat"></dd></div>
+          <div><dt>Kargo</dt><dd id="shipping">—</dd></div>
+          <div class="total"><dt id="total-label">Toplam</dt><dd id="total"></dd></div>
+        </dl>
+        <p class="checkout-note">Küçük paketlerde kargo 199 TL. Büyük siparişlerde kargo bedeli ödeme öncesinde teyit edilir.</p>
+        <div class="cart-actions"><a class="solid" id="checkout" hidden>Siparişe geç <span aria-hidden="true">→</span></a><a id="order" hidden>WhatsApp’tan sor</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="brand" href="./">Moraca<span>3D</span></a>
+      <p>Antalya</p>
+      <a href="https://www.instagram.com/3d.moraca/">Instagram</a>
+      <a href="https://www.youtube.com/@3d.moraca">YouTube</a>
+      <a href="mailto:info@dijitabela.com">İletişim</a>
+    </div>
+  </footer>
+  <dialog class="model-dialog" id="model-dialog" aria-labelledby="model-title">
+    <div class="model-heading">
+      <div><h2 id="model-title">Mıknatıslı Instax çerçeve</h2><p>Çevirmek için sürükle. Klavyede yön tuşlarını kullan.</p></div>
+      <form method="dialog"><button type="submit" class="button-outline" autofocus>Kapat</button></form>
+    </div>
+    <div class="model-stage" id="model-stage">
+      <img src="media/cerceve.webp" alt="Mıknatıslı çerçevenin ürün fotoğrafı" loading="lazy">
+    </div>
+    <div class="model-footer">
+      <p id="model-status" role="status">3D model yükleniyor.</p>
+      <button type="button" class="button-outline" id="model-spin" hidden>Döndür</button>
+    </div>
+  </dialog>
+</body>
+</html>
