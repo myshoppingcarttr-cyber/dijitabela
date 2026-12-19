@@ -29,7 +29,7 @@ p { line-height:1.55; }
 .card-body p,.card-body strong { margin:0; }
 .card-body p { color:#524a5c; font-size:.92rem; }
 .card-body label { display:grid; gap:.3rem; font-weight:600; }
-.card-body select { width:100%; padding:.62em .55em; border:1px solid #c4b9d0; border-radius:7px; background:white; }
+.card-body select,.card-body input { width:100%; padding:.62em .55em; border:1px solid #c4b9d0; border-radius:7px; background:white; }
 .wholesale,.cart { background:#fff; border:1px solid #e7e0eb; border-radius:18px; padding:clamp(20px,4vw,40px); margin:25px 0; }
 .wholesale { background:#eee6f4; }
 .cart dl { margin:1rem 0; max-width:500px; }

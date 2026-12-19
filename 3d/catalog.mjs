@@ -1,3 +1,27 @@
+export const standDesigns = [
+  {id:"google", label:"Google Yorum", image:"media/stand.webp"},
+  {id:"instagram", label:"Instagram", image:"media/stand-instagram.webp"},
+  {id:"menu", label:"Kafe Menüsü", image:"media/stand-menu.webp"},
+  {id:"randevu", label:"Randevu", image:"media/stand-randevu.webp"},
+  {id:"otel", label:"Otel Misafir Rehberi", image:"media/stand-otel.webp"},
+];
+export const standColors = [
+  {id:"siyah", label:"Siyah"},
+  {id:"beyaz", label:"Beyaz"},
+  {id:"mor", label:"Mor"},
+  {id:"lacivert", label:"Lacivert"},
+  {id:"turuncu", label:"Turuncu"},
+];
+export const standPacks = [
+  {id:"1", label:"1 adet", gross:75000},
+  {id:"10", label:"10 adet", gross:500000},
+  {id:"20", label:"20 adet", gross:950000},
+];
+
+export function standSku(design, color, pack) {
+  return "ST-" + [design, color, pack].join("-");
+}
+
 export const products = [
   { id:"anahtarlik", name:"Hareketli ahtapot anahtarlık", image:"media/mor.webp", description:"Eklemli kollar ve metal anahtarlık halkası.", variants:[
     {sku:"AHT-MOR", label:"Mor", net:4000, vat:20, type:"key", image:"media/mor.webp"},
@@ -7,10 +31,11 @@ export const products = [
     {sku:"CR-3", label:"3 adet", net:8000, vat:20},
     {sku:"CR-5", label:"5 adet", net:14000, vat:20},
     {sku:"CR-10", label:"10 adet", net:26000, vat:20}] },
-  { id:"stand", name:"İşletmeye özel QR + NFC standı", image:"media/stand.webp", description:"Kafe ve işletmelere özel masa standı. Google yorum veya Instagram bağlantısıyla hazırlanır. Görsel tasarım önizlemesidir.", variants:[
-    {sku:"ST-1", label:"1 adet", gross:75000, vat:20},
-    {sku:"ST-10", label:"10 adet", gross:500000, vat:20},
-    {sku:"ST-20", label:"20 adet", gross:950000, vat:20}] }
+  { id:"stand", name:"İşletmeye özel QR + NFC standı", image:"media/stand.webp", description:"QR okutulduğunda veya telefon NFC’ye yaklaştığında işletmenizin bağlantısı açılır. Görseller tasarım örneğidir.", variants:
+    standDesigns.flatMap(design => standColors.flatMap(color => standPacks.map(pack => ({
+      sku:standSku(design.id,color.id,pack.id), label:[design.label,color.label,pack.label].join(" · "),
+      gross:pack.gross, vat:20, image:design.image
+    })))) }
 ];
 const variants = Object.fromEntries(products.flatMap(product => product.variants.map(variant => [variant.sku, { ...variant, product }])));
 export const quote = (basket) => {

@@ -1,4 +1,4 @@
-import {products,quote} from "./catalog.mjs";
+import {products,quote,standDesigns,standColors,standPacks,standSku} from "./catalog.mjs";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -33,28 +33,59 @@ function renderProducts() {
     img.alt = product.name;
     img.loading = "lazy";
     const body = element("div",null,"card-body");
-    const select = element("select");
-    const label = element("label",product.id === "anahtarlik" ? "Renk" : "Paket");
-    for (const variant of product.variants) {
-      const option = element("option",variant.label);
-      option.value = variant.sku;
-      select.append(option);
-    }
-    label.append(select);
     const price = element("strong");
-    const update = () => {
-      const choice = product.variants.find(variant => variant.sku === select.value);
-      price.textContent = display(quote({[choice.sku]:1}).gross);
-      img.src = choice.image || product.image;
-    };
-    select.addEventListener("change",update);
+    const fields = [];
+    let currentSku;
+    function addSelect(heading, choices) {
+      const label = element("label",heading);
+      const control = element("select");
+      for (const choice of choices) {
+        const option = element("option",choice.label);
+        option.value = choice.id;
+        control.append(option);
+      }
+      label.append(control);
+      fields.push(label);
+      control.addEventListener("change",() => update());
+      return control;
+    }
+    let update;
+    if (product.id === "stand") {
+      const design = addSelect("Tasarım",standDesigns);
+      const color = addSelect("Renk",standColors);
+      const pack = addSelect("Paket",standPacks);
+      update = () => {
+        currentSku = standSku(design.value,color.value,pack.value);
+        img.src = standDesigns.find(item => item.id === design.value).image;
+        img.alt = "QR + NFC standı: " + design.selectedOptions[0].textContent;
+        price.textContent = display(quote({[currentSku]:1}).gross);
+      };
+    } else {
+      const select = addSelect(product.id === "anahtarlik" ? "Renk" : "Paket",product.variants.map(item => ({ ...item,id:item.sku })));
+      update = () => {
+        const choice = product.variants.find(variant => variant.sku === select.value);
+        currentSku = choice.sku;
+        price.textContent = display(quote({[currentSku]:1}).gross);
+        img.src = choice.image || product.image;
+      };
+    }
     update();
+    const qtyLabel = element("label","Sepete eklenecek adet");
+    const qty = element("input");
+    qty.type = "number";
+    qty.min = "1";
+    qty.max = "100000";
+    qty.step = "1";
+    qty.value = "1";
+    qty.inputMode = "numeric";
+    qtyLabel.append(qty);
     const button = element("button","Sepete ekle");
     button.addEventListener("click",() => {
-      change(select.value,1);
+      if (!qty.reportValidity()) return;
+      change(currentSku,qty.valueAsNumber || 1);
       byId("status").textContent = product.name + " sepete eklendi.";
     });
-    body.append(element("h3",product.name),element("p",product.description),label,price,button);
+    body.append(element("h3",product.name),element("p",product.description),...fields,price,qtyLabel,button);
     article.append(img,body);
     byId("products").append(article);
   }
