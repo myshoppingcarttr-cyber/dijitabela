@@ -25,7 +25,6 @@ export const products = [
   standardKey("hareketli-samoyed","KEY-SAMOYED","Hareketli Samoyed anahtarlık","samoyed","Beyaz köpek figürü, hareketli kuyruk ve metal anahtar halkası.","Beyaz"),
   customKey("dafidak","DAFİDAK anahtarlık","dafidak","Siyah ve turuncu ördek figürü.",{request:false, caption:"Üretim örneği · Satışa açık değil"}),
   customKey("nfc-damla","Logolu damla anahtarlık","nfc-damla","İşletme logosuyla üretilen damla model. Çipsiz veya telefonla bağlantı açan NFC’li seçenek.",{category:"business", customText:"İşletme adı", link:true, volume:businessPrices.drop, caption:"Fotoğraf, işletmeye özel üretim örneğidir."}),
-  customKey("kurumsal-qr","Kurumsal QR anahtarlık","kurumsal-qr","İşletme adı ve kamerayla okutulabilen QR koduyla hazırlanır.",{category:"business",customText:"İşletme adı",link:true}),
   { id:"cerceve", name:"Mıknatıslı fotoğraf çerçevesi", image:"media/cerceve.webp", description:"Dört mıknatıslı Instax Mini çerçeve. Paket renklerini siparişte belirtebilirsin.", variants:[
     {sku:"CR-1", label:"1 adet", net:3000, vat:20},
     {sku:"CR-3", label:"3 adet", net:8000, vat:20},

@@ -1,4 +1,4 @@
-import {products,quote} from "./catalog.mjs?v=gercek-fotograf-1912";
+import {products,quote} from "./catalog.mjs?v=moraca-katalog-20261219-2";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
