@@ -1,4 +1,4 @@
-import {products,quote} from "./catalog.mjs?v=dort-tasarim-1";
+import {products,quote} from "./catalog.mjs?v=atolye-dergisi-1";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
