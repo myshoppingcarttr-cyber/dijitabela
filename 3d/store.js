@@ -1,4 +1,4 @@
-import {products,quote} from "./catalog.mjs?v=moraca-koleksiyon-2";
+import {products,quote} from "./catalog.mjs?v=dort-tasarim-1";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -380,36 +380,4 @@ if (typeof dialog?.showModal === "function") {
     if (event.matches) setSpin(false);
     spin.hidden = event.matches || !viewer?.hasAttribute("data-ready");
   });
-}
-
-const pageUrl = new URL(window.location.href);
-const themes = new Map([
-  ["mor-mercan","Mor & Mercan"],
-  ["turkuaz-turuncu","Turkuaz & Turuncu"],
-]);
-const preview = pageUrl.searchParams.get("onizleme");
-if (themes.has(preview)) {
-  document.documentElement.dataset.preview = preview;
-  const bar = element("nav",null,"wrap preview-bar");
-  bar.setAttribute("aria-label","Tema önizleme seçenekleri");
-  bar.append(element("p","Tema önizlemesi"));
-  for (const [id,label] of themes) {
-    const choice = element("a",label);
-    const target = new URL(pageUrl);
-    target.searchParams.set("onizleme",id);
-    choice.href = target.href;
-    if (id === preview) choice.setAttribute("aria-current","true");
-    bar.append(choice);
-  }
-  const exit = element("a","Önizlemeyi kapat");
-  const cleanUrl = new URL(pageUrl);
-  cleanUrl.searchParams.delete("onizleme");
-  exit.href = cleanUrl.href;
-  bar.append(exit);
-  document.querySelector(".site-header").prepend(bar);
-  for (const link of document.querySelectorAll("a.brand, .collection-back, .shop-nav a, .hero-copy .solid")) {
-    const target = new URL(link.href);
-    target.searchParams.set("onizleme",preview);
-    link.href = target.href;
-  }
 }

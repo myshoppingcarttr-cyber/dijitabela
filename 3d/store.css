@@ -160,31 +160,13 @@ article { scroll-margin-top: .9rem; }
 .card-feedback { color:var(--olive)!important; font-weight:700; }
 .collection-list #cart-after-add { margin-top:.5rem; }
 .shop-nav a[aria-current="page"] { text-decoration:underline; text-decoration-thickness:2px; }
-.preview-bar { display:flex; align-items:center; gap:.3rem .85rem; flex-wrap:wrap; padding:.45rem 0; border-bottom:1px solid var(--line); }
-.preview-bar p { font-size:.88rem; flex:1 0 auto; font-weight:750; }
-.preview-bar a { padding:.42rem .55rem; min-height:44px; display:inline-flex; align-items:center; font-size:.86rem; }
-.preview-bar a[aria-current="true"] { border-radius:7px; background:var(--sage); font-weight:750; }
-html[data-preview="mor-mercan"] { --canvas:#fff5ee; --paper:#fffaf6; --olive:#52256d; --olive-hover:#6e338e; --sage:#ffe1d8; --line:#ebc7bb; --ink:#311e35; --muted:#614366; --focus:#a03758; background:var(--canvas); color:var(--ink); }
-html[data-preview="mor-mercan"] .brand span { color:#a83760; }
-html[data-preview="mor-mercan"] .hero-product-actions,html[data-preview="mor-mercan"] .collection-hero { background:#ffd5cd; }
-html[data-preview="mor-mercan"] .card > img { background:#eeddf1; }
-html[data-preview="turkuaz-turuncu"] { --canvas:#f0faf5; --paper:#fcfffb; --olive:#07534f; --olive-hover:#0b6a64; --sage:#d1f1e6; --line:#b3dacf; --ink:#103a37; --muted:#28564b; --focus:#9a401d; background:var(--canvas); color:var(--ink); }
-html[data-preview="turkuaz-turuncu"] .brand span { color:#a4411b; }
-html[data-preview="turkuaz-turuncu"] .hero-product-actions,html[data-preview="turkuaz-turuncu"] .collection-hero { background:#ffe0b8; }
-html[data-preview="turkuaz-turuncu"] .card > img { background:#dbeeea; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  html[data-preview] .card { transition:transform .2s ease,box-shadow .2s ease; }
-  html[data-preview] .card:hover { transform:translateY(-2px); box-shadow:0 10px 24px #24251e16; }
-  html[data-preview] .card > img,html[data-preview] .collection-photo img { transition:transform .24s ease; }
-  html[data-preview] .card:hover > img,html[data-preview] .collection-photo:hover img { transform:scale(1.03); }
-}
+.key-cards .card > img, #nfc-damla > img { background:#fcfcfc; }
 @media (max-width:740px) {
   .collection-hero { grid-template-columns:1fr; }
   .collection-photo img { height:clamp(260px,70vw,420px); }
 }
 @media (max-width:480px) {
   .collection-tools { grid-template-columns:1fr; }
-  .preview-bar p { flex-basis:100%; }
 }
 
 .case-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }

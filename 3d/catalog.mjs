@@ -29,12 +29,12 @@ function caseSample(id, name, photos) {
 export const products = [
   { id:"anahtarlik", category:"keys", name:"Hareketli ahtapot anahtarlık", image:"media/mor.webp", description:"Eklemli kollar ve metal anahtarlık halkası.", variants:[
     {sku:"AHT-MOR", label:"Mor", net:4000, vat:20, type:"key", image:"media/mor.webp"},
-    {sku:"AHT-MAVI", label:"Mavi", net:4000, vat:20, type:"key", image:"media/ahtapot-mavi-urun.webp"}] },
-  standardKey("border-collie","KEY-COLLIE","Border Collie anahtarlık","border-collie-urun","Siyah-beyaz köpek figürü ve metal anahtar halkası.","Siyah / beyaz"),
-  standardKey("hareketli-samoyed","KEY-SAMOYED","Hareketli Samoyed anahtarlık","samoyed","Beyaz köpek figürü, hareketli kuyruk ve metal anahtar halkası.","Beyaz"),
-  standardKey("iskelet-anahtarlik","KEY-ISKELET","İskelet anahtarlık","iskelet-anahtarlik","Beyaz iskelet figürü ve metal anahtar halkası.","Beyaz"),
+    {sku:"AHT-MAVI", label:"Mavi", net:4000, vat:20, type:"key", image:"media/ahtapot-mavi-temiz.webp"}] },
+  standardKey("border-collie","KEY-COLLIE","Border Collie anahtarlık","border-collie-temiz","Siyah-beyaz köpek figürü ve metal anahtar halkası.","Siyah / beyaz"),
+  standardKey("hareketli-samoyed","KEY-SAMOYED","Hareketli Samoyed anahtarlık","samoyed-temiz","Beyaz köpek figürü, hareketli kuyruk ve metal anahtar halkası.","Beyaz"),
+  standardKey("iskelet-anahtarlik","KEY-ISKELET","İskelet anahtarlık","iskelet-temiz","Beyaz iskelet figürü ve metal anahtar halkası.","Beyaz"),
   customKey("dafidak","DAFİDAK anahtarlık","dafidak","Siyah ve turuncu ördek figürü.",{request:false, caption:"Üretim örneği · Satışa açık değil"}),
-  customKey("nfc-damla","Logolu damla anahtarlık","nfc-damla","İşletme logosuyla üretilen damla model. Çipsiz veya telefonla bağlantı açan NFC’li seçenek.",{category:"business", customText:"İşletme adı", link:true, volume:businessPrices.drop, caption:"Fotoğraf, işletmeye özel üretim örneğidir."}),
+  customKey("nfc-damla","Logolu damla anahtarlık","damla-temiz","İşletme logosuyla üretilen damla model. Çipsiz veya telefonla bağlantı açan NFC’li seçenek.",{category:"business", customText:"İşletme adı", link:true, volume:businessPrices.drop, caption:"Fotoğraf, işletmeye özel üretim örneğidir."}),
   { id:"cerceve", name:"Mıknatıslı fotoğraf çerçevesi", image:"media/cerceve.webp", description:"Dört mıknatıslı Instax Mini çerçeve. Paket renklerini siparişte belirtebilirsin.", variants:[
     {sku:"CR-1", label:"1 adet", net:3000, vat:20},
     {sku:"CR-3", label:"3 adet", net:8000, vat:20},
