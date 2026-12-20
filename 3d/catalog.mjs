@@ -17,6 +17,15 @@ function customKey(id, name, photo, description, options = {}) {
   return {id,name,image:"media/" + photo + ".webp",description,category:"keys",variants:[],request:true,...options};
 }
 
+function caseSample(id, name, photos) {
+  return {
+    id, name, category:"cases", image:"media/" + photos[0][0] + ".webp",
+    description:"Figürlü 3D baskı çakmak kılıfı.",
+    photos:photos.slice(1).map(([file,label]) => ({url:"media/" + file + ".webp",label})),
+    variants:[], caption:"Üretim örneği · Satışa açık değil"
+  };
+}
+
 export const products = [
   { id:"anahtarlik", category:"keys", name:"Hareketli ahtapot anahtarlık", image:"media/mor.webp", description:"Eklemli kollar ve metal anahtarlık halkası.", variants:[
     {sku:"AHT-MOR", label:"Mor", net:4000, vat:20, type:"key", image:"media/mor.webp"},
@@ -37,7 +46,16 @@ export const products = [
       {url:"media/asili-figur-studyo.webp",label:"Ürünün önden görünümü"},
       {url:"media/asili-figur-detay.webp",label:"Ürün elde ve yakından"}
     ],
-    variants:[], request:true, caption:"Fiyat ve teslimat için WhatsApp’tan bilgi al." }
+    variants:[], request:true, caption:"Fiyat ve teslimat için WhatsApp’tan bilgi al." },
+  caseSample("koyun-kilif","Koyun figürlü çakmak kılıfı",[
+    ["koyun-kilif-on","Önden görünüm"],["koyun-kilif-sol","Sol açı"],["koyun-kilif-sag","Sağ açı"]
+  ]),
+  caseSample("turuncu-kedi-kilif","Turuncu kedi figürlü çakmak kılıfı",[
+    ["turuncu-kedi-kilif-sag","Sağ açı"],["turuncu-kedi-kilif-on","Önden görünüm"]
+  ]),
+  caseSample("siyah-kedi-kilif","Siyah kedi figürlü çakmak kılıfı",[
+    ["siyah-kedi-kilif-on","Önden görünüm"],["siyah-kedi-kilif-sol","Sol açı"],["siyah-kedi-kilif-sag","Sağ açı"]
+  ])
 ];
 const variants = Object.fromEntries(products.flatMap(product => product.variants.map(variant => [variant.sku, { ...variant, product }])));
 export const quote = (basket) => {

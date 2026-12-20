@@ -1,4 +1,4 @@
-import {products,quote} from "./catalog.mjs?v=anahtarlik-kategori-1";
+import {products,quote} from "./catalog.mjs?v=moraca-koleksiyon-2";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -128,11 +128,11 @@ function addProductRequest(body, product) {
 }
 
 function renderProducts() {
+  const categoryGrid = byId("keychain-products");
+  const destinations = {keys:"anahtarliklar",business:"business-products",cases:"case-products"};
   for (const product of products) {
-    const destination = byId("keychain-products")
-      ? (["keys","business"].includes(product.category) ? "keychain-products" : "")
-      : product.category === "keys" ? "anahtarliklar" : product.category === "business" ? "business-products" : "products";
-    if (!destination) continue;
+    if (categoryGrid && !["keys","business"].includes(product.category)) continue;
+    const destination = categoryGrid || byId(destinations[product.category] || "products");
     const article = element("article",null,"card");
     article.dataset.group = product.category === "business" ? "business" : product.variants.length ? "sale" : "sample";
     article.dataset.search = [product.name,...product.variants.map(variant => variant.label)].join(" ").toLocaleLowerCase("tr-TR");
@@ -169,7 +169,7 @@ function renderProducts() {
       }
       if (product.request) addProductRequest(body,product);
       article.append(img,body);
-      byId(destination).append(article);
+      destination.append(article);
       continue;
     }
     const price = element("strong");
@@ -213,7 +213,7 @@ function renderProducts() {
       change(currentSku,qty.valueAsNumber || 1);
       const message = product.name + " sepete eklendi.";
       byId("status").textContent = message;
-      if (destination === "keychain-products") {
+      if (categoryGrid) {
         announcement.textContent = message;
         byId("cart-after-add").hidden = false;
       }
@@ -227,9 +227,9 @@ function renderProducts() {
       body.append(modelButton);
     }
     body.append(...fields,price,qtyLabel,button);
-    if (destination === "keychain-products") body.append(announcement);
+    if (categoryGrid) body.append(announcement);
     article.append(img,body);
-    byId(destination).append(article);
+    destination.append(article);
   }
 }
 function renderBasket() {
