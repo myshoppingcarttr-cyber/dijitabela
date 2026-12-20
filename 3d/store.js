@@ -1,16 +1,18 @@
-import {products,quote} from "./catalog.mjs?v=atolye-3d-1";
+import {products,quote} from "./catalog.mjs?v=anahtarlik-kategori-1";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
 const display = cents => money.format(cents / 100);
 const byId = id => document.getElementById(id);
-let basket = {};
-try {
-  const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
-  basket = Object.fromEntries(quote(stored || {}).items.map(item => [item.sku,item.qty]));
-} catch {
-  basket = {};
+function loadBasket() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    return Object.fromEntries(quote(stored || {}).items.map(item => [item.sku,item.qty]));
+  } catch {
+    return {};
+  }
 }
+let basket = loadBasket();
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -127,14 +129,19 @@ function addProductRequest(body, product) {
 
 function renderProducts() {
   for (const product of products) {
+    const destination = byId("keychain-products")
+      ? (["keys","business"].includes(product.category) ? "keychain-products" : "")
+      : product.category === "keys" ? "anahtarliklar" : product.category === "business" ? "business-products" : "products";
+    if (!destination) continue;
     const article = element("article",null,"card");
+    article.dataset.group = product.category === "business" ? "business" : product.variants.length ? "sale" : "sample";
+    article.dataset.search = [product.name,...product.variants.map(variant => variant.label)].join(" ").toLocaleLowerCase("tr-TR");
     article.id = product.id;
     const img = element("img");
     img.src = product.image;
     img.alt = product.name;
     img.loading = "lazy";
     const body = element("div",null,"card-body");
-    const destination = product.category === "keys" ? "anahtarliklar" : product.category === "business" ? "business-products" : "products";
     if (!product.variants.length) {
       body.append(element("h3",product.name),element("p",product.description));
       if (product.photos) {
@@ -199,10 +206,17 @@ function renderProducts() {
     qty.inputMode = "numeric";
     qtyLabel.append(qty);
     const button = element("button","Sepete ekle");
+    const announcement = element("p",null,"card-feedback");
+    announcement.setAttribute("role","status");
     button.addEventListener("click",() => {
       if (!qty.reportValidity()) return;
       change(currentSku,qty.valueAsNumber || 1);
-      byId("status").textContent = product.name + " sepete eklendi.";
+      const message = product.name + " sepete eklendi.";
+      byId("status").textContent = message;
+      if (destination === "keychain-products") {
+        announcement.textContent = message;
+        byId("cart-after-add").hidden = false;
+      }
     });
     body.append(element("h3",product.name),element("p",product.description));
     if (product.id === "cerceve") {
@@ -213,13 +227,16 @@ function renderProducts() {
       body.append(modelButton);
     }
     body.append(...fields,price,qtyLabel,button);
+    if (destination === "keychain-products") body.append(announcement);
     article.append(img,body);
     byId(destination).append(article);
   }
 }
 function renderBasket() {
   const summary = quote(basket);
+  byId("count").textContent = summary.items.reduce((sum,item) => sum + item.qty,0);
   const lines = byId("lines");
+  if (!lines) return;
   lines.replaceChildren();
   if (!summary.items.length) lines.append(element("p","Sepetin boş."));
   for (const item of summary.items) {
@@ -238,7 +255,6 @@ function renderBasket() {
     lines.append(line);
   }
   if (summary.gift) lines.append(element("p","Hediye · 1 adet stand"));
-  byId("count").textContent = summary.items.reduce((sum,item) => sum + item.qty,0);
   byId("net").textContent = display(summary.net);
   byId("vat").textContent = display(summary.vat);
   const order = byId("order");
@@ -263,6 +279,37 @@ function renderBasket() {
 }
 renderProducts();
 renderBasket();
+
+function refreshBasket() {
+  basket = loadBasket();
+  renderBasket();
+}
+window.addEventListener("pageshow",event => {
+  if (event.persisted) refreshBasket();
+});
+window.addEventListener("storage",event => {
+  if (event.key === storageKey || event.key === null) refreshBasket();
+});
+
+const collectionSearch = byId("collection-search");
+if (collectionSearch) {
+  const filter = byId("collection-filter");
+  const cards = [...byId("keychain-products").children];
+  function filterCollection() {
+    const term = collectionSearch.value.trim().toLocaleLowerCase("tr-TR");
+    let visible = 0;
+    for (const card of cards) {
+      const matches = (filter.value === "all" || card.dataset.group === filter.value) && card.dataset.search.includes(term);
+      card.hidden = !matches;
+      if (matches) visible++;
+    }
+    byId("result-count").textContent = visible + " model";
+    byId("collection-empty").hidden = visible !== 0;
+  }
+  collectionSearch.addEventListener("input",filterCollection);
+  filter.addEventListener("change",filterCollection);
+  filterCollection();
+}
 
 const dialog = byId("model-dialog");
 const spin = byId("model-spin");
@@ -315,7 +362,7 @@ async function buildViewer() {
   }
 }
 
-if (typeof dialog.showModal === "function") {
+if (typeof dialog?.showModal === "function") {
   for (const button of document.querySelectorAll("[data-open-model]")) {
     button.hidden = false;
     button.addEventListener("click",() => {
@@ -333,4 +380,36 @@ if (typeof dialog.showModal === "function") {
     if (event.matches) setSpin(false);
     spin.hidden = event.matches || !viewer?.hasAttribute("data-ready");
   });
+}
+
+const pageUrl = new URL(window.location.href);
+const themes = new Map([
+  ["mor-mercan","Mor & Mercan"],
+  ["turkuaz-turuncu","Turkuaz & Turuncu"],
+]);
+const preview = pageUrl.searchParams.get("onizleme");
+if (themes.has(preview)) {
+  document.documentElement.dataset.preview = preview;
+  const bar = element("nav",null,"wrap preview-bar");
+  bar.setAttribute("aria-label","Tema önizleme seçenekleri");
+  bar.append(element("p","Tema önizlemesi"));
+  for (const [id,label] of themes) {
+    const choice = element("a",label);
+    const target = new URL(pageUrl);
+    target.searchParams.set("onizleme",id);
+    choice.href = target.href;
+    if (id === preview) choice.setAttribute("aria-current","true");
+    bar.append(choice);
+  }
+  const exit = element("a","Önizlemeyi kapat");
+  const cleanUrl = new URL(pageUrl);
+  cleanUrl.searchParams.delete("onizleme");
+  exit.href = cleanUrl.href;
+  bar.append(exit);
+  document.querySelector(".site-header").prepend(bar);
+  for (const link of document.querySelectorAll("a.brand, .collection-back, .shop-nav a, .hero-copy .solid")) {
+    const target = new URL(link.href);
+    target.searchParams.set("onizleme",preview);
+    link.href = target.href;
+  }
 }
