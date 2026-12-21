@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>e-Defter yevmiye ve büyük defter denetimi · Fiş dengesi, hesap mutabakatı · Dijitabela Araçlar</title>
+<meta name="description" content="e-Defter yevmiye (Y) ve büyük defter (K) XML dosyalarınızı yükleyin: fiş dengesi, başlık toplamları, hesap kodu ve tarih kontrolleri ile yevmiye–büyük defter hesap mutabakatı. Dosyalar cihazınızdan çıkmaz.">
+<link rel="canonical" href="https://dijitabela.com/araclar/edefter-denge/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="e-Defter denge ve mutabakat denetimi · Dijitabela Araçlar">
+<meta property="og:description" content="Yevmiye ve büyük defter XML'lerinde fiş dengesi, şematron kuralları ve hesap bazında mutabakat. Dosyalar cihazınızdan çıkmaz.">
+<meta property="og:url" content="https://dijitabela.com/araclar/edefter-denge/">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../ortak/arac.css">
+<link rel="stylesheet" href="ed.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "e-Defter denge ve mutabakat denetimi", "url": "https://dijitabela.com/araclar/edefter-denge/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "tr", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Dijitabela", "url": "https://dijitabela.com/"}}</script>
+</head>
+<body>
+<header class="ust"><div class="w">
+<nav aria-label="Üst menü"><a href="https://dijitabela.com/">DİJİTABELA</a><a href="../">Tüm araçlar</a></nav>
+<span class="et">Ücretsiz araç · mali müşavir · SMMM · muhasebe</span>
+<h1>e-Defter denge ve mutabakat denetimi</h1>
+<p>Yevmiye defteri (Y) ve büyük defter (K) XML dosyalarınızı yükleyin. Fiş dengesini, başlık toplamlarını, hesap kodlarını ve tarihleri GİB e-Defter şematron kurallarına göre kontrol eder; yevmiye ile büyük defteri hesap bazında karşılaştırır. Her bulgu, dayandığı kuralın satır numarasıyla gelir.</p>
+</div></header>
+<main><div class="w">
+
+<section class="bolum" id="arac" aria-label="e-Defter denetimi">
+<noscript><p class="uyari">Bu araç için JavaScript gerekir.</p></noscript>
+<p class="uyari"><b>Gizlilik:</b> Yüklediğiniz XML dosyaları tarayıcınızda okunur; sunucuya gönderilmez, saklanmaz. Sayfayı kapatınca hepsi silinir.</p>
+
+<div class="ed-adim">
+<div>
+<span class="et">1 · Dosyalar</span>
+<div class="ed-yukle" id="yukle" style="margin-top:10px">
+<p><b>e-Defter XML dosyaları</b><br><small class="kucuk">Yevmiye (…-Y-000000.xml) ve/veya büyük defter (…-K-000000.xml). Birlikte yüklerseniz hesap mutabakatı da yapılır. ZIP açılmaz; XML dosyalarını seçin.</small></p>
+<input id="dosya" type="file" multiple accept=".xml,text/xml,application/xml" aria-label="e-Defter XML dosyaları">
+</div>
+<ul class="ed-liste" id="liste" aria-live="polite"></ul>
+<div class="arac-eylem"><button class="btn iki" type="button" id="b-ornek">ÖRNEK dosyalarla dene</button><button class="btn iki" type="button" id="b-temizle">Temizle</button></div>
+<p class="kucuk">ÖRNEK dosyalar kurgusaldır (1111111111 vergi no, tamamen uydurma bir şirket). Gerçek bir mükellefe ait değildir. Hatalar bilerek konmuştur: bir fişte dengesizlik ve bir hesapta büyük defterde eksik satır.</p>
+</div>
+</div>
+
+<div id="sonuc" hidden aria-live="polite"></div>
+</section>
+
+<section class="bolum">
+<span class="et">Ne kontrol eder</span>
+<h2>Kurallar ve kaynakları</h2>
+<div class="tablo-kay" tabindex="0"><table>
+<thead><tr><th>Kontrol</th><th>Ne denetlenir</th><th>Kaynak (GİB e-Defter Paketi)</th></tr></thead>
+<tbody>
+<tr><td>Fiş dengesi</td><td>Toplam borç = toplam alacak; başlık toplamı = satırların toplamı</td><td>edefter_yevmiye.sch 170–172</td></tr>
+<tr><td>Satır tutarı ve yön</td><td>Tutar 0'dan büyük, en çok 2 ondalık; borç/alacak kodu D/C</td><td>yevmiye.sch 171–172, 192, 209</td></tr>
+<tr><td>Hesap kodu</td><td>Ana hesap 3 ya da 4 karakter; alt hesap ana hesapla başlar</td><td>yevmiye.sch 184, 190</td></tr>
+<tr><td>Tarih</td><td>Kayıt tarihi = fiş tarihi; fiş dönem içinde; yevmiye tarihe göre sıralı</td><td>yevmiye.sch 161, 165, 199</td></tr>
+<tr><td>Belge</td><td>Fatura/çek için belge no ve tarihi; "other" için açıklama</td><td>yevmiye.sch 200–203</td></tr>
+<tr><td>Büyük defter başlığı</td><td>Borç ya da alacak tek taraflı; başlık farkı satır farkına eşit; başlık tek ana hesap</td><td>kebir.sch 173, 176, 177, 179</td></tr>
+<tr><td>Büyük defter sırası</td><td>Ana hesap koduna göre sıralı</td><td>kebir.sch 87</td></tr>
+<tr><td>Kimlik ve dosya adı</td><td>Belge kimliği YEV/KEB ile başlar, 15 karakter; dosya adında vergi no ve dönem</td><td>yevmiye.sch 32, 95–96, 103, 108; kebir.sch 103–104, 111, 116</td></tr>
+<tr><td>Yevmiye ↔ büyük defter</td><td>Her ana hesap için borç ve alacak toplamı iki dosyada aynı olmalı</td><td>e-Defter Uygulama Kılavuzu V1.12 (Ocak 2025), "birebir aynı olmalıdır"</td></tr>
+</tbody></table></div>
+<p class="kucuk"><b>Kapsam dışı (bilinçli):</b> imza, berat ve mali mühür doğrulaması; GİB'e gönderim; envanter defteri; ZIP içindeki dosyalar; büyük defterde alt hesap listesi kuralları (kebir.sch 88–95); satır numarasının sırası (yevmiye.sch 180, kuralın yazımı belirsiz). Bu kontroller için e-Defter yazılımınızın ya da GİB'in kendi doğrulamasını kullanın.</p>
+<p class="kucuk">Kurallar, e-Defter Paketi'ndeki şematron dosyalarından (sch klasörü) alınmıştır. Her bulgu kendi kural numarasını gösterir; kaynağı olmayan bir kural bu araçta yoktur.</p>
+</section>
+
+<section class="bolum">
+<span class="et">Nasıl doğruladık</span>
+<h2>Sonuçlar nereden geliyor</h2>
+<ul class="kucuk">
+<li>GİB'in yayımladığı örnek yevmiye ve büyük defter dosyaları (1234567808 vergi no, Nisan 2018) hatasız geçer; hesap mutabakatı tamamen uyumludur.</li>
+<li>Kurgusal bir ay üzerinde her kuralın kendi hatalı kopyası ayrı ayrı denendi; her kural beklenen satırda ve beklenen kaynak numarasıyla tetiklendi.</li>
+<li>Aynı dosyalar, hiçbir ortak kod kullanmayan bağımsız bir yeniden hesapla karşılaştırıldı: fiş sayısı, toplamlar, kural sayıları ve hesap bazında mutabakat birebir tuttu.</li>
+<li>Bin fişlik (yaklaşık 2.400 satırlık) yevmiye ve büyük defter birlikte işlendi; süre bir saniyenin altında.</li>
+</ul>
+<p class="kucuk">Gerçek bir GİB ya da entegratör dosyasıyla henüz sınanmadı. Gerçek dosyalarda biçim farkı çıkarsa bulgu yerine açık bir "biçim tanınmadı" uyarısı verilir.</p>
+</section>
+
+<section class="bolum">
+<span class="et">Sık sorulanlar</span>
+<h2>Kısa cevaplar</h2>
+<div class="tablo-kay" tabindex="0"><table>
+<thead><tr><th>Soru</th><th>Cevap</th></tr></thead>
+<tbody>
+<tr><td>Bu dosyayı GİB'e gönderebilir miyim?</td><td>Hayır. Bu araç yalnız kontrol eder; berat, imza ve gönderim yapmaz.</td></tr>
+<tr><td>Hata yoksa defter kabul edilir mi?</td><td>Bu araç yalnız yukarıdaki kuralları denetler. GİB'in tüm şematron ve şema kontrollerinin yerine geçmez.</td></tr>
+<tr><td>Yevmiye ve büyük defter ne zaman aynı olmalı?</td><td>Aynı dönem için her ana hesapta borç ve alacak toplamı eşit olmalıdır. Fark çıkarsa tablo hangi hesapta olduğunu gösterir.</td></tr>
+<tr><td>Dosyam bir şirketin gerçek verisi; güvenli mi?</td><td>Dosya bu sayfa dışına çıkmaz. Yine de paylaşılan bilgisayarda işlem bitince sayfayı kapatın.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="cta">
+<span class="et">Defter hazırlığınız çok mu</span>
+<h2>Tüm mükellefleriniz için toplu kontrol</h2>
+<p>Bu araç tek dosya çiftine göre çalışır. Çok sayıda mükellefin defterini ay sonunda toplu kontrol etmek, hata listesini muhasebe programınıza aktarmak ya da GİB'e göndermeden önce düzenli denetim kurmak isterseniz konuşalım.</p>
+<div class="arac-eylem"><a class="btn iki" href="https://wa.me/905019452184?text=e-Defter%20denetim%20aracinizdan%20geliyorum.%20Toplu%20kontrol%20icin%20konusmak%20istiyorum." rel="noopener">WhatsApp ile yazın</a><a class="btn iki" href="https://dijitabela.com/">dijitabela.com</a></div>
+</section>
+<p class="yasal">Bilgi amaçlıdır; resmi işlem, muhasebe kaydı, mali müşavirlik veya hukuki danışmanlık yerine geçmez. Kesin değerlendirme için mali müşavirinize ve e-Defter yazılımınızın kılavuzuna başvurun.</p>
+</div></main>
+<footer class="alt"><div class="w">Dijitabela · Antalya · <a href="https://dijitabela.com/">dijitabela.com</a> · <a href="../gizlilik/">Gizlilik</a> · <a href="../destek/">Destek</a> · <a href="tel:+905019452184">0501 945 21 84</a></div></footer>
+<script src="js/denge.js"></script>
+<script src="js/ornek.js"></script>
+<script src="js/ui.js"></script>
+<script src="/ornek/_dijitabela/filigran.js" defer></script>
+</body>
+</html>
