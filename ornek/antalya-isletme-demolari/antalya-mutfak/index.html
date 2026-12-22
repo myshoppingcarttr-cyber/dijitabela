@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Modelleri inceleyin, ölçünüzü ve projenizi paylaşın. Antalya Mutfak’ın ölçü ve keşiften 3D tasarıma, üretimden montaja uzanan sürecini keşfedin.">
+<meta name="theme-color" content="#f4f0e6">
+<title>Antalya Mutfak · Dijitabela önizleme</title>
+<style>
+    /* ─── tokens ─────────────────────────────────────────────────────────
+       Six variables. Bind them to the active DESIGN.md and stop.
+       Do not introduce raw hex anywhere else in this file. */
+    :root {
+      --bg:      #fafaf7;   /* page background — never #fff */
+      --surface: #ffffff;   /* cards, modals, raised areas */
+      --fg:      #1a1916;   /* primary text — never #000 */
+      --muted:   #6b6964;   /* secondary text, captions */
+      --border:  #e8e5df;   /* hairlines, dividers */
+      --accent:  #c96442;   /* one accent — used at most 2× per screen */
+
+      /* derived — do not change */
+      --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent);
+      --fg-soft:     color-mix(in oklch, var(--fg) 6%, transparent);
+
+      /* type — display = serif (default), body = sans, mono for numerics */
+      --font-display: 'Iowan Old Style', 'Charter', Georgia, 'Times New Roman', serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono:    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+      /* scale — clamp() so it works at 1280, 1440, 1920 without media queries */
+      --fs-h1: clamp(44px, 6vw, 76px);
+      --fs-h2: clamp(32px, 4vw, 48px);
+      --fs-h3: 22px;
+      --fs-lead: 19px;
+      --fs-body: 16px;
+      --fs-meta: 13px;
+
+      /* spacing — 8-point grid */
+      --gap-xs: 8px;
+      --gap-sm: 12px;
+      --gap-md: 20px;
+      --gap-lg: 32px;
+      --gap-xl: 56px;
+      --gap-2xl: 96px;
+      --container: 1120px;
+      --gutter: 32px;
+
+      --radius: 10px;
+      --radius-lg: 16px;
+    }
+
+    /* ─── reset & base ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    p { text-wrap: pretty; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+
+    /* ─── layout primitives ─────────────────────────────────────────── */
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .section {
+      padding-block: clamp(48px, 8vw, var(--gap-2xl));
+    }
+    .section + .section { border-top: 1px solid var(--border); }
+    .stack { display: flex; flex-direction: column; }
+    .stack > * + * { margin-top: var(--gap-md); }
+    .row { display: flex; align-items: center; gap: var(--gap-md); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-lg); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-md); }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap-xl); align-items: start; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap-xl); align-items: start; }
+    @media (max-width: 920px) {
+      .grid-2, .grid-3, .grid-4, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ─── type ──────────────────────────────────────────────────────── */
+    .h1, h1 { font-family: var(--font-display); font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
+    .h2, h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.015em; margin: 0; }
+    .h3, h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; margin: 0; }
+    .lead   { font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); max-width: 60ch; margin: 0; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 var(--gap-md);
+    }
+    .meta { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--muted); }
+    .num  { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* ─── chrome: nav + footer ──────────────────────────────────────── */
+    .topnav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in oklch, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; }
+    .topnav .logo { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+    .topnav nav { display: flex; gap: var(--gap-lg); }
+    .topnav nav a { font-size: 14px; color: var(--muted); }
+    .topnav nav a:hover { color: var(--fg); }
+    .pagefoot { padding-block: var(--gap-xl); color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+    .pagefoot .row-between { flex-wrap: wrap; gap: var(--gap-md); }
+
+    /* ─── buttons ───────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    .btn-primary:hover { background: color-mix(in oklch, var(--accent) 88%, black); }
+    .btn-secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--fg); }
+    .btn-ghost { background: transparent; color: var(--fg); border-color: transparent; padding-inline: 8px; }
+    .btn-ghost:hover { color: var(--accent); }
+    .btn-arrow::after { content: '→'; transition: transform 0.15s ease; }
+    .btn-arrow:hover::after { transform: translateX(2px); }
+
+    /* ─── card / surface ────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .card-flat { background: transparent; border: 0; padding: 0; }
+    .card-rule { background: transparent; border: 0; border-top: 1px solid var(--fg); padding: 24px 0 0; border-radius: 0; }
+
+    /* ─── feature cell (icon + h3 + p) ──────────────────────────────── */
+    .feature .feature-mark {
+      width: 36px; height: 36px;
+      display: grid; place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--accent);
+      margin-bottom: var(--gap-md);
+    }
+    .feature .feature-mark svg { width: 18px; height: 18px; }
+    .feature h3 { margin-bottom: 6px; }
+    .feature p  { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* ─── stat (big number + label) ─────────────────────────────────── */
+    .stat .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 8vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .stat .stat-label { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 24ch; }
+    .stat .stat-unit  { font-size: 0.5em; opacity: 0.7; margin-left: 2px; }
+
+    /* ─── quote / testimonial ───────────────────────────────────────── */
+    .quote {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.6vw, 32px);
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      max-width: 28ch;
+    }
+    .quote-author { color: var(--muted); font-size: 14px; margin-top: var(--gap-md); }
+    .quote-mark   {
+      font-family: var(--font-display);
+      font-size: 140px; line-height: 0.7;
+      color: var(--accent); opacity: 0.18;
+      margin-bottom: -28px;
+    }
+
+    /* ─── pill / badge / tag ────────────────────────────────────────── */
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* ─── form field ────────────────────────────────────────────────── */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--muted); }
+    .input, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--fg);
+      font: inherit;
+      font-size: 15px;
+    }
+    .input:focus, .textarea:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
+
+    /* ─── table (data-style, no chrome) ─────────────────────────────── */
+    .ds-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .ds-table th, .ds-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    .ds-table th { color: var(--muted); font-weight: 500; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ds-table tbody tr:hover { background: var(--fg-soft); }
+    .ds-table .num-col { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+    /* ─── image placeholder (DS-tinted block, never broken <img>) ──── */
+    .ph-img {
+      background:
+        linear-gradient(135deg, var(--accent-soft), var(--fg-soft)),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 16 / 10;
+      display: grid; place-items: center;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .ph-img.square    { aspect-ratio: 1 / 1; }
+    .ph-img.portrait  { aspect-ratio: 3 / 4; }
+    .ph-img.wide      { aspect-ratio: 16 / 9; }
+    .content-img {
+      display: block;
+      max-width: 100%;
+      max-height: min(70vh, 720px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      justify-self: center;
+      border-radius: var(--radius-lg);
+    }
+
+    /* ─── divider ───────────────────────────────────────────────────── */
+    .rule  { border: 0; border-top: 1px solid var(--border); margin: 0; }
+    .rule-strong { border: 0; border-top: 1px solid var(--fg); margin: 0; }
+
+    /* ─── hero variants used by layouts.md ──────────────────────────── */
+    .hero          { padding-block: clamp(80px, 12vw, 160px); }
+    .hero-center   { text-align: center; max-width: 32ch; margin-inline: auto; }
+    .hero h1       { margin-bottom: var(--gap-md); }
+    .hero .lead    { margin-bottom: var(--gap-lg); }
+    .hero-cta      { display: inline-flex; gap: var(--gap-sm); flex-wrap: wrap; }
+    .hero-center .hero-cta { justify-content: center; }
+    .hero-split    { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-2xl); align-items: center; }
+    @media (max-width: 920px) { .hero-split { grid-template-columns: 1fr; } }
+
+    /* ─── log row (newsletter, blog list, changelog) ────────────────── */
+    .log-row { display: grid; grid-template-columns: 120px 1fr 100px; gap: var(--gap-lg); padding: 22px 0; border-top: 1px solid var(--border); align-items: baseline; }
+    .log-row .meta { color: var(--muted); }
+    .log-row h3 { font-size: 19px; }
+    .log-row .pull { text-align: right; }
+
+:root { --bg:#f4f0e6;--fg:#292620;--accent:#735437; }
+:root { --container: 1240px; --gutter: clamp(20px, 4vw, 54px); --radius: 5px; --radius-lg: 7px; --fs-h1: clamp(43px, 5.6vw, 88px); }
+[hidden] { display: none !important; }
+body { padding-bottom: 12px; }
+section { scroll-margin-top: 96px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -100px; z-index: 20; padding: 8px; background: var(--surface); }
+.skip:focus { top: 1rem; }
+.topnav .logo { color: var(--fg); white-space: nowrap; }
+.topnav nav { gap: clamp(14px, 3vw, 36px); }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.hero { padding-block: clamp(32px, 6vw, 80px); }
+.hero-split { gap: clamp(24px, 5vw, 80px); grid-template-columns: 1fr 1.12fr; }
+.hero-image { position: relative; margin: 0; }
+.hero-image img { width: 100%; height: auto; max-height: 560px; object-fit: contain; background: var(--fg-soft); }
+figure figcaption { padding-block: 9px; color: var(--muted); font-size: .78rem; }
+figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.visit-bar { background: var(--fg); color: var(--bg); font-size: 14px; padding-block: 13px; }
+.visit-bar a { white-space: nowrap; }
+.section { padding-block: clamp(43px, 7vw, 95px); }
+.service-grid { gap: 0; border-top: 1px solid var(--border); }
+.service { border: 0; border-radius: 0; border-bottom: 1px solid var(--border); padding: 25px 22px 25px 0; }
+.service .meta { margin-bottom: 6px; color: var(--accent); }
+.service h3 { margin-bottom: 8px; }
+.service p { min-height: 0; }
+.service button { margin-top: 14px; }
+.chips,.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chips { margin-block: 18px; }
+.chip,.text-button { color: var(--fg); background: transparent; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); }
+.chip[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+.text-button { color: var(--accent); border: 0; padding-inline: 0; text-align: left; }
+.text-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gallery-section { background: var(--fg-soft); }
+.gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 22px; align-items: start; }
+.gallery figure { margin: 0; }
+.photo { width: 100%; border: 0; padding: 0; background: transparent; }
+.photo img { width: 100%; height: auto; max-height: 410px; object-fit: contain; }
+.photo:hover { filter: brightness(.94); }
+.surface { padding: clamp(18px,4vw,38px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.field { font-size: 14px; min-width: 0; }
+.demo-note { color: var(--muted); font-size: .88rem; }
+details { border-top: 1px solid var(--border); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--fg-soft); padding: 14px; border-radius: var(--radius); }
+.contact { align-content: start; }
+.contact-email { overflow-wrap: anywhere; }
+dialog { width: min(770px,calc(100% - 24px)); max-height: 86vh; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(18px,4vw,38px); }
+dialog::backdrop { background: rgb(16 20 20 / .68); }
+dialog h2 { padding-right: 32px; }
+.close { float: right; border: 1px solid var(--border); border-radius: 50%; width: 35px; height: 35px; background: var(--surface); color: var(--fg); font-size: 21px; line-height: 1; }
+#lightbox img { max-height: 72vh; width: auto; margin: 0 auto; }
+.metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+.metric,.record { background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: var(--radius); min-width: 0; }
+.metric strong { display: block; color: var(--accent); font-size: 1.45em; }
+.metric span { font-size: .77rem; }
+.record .row-between { gap: 10px; flex-wrap: wrap; }
+.record h3 { overflow-wrap: anywhere; }
+.record select { width: auto; max-width: 100%; }
+.record p { margin-block: 8px; overflow-wrap: anywhere; }
+.qr img { border: 1px solid var(--border); }
+body.auto { --surface:#19211f; --border:#354441; --muted:#b9c7c0; --font-display:'Arial Narrow','Segoe UI',sans-serif; }
+.auto .visit-bar { background: var(--surface); color: var(--fg); }
+.auto h1 { font-weight: 800; letter-spacing: -.064em; }
+.auto .btn-primary,.auto .chip[aria-pressed=true],.auto .text-button { color: var(--accent); background-color: transparent; }
+.auto .btn-primary:hover { background-color: var(--fg-soft); }
+body.interior { --surface:#fffaf1; --border:#d6cec0; }
+.interior .hero-split { grid-template-columns: minmax(0,1.65fr) minmax(260px,1fr); }
+.interior .hero-copy { grid-area: 1 / 2; }
+.interior .hero-image { grid-area: 1 / 1; }
+.interior .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
+.clay .hero-split { grid-template-columns: 1fr 1fr; }
+.clay .hero-image img { max-height: 520px; object-fit: contain; }
+@media(max-width: 920px) {
+ .hero-split, .interior .hero-split, .clay .hero-split { grid-template-columns: 1fr; }
+ .interior .hero-image,.interior .hero-copy { grid-area: auto; }
+ .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 620px) {
+ .topnav-inner { flex-wrap: wrap; gap: 8px; }
+ .topnav nav { order: 3; width: 100%; justify-content: space-between; font-size: 13px; }
+ .topnav .logo { font-size: 15px; max-width: 55%; white-space: normal; }
+ .nav-cta { font-size: 12px; padding: 7px 9px; }
+ .hero-image img { max-height: 390px; }
+ .visit-bar .row-between,.pagefoot .row-between { flex-wrap: wrap; gap: 7px; }
+ .form-grid { grid-template-columns: 1fr; }
+ .gallery { gap: 12px; }
+}
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+.preview-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding-block:4px;font-size:12px;border-bottom:1px solid var(--border)}.preview-label a{text-decoration:underline;text-underline-offset:3px}</style>
+</head>
+<body class="interior">
+<a class="skip" href="#content">İçeriğe geç</a>
+<header class="topnav" data-od-id="topnav"><div class="container preview-label"><span>İşletmeye özel Dijitabela demosu</span><a href="../">Tüm prototipler ↗</a></div><div class="container topnav-inner">
+<a href="#content" class="logo">Antalya Mutfak</a>
+<nav aria-label="Ana menü"><a href="#hizmet">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav>
+<a class="btn btn-primary nav-cta" href="#talep">Keşif talebi hazırla</a></div></header>
+<main id="content">
+<section class="hero" data-od-id="hero"><div class="container hero-split">
+<div class="hero-copy"><p class="eyebrow">Güzeloba · Muratpaşa / Antalya</p><h1>Mekânınıza göre tasarlanan mutfaklar.</h1>
+<p class="lead">Modelleri inceleyin, ölçünüzü ve projenizi paylaşın. Antalya Mutfak’ın ölçü ve keşiften 3D tasarıma, üretimden montaja uzanan sürecini keşfedin.</p><div class="hero-cta"><a class="btn btn-primary" href="#talep">Keşif talebi hazırla <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#galeri">Galeriyi keşfet</a></div></div>
+<figure class="hero-image"><img class="content-img" src="img/perla.webp" alt="Perla mutfak dolabı modeli" width="960" height="640" fetchpriority="high"><figcaption>Perla mutfak dolabı modeli</figcaption></figure>
+</div></section>
+<div class="visit-bar"><div class="container row-between"><span>Güzeloba Mahallesi, Rauf Denktaş Caddesi, EGDA Plaza No:56/102, Muratpaşa/Antalya</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Antalya%20Mutfak%20Dekorasyon%20EGDA%20Plaza%20G%C3%BCzeloba" target="_blank" rel="noopener">Haritada aç ↗</a></div></div>
+<section class="section" id="hizmet" data-od-id="hizmet"><div class="container">
+<h2>Hizmetler</h2><div class="chips" aria-label="Hizmet filtreleri"><button type="button" class="chip" aria-pressed="true" data-filter="Tümü">Tümü</button><button type="button" class="chip" aria-pressed="false" data-filter="Mutfak">Mutfak</button><button type="button" class="chip" aria-pressed="false" data-filter="Banyo">Banyo</button><button type="button" class="chip" aria-pressed="false" data-filter="Yaşam alanı">Yaşam alanı</button></div>
+<div class="grid-3 service-grid"><article class="feature service" data-category="Mutfak">
+    <p class="meta">Mutfak</p><h3>Mutfak dolapları</h3><p>Perla, Yucca ve Etna modelleriyle ölçüye göre mutfak dolabı projesi.</p>
+    <button type="button" class="text-button" data-choice="Mutfak dolapları">Talebe ekle <span aria-hidden="true">↗</span></button></article><article class="feature service" data-category="Banyo">
+    <p class="meta">Banyo</p><h3>Banyo dolapları</h3><p>Banyonuzun ölçülerine göre dolap ve depolama ihtiyacınızı paylaşın.</p>
+    <button type="button" class="text-button" data-choice="Banyo dolapları">Talebe ekle <span aria-hidden="true">↗</span></button></article><article class="feature service" data-category="Yaşam alanı">
+    <p class="meta">Yaşam alanı</p><h3>Portmanto ve vestiyer</h3><p>Antre yerleşimi ve depolama için ölçüye dayalı proje başlangıcı.</p>
+    <button type="button" class="text-button" data-choice="Portmanto ve vestiyer">Talebe ekle <span aria-hidden="true">↗</span></button></article></div></div></section>
+<section class="section gallery-section" id="galeri" data-od-id="galeri"><div class="container">
+<h2>Galeri</h2><div class="gallery"><figure><button class="photo" type="button" aria-label="Yucca mutfak dolabı modeli görselini büyüt">
+        <img class="content-img" src="img/yucca.webp" alt="Yucca mutfak dolabı modeli" width="960" height="640" loading="lazy"></button><button type="button" class="text-button" data-model="Yucca">Yucca için keşif iste ↗</button><figcaption>Yucca mutfak dolabı modeli · <a href="https://www.bymobel.com/site/sized/107933/2024/11/yucca-mutfak-dolap-imalati-antalya-muratpasa-jpg-1731469421-1200x9000.webp" target="_blank" rel="noopener">Görsel kaynağı ↗</a></figcaption></figure><figure><button class="photo" type="button" aria-label="Etna mutfak dolabı modeli görselini büyüt">
+        <img class="content-img" src="img/etna.webp" alt="Etna mutfak dolabı modeli" width="1450" height="800" loading="lazy"></button><button type="button" class="text-button" data-model="Etna">Etna için keşif iste ↗</button><figcaption>Etna mutfak dolabı modeli · <a href="https://www.antalyamutfak.com.tr/wp-content/uploads/2022/12/Etna-1.jpg" target="_blank" rel="noopener">Görsel kaynağı ↗</a></figcaption></figure><figure><button class="photo" type="button" aria-label="Perla mutfak dolabı modeli görselini büyüt">
+        <img class="content-img" src="img/perla.webp" alt="Perla mutfak dolabı modeli" width="960" height="640" loading="lazy"></button><button type="button" class="text-button" data-model="Perla">Perla için keşif iste ↗</button><figcaption>Perla mutfak dolabı modeli · <a href="https://www.bymobel.com/site/sized/107933/2024/11/perla-mutfak-dolabi-imalati-antalya-muratpasa-jpg-1731469135-1200x9000.webp" target="_blank" rel="noopener">Görsel kaynağı ↗</a></figcaption></figure></div></div></section>
+<section class="section" id="talep" data-od-id="talep"><div class="container grid-1-2">
+<div class="stack"><h2>Keşif talebi hazırla</h2><p class="lead">İhtiyacınızı ve zaman tercihinizi tek mesajda paylaşın.</p>
+<p class="demo-note">Dijitabela önizlemesi. Örnek bilgilerle deneyin. Tarih ve saat bir tercih olarak kaydedilir.</p></div>
+<div class="surface">
+<form id="lead-form" class="stack">
+<div aria-live="polite" id="step-label" class="meta">Adım 1 / 2 · İhtiyaç</div>
+<div id="step-1" class="form-grid">
+<label class="field">Hizmet<select name="service" class="input" required><option value="">Seçin</option><option value="Mutfak dolapları">Mutfak dolapları</option><option value="Banyo dolapları">Banyo dolapları</option><option value="Portmanto ve vestiyer">Portmanto ve vestiyer</option></select></label>
+<label class="field">Proje türü<select name="kind" class="input" required><option value="">Seçin</option><option value="Ev yenileme">Ev yenileme</option><option value="Yeni konut">Yeni konut</option><option value="Kurumsal / toplu proje">Kurumsal / toplu proje</option></select></label>
+<label class="field">Yaklaşık ölçü veya mekân sayısı<input name="unit" class="input" pattern=".*\S.*" required maxlength="90"></label>
+<label class="field">Projenin bulunduğu mahalle<input name="detail" class="input" maxlength="100"></label><label class="field">Mutfak modeli<select name="model" class="input"><option value="">Karar vermedim</option><option value="Perla">Perla</option><option value="Yucca">Yucca</option><option value="Etna">Etna</option></select></label>
+</div>
+<div id="step-2" class="form-grid" hidden>
+<label class="field">Ad veya firma<input class="input" name="customer" pattern=".*\S.*" required maxlength="75" autocomplete="off" disabled></label>
+<label class="field">Tercih edilen gün<input class="input" name="date" type="date" required disabled></label>
+<label class="field">Tercih edilen saat<select class="input" name="time" required disabled><option value="">Seçin</option><option>09.00–12.00</option><option>12.00–15.00</option><option>15.00–18.00</option></select></label>
+<label class="field">Talep notu<input class="input" name="notes" maxlength="180" disabled></label>
+</div>
+<div class="actions"><button class="btn btn-secondary" id="back" type="button" hidden>Geri</button><button class="btn btn-primary" id="next" type="submit">Devam et ↗</button></div>
+</form>
+<div id="confirmation" class="stack" hidden aria-live="polite">
+<h3>Talep özeti</h3><pre id="request-summary"></pre><p class="demo-note">Demo CRM kaydı bu tarayıcıda oluşturuldu. Mesajı açmak isterseniz iletişim uygulamanızda bir taslak hazırlanır.</p>
+<div class="actions"><a id="send-wa" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp taslağını aç</a><a id="send-email" class="btn btn-secondary">E-posta taslağını aç</a><button id="new-request" type="button" class="text-button">Yeni talep</button></div>
+</div></div></div></section>
+<section class="section" id="iletisim" data-od-id="iletisim"><div class="container grid-2">
+<div class="stack"><h2>Sık sorulanlar</h2><details><summary>Keşif isteği için çizim gerekiyor mu?</summary><p>İlk talepte yaklaşık ölçü ve ihtiyaç yeterli. Net ölçü ve teknik detaylar keşifte görüşülür.</p></details><details><summary>Tasarım ve üretim nasıl ilerliyor?</summary><p>İşletme süreci ölçü ve keşif, 3D tasarım, imalat, ardından nakliye ve montaj olarak tanımlıyor.</p></details><details><summary>Modeli sonra değiştirebilir miyim?</summary><p>İlk talep bir model tercihi içerebilir. Malzeme ve tasarım kararları teklif aşamasında netleştirilir.</p></details></div>
+<div class="surface contact stack"><h2>Ziyaret edin</h2><p>Güzeloba Mahallesi, Rauf Denktaş Caddesi, EGDA Plaza No:56/102, Muratpaşa/Antalya</p>
+<div class="actions"><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Antalya%20Mutfak%20Dekorasyon%20EGDA%20Plaza%20G%C3%BCzeloba" target="_blank" rel="noopener">Haritada aç</a><a class="btn btn-secondary" href="tel:+905455451210">Ara</a></div>
+<a class="contact-email" href="mailto:info@antalyamutfak.com.tr">info@antalyamutfak.com.tr</a>
+<a href="https://www.antalyamutfak.com.tr/" target="_blank" rel="noopener">Mevcut işletme sitesi ↗</a></div>
+</div></section>
+</main>
+<footer class="pagefoot" data-od-id="footer"><div class="container row-between">
+<p>İşletmeye özel önizleme · Dijitabela</p><div class="actions"><button type="button" class="text-button" data-open="assistant">Yardım asistanı</button><button type="button" class="text-button" data-open="panel">İşletme paneli ↗</button></div>
+</div></footer>
+<dialog id="lightbox" aria-label="Galeri görseli"><form method="dialog"><button class="close" aria-label="Kapat">×</button></form><img alt=""></dialog>
+<dialog id="assistant" aria-labelledby="assistant-title"><form method="dialog"><button class="close" aria-label="Kapat">×</button></form><div class="stack">
+<h2 id="assistant-title">Yardım asistanı</h2><p class="demo-note">Önizleme. Örnek sorulardan birini seçin.</p>
+<div class="chips"><button type="button" class="chip" data-question="0">Keşif isteği için çizim gerekiyor mu?</button><button type="button" class="chip" data-question="1">Tasarım ve üretim nasıl ilerliyor?</button><button type="button" class="chip" data-question="2">Modeli sonra değiştirebilir miyim?</button></div><p id="reply" aria-live="polite">Size nasıl yardımcı olabilirim?</p><a class="btn btn-primary" href="#talep" data-close>Keşif talebi hazırla</a></div></dialog>
+<dialog id="panel" aria-labelledby="panel-title"><form method="dialog"><button class="close" aria-label="Kapat">×</button></form><div class="stack">
+<h2 id="panel-title">İşletme paneli</h2><p class="demo-note">Bu tarayıcıdaki örnek talepler ve etkinlikler. Takvim dosyası bir iç takip hatırlatmasıdır.</p>
+<div id="metrics" class="metrics"></div>
+<div class="actions"><label class="field">Duruma göre filtre<select class="input" id="status-filter"><option value="">Tüm talepler</option><option value="Yeni proje talebi">Yeni proje talebi</option><option value="Keşif ve ölçü planı">Keşif ve ölçü planı</option><option value="Tasarım ve teklif">Tasarım ve teklif</option></select></label><button class="btn btn-secondary" type="button" id="download">CSV indir</button><button class="btn btn-secondary" id="show-qr" type="button">Google profil QR</button></div>
+<div id="qr" class="qr" hidden><img src="img/profil-qr.png" width="176" height="176" alt="Google Haritalar işletme araması QR kodu"><p>QR, Haritalar’daki işletme aramasını açar.</p></div>
+<div id="leads" class="stack"></div></div></dialog>
+<script id="settings" type="application/json">{"name": "Antalya Mutfak", "email": "info@antalyamutfak.com.tr", "phone": "905455451210", "workflow": ["Yeni proje talebi", "Keşif ve ölçü planı", "Tasarım ve teklif"], "questions": [["Keşif isteği için çizim gerekiyor mu?", "İlk talepte yaklaşık ölçü ve ihtiyaç yeterli. Net ölçü ve teknik detaylar keşifte görüşülür."], ["Tasarım ve üretim nasıl ilerliyor?", "İşletme süreci ölçü ve keşif, 3D tasarım, imalat, ardından nakliye ve montaj olarak tanımlıyor."], ["Modeli sonra değiştirebilir miyim?", "İlk talep bir model tercihi içerebilir. Malzeme ve tasarım kararları teklif aşamasında netleştirilir."]], "unitLabel": "Yaklaşık ölçü veya mekân sayısı", "detailLabel": "Projenin bulunduğu mahalle", "slug": "antalya-mutfak"}</script>
+<script>(() => {
+  "use strict";
+  const brand = JSON.parse(document.querySelector("#settings").textContent);
+  const $ = (selector) => document.querySelector(selector);
+  const key = "dijitabela-antalya-demo-" + brand.slug;
+  const emptyState = { leads: [], events: { visit: 0, draft: 0, contact: 0 } };
+  let state = emptyState;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if (saved && Array.isArray(saved.leads) && saved.events) state = saved;
+  } catch {}
+  function persist() {
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+  }
+  function recordEvent(type) {
+    state.events[type] += 1;
+    persist();
+  }
+  recordEvent("visit");
+
+  const form = $("#lead-form");
+  const fields = [...$("#step-2").querySelectorAll("input,select")];
+  const now = new Date();
+  const dateToday = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part, index) => index ? String(part).padStart(2,"0") : part).join("-");
+  form.elements.date.min = dateToday;
+  let currentStep = 1;
+  function switchStep(number) {
+    currentStep = number;
+    $("#step-1").hidden = number !== 1;
+    $("#step-2").hidden = number !== 2;
+    for (const field of fields) field.disabled = number !== 2;
+    $("#back").hidden = number === 1;
+    $("#step-label").textContent = number === 1 ? "Adım 1 / 2 · İhtiyaç" : "Adım 2 / 2 · Zaman tercihi";
+    $("#next").textContent = number === 1 ? "Devam et ↗" : "Talebi önizle";
+  }
+  $("#back").addEventListener("click", () => {
+    switchStep(1);
+    form.elements.service.focus();
+  });
+  function formatDate(value) {
+    return value.split("-").reverse().join(".");
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (currentStep === 1) {
+      switchStep(2);
+      form.elements.customer.focus();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form));
+    const request = { ...data, status: brand.workflow[0], followup: "", id: Date.now(), channel: "Web demosu" };
+    state.leads.unshift(request);
+    recordEvent("draft");
+    const summary = [
+      "Merhaba, " + brand.name + " için bir talebim var.",
+      "Ad veya firma: " + data.customer,
+      "Hizmet: " + data.service + " / " + data.kind,
+      brand.unitLabel + ": " + data.unit,
+      data.model && "Model: " + data.model,
+      data.detail && brand.detailLabel + ": " + data.detail,
+      "Zaman tercihi: " + formatDate(data.date) + " · " + data.time,
+      data.notes && "Not: " + data.notes
+    ].filter(Boolean).join("\n");
+    $("#request-summary").textContent = summary;
+    $("#send-wa").href = "https://wa.me/" + brand.phone + "?text=" + encodeURIComponent(summary);
+    $("#send-email").href = "mailto:" + brand.email + "?subject=" + encodeURIComponent("Talep · " + data.service) + "&body=" + encodeURIComponent(summary);
+    form.hidden = true;
+    $("#confirmation").hidden = false;
+    $("#send-wa").focus();
+  });
+  function resetForm() {
+    form.reset();
+    switchStep(1);
+    form.hidden = false;
+    $("#confirmation").hidden = true;
+  }
+  $("#new-request").addEventListener("click", () => {
+    resetForm();
+    form.elements.service.focus();
+  });
+  for (const link of document.querySelectorAll("#send-wa,#send-email,a[href^='tel:']")) {
+    link.addEventListener("click", () => recordEvent("contact"));
+  }
+  for (const button of document.querySelectorAll("[data-choice]")) {
+    button.addEventListener("click", () => {
+      resetForm();
+      form.elements.service.value = button.dataset.choice;
+      $("#talep").scrollIntoView();
+      form.elements.kind.focus({ preventScroll: true });
+    });
+  }
+  for (const button of document.querySelectorAll("[data-model]")) {
+    button.addEventListener("click", () => {
+      resetForm();
+      form.elements.service.selectedIndex = 1;
+      form.elements.model.value = button.dataset.model;
+      $("#talep").scrollIntoView();
+      form.elements.kind.focus({ preventScroll: true });
+    });
+  }
+  const filters = [...document.querySelectorAll("[data-filter]")];
+  for (const button of filters) {
+    button.addEventListener("click", () => {
+      for (const item of filters) item.setAttribute("aria-pressed", String(item === button));
+      for (const card of document.querySelectorAll(".service")) {
+        card.hidden = button.dataset.filter !== "Tümü" && button.dataset.filter !== card.dataset.category;
+      }
+    });
+  }
+  for (const photo of document.querySelectorAll(".photo")) {
+    photo.addEventListener("click", () => {
+      const img = photo.querySelector("img");
+      const full = $("#lightbox img");
+      full.src = img.src;
+      full.alt = img.alt;
+      $("#lightbox").showModal();
+    });
+  }
+  for (const button of document.querySelectorAll("[data-open]")) {
+    button.addEventListener("click", () => {
+      if (button.dataset.open === "panel") renderPanel();
+      document.getElementById(button.dataset.open).showModal();
+    });
+  }
+  for (const button of document.querySelectorAll("[data-question]")) {
+    button.addEventListener("click", () => {
+      $("#reply").textContent = brand.questions[Number(button.dataset.question)][1];
+    });
+  }
+  $("[data-close]").addEventListener("click", () => $("#assistant").close());
+
+  function el(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value !== null) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+  const statusFilter = $("#status-filter");
+  function renderPanel() {
+    const metrics = $("#metrics");
+    metrics.replaceChildren();
+    const summary = [
+      [state.events.visit, "Sayfa açılışı"],
+      [state.events.draft, "Örnek talep"],
+      [state.events.contact, "İletişim tıklaması"]
+    ];
+    for (const [count, label] of summary) {
+      const metric = el("div", null, "metric");
+      metric.append(el("strong", count),el("span", label));
+      metrics.append(metric);
+    }
+    const list = $("#leads");
+    const rows = state.leads.filter((lead) => !statusFilter.value || lead.status === statusFilter.value);
+    list.replaceChildren();
+    if (!rows.length) list.append(el("p","Bu görünümde kayıt bulunmuyor. Demoyu denemek için bir örnek talep oluşturun."));
+    for (const lead of rows) {
+      const card = el("article", null, "record");
+      const header = el("div",null,"row-between");
+      const status = el("select",null,"input");
+      status.setAttribute("aria-label", lead.customer + " için talep durumu");
+      for (const value of brand.workflow) status.append(new Option(value,value));
+      status.value = lead.status;
+      status.addEventListener("change", () => {
+        lead.status = status.value;
+        persist();
+        if (statusFilter.value) renderPanel();
+      });
+      header.append(el("h3",lead.customer),status);
+      const note = el("label", "Takip notu", "field");
+      const input = el("input",null,"input");
+      input.value = lead.followup;
+      input.maxLength = 180;
+      input.addEventListener("input", () => {
+        lead.followup = input.value;
+        persist();
+      });
+      note.append(input);
+      const reminder = el("button","Takip hatırlatmasını indir","text-button");
+      reminder.type = "button";
+      reminder.addEventListener("click", () => downloadReminder(lead));
+      card.append(header,el("p",[lead.service,lead.kind,lead.unit,lead.model,lead.detail].filter(Boolean).join(" · ")),
+        el("p",[formatDate(lead.date),lead.time,lead.channel,lead.notes].filter(Boolean).join(" · ")),note,reminder);
+      list.append(card);
+    }
+  }
+  function saveFile(contents, mime, filename) {
+    const url = URL.createObjectURL(new Blob([contents],{type:mime}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+  function downloadReminder(lead) {
+    const day = lead.date.replaceAll("-", "");
+    const next = new Date(lead.date + "T00:00:00Z");
+    next.setUTCDate(next.getUTCDate() + 1);
+    const nextDay = next.toISOString().slice(0,10).replaceAll("-", "");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const contents = [
+      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dijitabela//Demo CRM//TR","BEGIN:VEVENT",
+      "UID:" + lead.id + "-" + brand.slug + "@dijitabela.com",
+      "DTSTAMP:" + stamp,"DTSTART;VALUE=DATE:" + day,"DTEND;VALUE=DATE:" + nextDay,
+      "SUMMARY:Demo talebi takibi","DESCRIPTION:İşletme panelindeki örnek talebi kontrol edin.",
+      "END:VEVENT","END:VCALENDAR",""
+    ].join("\r\n");
+    saveFile(contents,"text/calendar;charset=utf-8",brand.slug + "-takip.ics");
+  }
+  statusFilter.addEventListener("change", renderPanel);
+  $("#show-qr").addEventListener("click", () => { $("#qr").hidden = !$("#qr").hidden; });
+  $("#download").addEventListener("click", () => {
+    const headers = ["Ad","Hizmet","Tür","İhtiyaç","Model","Detay","Gün","Saat","Kanal","Durum","Müşteri notu","Takip notu"];
+    const rows = state.leads.map((l) => [l.customer,l.service,l.kind,l.unit,l.model,l.detail,l.date,l.time,l.channel,l.status,l.notes,l.followup]);
+    const quoteCell = (value) => {
+      const string = String(value ?? "");
+      const safe = /^[\s]*[=+@-]|^[\t\r\n]/.test(string) ? "'" + string : string;
+      return '"' + safe.replaceAll('"','""') + '"';
+    };
+    const csv = [headers, ...rows].map((row) => row.map(quoteCell).join(";")).join("\r\n");
+    saveFile("\ufeff" + csv,"text/csv;charset=utf-8",brand.slug + "-demo-talepler.csv");
+  });
+})();
+</script>
+</body></html>
