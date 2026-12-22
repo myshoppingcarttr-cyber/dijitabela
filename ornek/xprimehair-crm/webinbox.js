@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const XP = window.XP, S = XP.S, IN = 'xp-web-inbox';
-  const SITE = { '4-klinik': 'Klinik sitesi', '5-3d': '3D planlayıcı sitesi' };
+  const SITE = { '4-klinik': 'Klinik sitesi', '5-3d': '3D planlayıcı sitesi', '6-premium': 'Premium site' };
   const CC = [['+49', 'DE', 'Almanya', 'DE', 'EUR'], ['+44', 'GB', 'İngiltere', 'EN', 'GBP'], ['+966', 'SA', 'S. Arabistan', 'AR', 'USD'], ['+971', 'AE', 'BAE', 'AR', 'USD'], ['+31', 'NL', 'Hollanda', 'EN', 'EUR'], ['+33', 'FR', 'Fransa', 'EN', 'EUR'], ['+1', 'US', 'ABD', 'EN', 'USD']];
   const nextId = () => 'L' + (Math.max(4000, ...S.leads.map(l => +String(l.id).slice(1) || 0)) + 1);
   function take() {
