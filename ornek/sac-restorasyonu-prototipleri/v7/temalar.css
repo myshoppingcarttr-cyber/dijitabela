@@ -272,3 +272,9 @@ html[data-theme=ziyaret] .blog-cover-story strong{align-self:start;font-size:cla
 @media(max-width:680px){
  html[data-theme=cizgi] .blog-cover,html[data-theme=ziyaret] .blog-cover,html[data-theme=cizgi] .blog-list{grid-template-columns:1fr}
 }
+
+.sub-copy,.blog-cover>div,.home-services>div:first-child{min-width:0}
+@media(max-width:680px){
+ html[data-theme] .sub-grid,.blog-cover{grid-template-columns:minmax(0,1fr)}
+ html[data-theme] .subhero h1,html[data-theme] body[data-page^=blog-] .subhero h1{font-size:clamp(36px,9vw,64px);overflow-wrap:anywhere}
+}
