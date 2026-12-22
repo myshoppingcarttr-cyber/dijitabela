@@ -1,0 +1,26 @@
+@import url("yaziyuzleri.css");
+:root{--sans:Manrope,Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--tech:"Space Grotesk",Arial,sans-serif;--ink:#252b2a;--paper:#fcfaf6;--edge:clamp(22px,5vw,78px);--line:#d9dbd2}
+*,::before,::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.04;text-wrap:balance}
+p{max-width:67ch;text-wrap:pretty}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.media{overflow:hidden}
+.media img{height:100%;width:100%;object-fit:cover}
+[hidden]{display:none!important}
+.skip{position:absolute;z-index:20;top:-70px;left:12px;padding:12px;color:#111;background:white}
+.skip:focus{top:12px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;position:relative;padding:17px 34px 17px 0;list-style:none;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 12px 16px 0}
+@media(prefers-reduced-motion:reduce){*,::before,::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
