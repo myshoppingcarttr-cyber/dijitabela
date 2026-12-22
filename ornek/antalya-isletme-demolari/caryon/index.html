@@ -381,21 +381,34 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
  .gallery { gap: 12px; }
 }
 @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+
+.value-section { background: var(--fg-soft); }
+.deger-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.deger-form .actions { grid-column: 1 / -1; }
+.deger-result { border-inline-start: 3px solid var(--accent); background: var(--fg-soft); padding: 13px 16px; overflow-wrap: anywhere; }
+#sector-tool .deger-result { margin-top: 16px; }
+#sector-tool figure { margin-inline: 0; }
+#sector-tool .actions { margin-top: 12px; }
+.owner-section .lead { font-size: 17px; }
+@media(max-width:620px) { .deger-form { grid-template-columns: minmax(0,1fr); } }
 .preview-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding-block:4px;font-size:12px;border-bottom:1px solid var(--border)}.preview-label a{text-decoration:underline;text-underline-offset:3px}</style>
 </head>
 <body class="auto">
 <a class="skip" href="#content">İçeriğe geç</a>
 <header class="topnav" data-od-id="topnav"><div class="container preview-label"><span>İşletmeye özel Dijitabela demosu</span><a href="../">Tüm prototipler ↗</a></div><div class="container topnav-inner">
 <a href="#content" class="logo">Caryon Auto Care</a>
-<nav aria-label="Ana menü"><a href="#hizmet">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav>
+<nav aria-label="Ana menü"><a href="#planla">Planla</a><a href="#hizmet">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav>
 <a class="btn btn-primary nav-cta" href="#talep">Bakım talebi hazırla</a></div></header>
 <main id="content">
 <section class="hero" data-od-id="hero"><div class="container hero-split">
 <div class="hero-copy"><p class="eyebrow">Fener · Muratpaşa / Antalya</p><h1>Aracınıza uygun bakım, tek talepte.</h1>
-<p class="lead">Detay temizliği, boya koruma ve filo bakımı. Aracınızı ve ihtiyacınızı seçin, garaja ulaşmadan önce talebiniz hazır olsun.</p><div class="hero-cta"><a class="btn btn-primary" href="#talep">Bakım talebi hazırla <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#galeri">Galeriyi keşfet</a></div></div>
+<p class="lead">Detay temizliği, boya koruma ve filo bakımı. Aracınızı ve ihtiyacınızı seçin, garaja ulaşmadan önce talebiniz hazır olsun.</p><div class="hero-cta"><a class="btn btn-primary" href="#planla">Bakım kapsamını seç <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#talep">Bakım talebi hazırla</a></div></div>
 <figure class="hero-image"><img class="content-img" src="img/polisaj.webp" alt="Makineyle polisaj · Caryon hizmet sayfası" width="1450" height="968" fetchpriority="high"><figcaption>Makineyle polisaj · Caryon hizmet sayfası</figcaption></figure>
 </div></section>
 <div class="visit-bar"><div class="container row-between"><span>Fener Mahallesi, Fener Caddesi, Beyazdünya İş Merkezi D:15/4, Muratpaşa/Antalya</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Caryon%20Auto%20Care%20Beyazd%C3%BCnya%20%C4%B0%C5%9F%20Merkezi%20Fener%20Antalya" target="_blank" rel="noopener">Haritada aç ↗</a></div></div>
+<section class="section value-section" id="planla" data-od-id="planla"><div class="container grid-1-2">
+<div class="stack"><h2>Aracınız için doğru talebi hazırlayın</h2><p class="lead">Araç türünüzü ve bakım hedefinizi seçin. İhtiyacınıza göre bir öneri ve garaja iletebileceğiniz ön bilgi hazırlayın.</p></div>
+<div id="sector-tool" class="surface"></div></div></section>
 <section class="section" id="hizmet" data-od-id="hizmet"><div class="container">
 <h2>Hizmetler</h2><div class="chips" aria-label="Hizmet filtreleri"><button type="button" class="chip" aria-pressed="true" data-filter="Tümü">Tümü</button><button type="button" class="chip" aria-pressed="false" data-filter="Temizlik">Temizlik</button><button type="button" class="chip" aria-pressed="false" data-filter="Boya koruma">Boya koruma</button><button type="button" class="chip" aria-pressed="false" data-filter="Kurumsal">Kurumsal</button></div>
 <div class="grid-3 service-grid"><article class="feature service" data-category="Temizlik">
@@ -441,6 +454,17 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
 <a class="contact-email" href="mailto:info@caryonautocare.com">info@caryonautocare.com</a>
 <a href="https://caryonautocare.com/" target="_blank" rel="noopener">Mevcut işletme sitesi ↗</a></div>
 </div></section>
+<section class="section owner-section" id="isletme" data-od-id="isletme"><div class="container grid-2">
+<div class="stack"><h2>İşletmenizde nasıl çalışır?</h2><p class="lead">Garaj, aracın modeli ve müşterinin hedefiyle başlayan bir talep görür. Filo işleri ayrı bir kapsamla gelir ve teklif takibine alınabilir.</p><p>İlk ölçüm: araç bilgisi tamamlanmış taleplerden kaçının onaylı randevuya dönüştüğü.</p>
+<div class="actions"><button class="btn btn-primary" type="button" id="show-sample">Örnek müşteri talebini aç ↗</button><button class="btn btn-secondary" type="button" data-open="panel">İşletme paneli</button></div></div>
+<div class="surface stack"><h3>Yatırım hesabı</h3><p class="demo-note">Varsayımlarınızı girin. İş başına katkı, satıştan doğrudan giderler düşüldükten sonra kalan tutardır.</p>
+<form id="return-form" class="stack"><div class="form-grid">
+<label class="field">Toplam yatırım (TL)<input class="input" name="budget" type="number" min="1" max="100000000" step="1" required></label>
+<label class="field">Bir bakım işi için katkı (TL)<input class="input" name="margin" type="number" min="1" max="100000000" step="1" required></label>
+<label class="field">Talepten satışa dönüşüm (%)<input class="input" name="conversion" type="number" min="0.1" max="100" step="0.1" required></label>
+</div><button type="submit" class="btn btn-secondary">Kaç yeni iş gerekir?</button></form>
+<p id="return-result" class="deger-result" hidden aria-live="polite"></p>
+</div></div></section>
 </main>
 <footer class="pagefoot" data-od-id="footer"><div class="container row-between">
 <p>İşletmeye özel önizleme · Dijitabela</p><div class="actions"><button type="button" class="text-button" data-open="assistant">Yardım asistanı</button><button type="button" class="text-button" data-open="panel">İşletme paneli ↗</button></div>
@@ -455,7 +479,148 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
 <div class="actions"><label class="field">Duruma göre filtre<select class="input" id="status-filter"><option value="">Tüm talepler</option><option value="Yeni bakım talebi">Yeni bakım talebi</option><option value="Araç ve kapsam görüşülüyor">Araç ve kapsam görüşülüyor</option><option value="Randevu onaylandı">Randevu onaylandı</option></select></label><button class="btn btn-secondary" type="button" id="download">CSV indir</button><button class="btn btn-secondary" id="show-qr" type="button">Google profil QR</button></div>
 <div id="qr" class="qr" hidden><img src="img/profil-qr.png" width="176" height="176" alt="Google Haritalar işletme araması QR kodu"><p>QR, Haritalar’daki işletme aramasını açar.</p></div>
 <div id="leads" class="stack"></div></div></dialog>
-<script id="settings" type="application/json">{"name": "Caryon Auto Care", "email": "info@caryonautocare.com", "phone": "905471685858", "workflow": ["Yeni bakım talebi", "Araç ve kapsam görüşülüyor", "Randevu onaylandı"], "questions": [["Fiyat nasıl belirlenir?", "Hizmeti, araç bilgilerini ve varsa özel ihtiyacınızı paylaşın. Fiyatı ekip teyit eder."], ["Tarih seçince randevum kesinleşir mi?", "Seçiminiz randevu talebidir. Caryon uygun saati sizinle teyit eder."], ["Birden fazla araç için teklif alabilir miyim?", "Filo bakımı seçeneğiyle araç sayısını ve istediğiniz işlemleri paylaşabilirsiniz."]], "unitLabel": "Araç marka, model ve yılı / filo adedi", "detailLabel": "Araçla ilgili özel ihtiyaç", "slug": "caryon"}</script>
+<script id="settings" type="application/json">{"name": "Caryon Auto Care", "email": "info@caryonautocare.com", "phone": "905471685858", "workflow": ["Yeni bakım talebi", "Araç ve kapsam görüşülüyor", "Randevu onaylandı"], "questions": [["Fiyat nasıl belirlenir?", "Hizmeti, araç bilgilerini ve varsa özel ihtiyacınızı paylaşın. Fiyatı ekip teyit eder."], ["Tarih seçince randevum kesinleşir mi?", "Seçiminiz randevu talebidir. Caryon uygun saati sizinle teyit eder."], ["Birden fazla araç için teklif alabilir miyim?", "Filo bakımı seçeneğiyle araç sayısını ve istediğiniz işlemleri paylaşabilirsiniz."]], "unitLabel": "Araç marka, model ve yılı / filo adedi", "detailLabel": "Araçla ilgili özel ihtiyaç", "slug": "caryon", "value": {"cta": "Bakım kapsamını seç", "title": "Aracınız için doğru talebi hazırlayın", "intro": "Araç türünüzü ve bakım hedefinizi seçin. İhtiyacınıza göre bir öneri ve garaja iletebileceğiniz ön bilgi hazırlayın.", "benefit": "Garaj, aracın modeli ve müşterinin hedefiyle başlayan bir talep görür. Filo işleri ayrı bir kapsamla gelir ve teklif takibine alınabilir.", "measure": "İlk ölçüm: araç bilgisi tamamlanmış taleplerden kaçının onaylı randevuya dönüştüğü.", "deal": "bakım işi", "company": "Örnek araç sahibi", "case": {"kind": "Binek araç", "unit": "2021 Toyota Corolla", "detail": "Arka koltuk ve bagaj için detay temizlik"}}, "primaryService": "Detaylı iç temizlik"}</script>
+<script>window.degerKur = ({ root, onUse }) => {
+  const goals = {
+    interior: {
+      label: "Koltuk ve iç yüzey temizliği",
+      service: "Detaylı iç temizlik",
+      recommendation: "Koltuk, halı ve diğer iç yüzeylerde temizlenmesini istediğiniz bölgeleri belirtin.",
+      detailLabel: "Temizlenecek bölgeler ve sorun",
+      placeholder: "Örn. arka koltukta leke, bagaj halısı"
+    },
+    protection: {
+      label: "Boyayı koruma",
+      service: "PPF ve seramik kaplama",
+      recommendation: "Koruma istediğiniz panelleri ve varsa mevcut film veya boya işlemini paylaşın.",
+      detailLabel: "Paneller ve mevcut uygulama",
+      placeholder: "Örn. kaput ve ön tampon, mevcut film var"
+    },
+    fleet: {
+      label: "Düzenli filo bakımı",
+      service: "Filo bakımı",
+      recommendation: "Araç adedi, işlem kapsamı ve bakım sıklığıyla tek bir filo teklifi isteyin.",
+      detailLabel: "Araç türleri ve istenen işlem",
+      placeholder: "Örn. 4 panelvan ve 2 binek, iç-dış bakım"
+    }
+  };
+
+  const form = document.createElement("form");
+  form.className = "deger-form";
+  form.innerHTML = `
+    <label class="field"><span>Önceliğiniz</span>
+      <select name="goal" class="input">
+        <option value="interior">Koltuk ve iç yüzey temizliği</option>
+        <option value="protection">Boyayı koruma</option>
+        <option value="fleet">Düzenli filo bakımı</option>
+      </select>
+    </label>
+    <label class="field"><span>Araç türü</span>
+      <select name="vehicle" class="input">
+        <option value="Binek araç">Binek araç</option>
+        <option value="SUV / ticari araç">SUV / ticari araç</option>
+        <option value="Filo">Filo</option>
+      </select>
+    </label>
+    <label class="field" data-personal><span>Araç marka, model ve yılı</span>
+      <input name="vehicleInfo" class="input" maxlength="90" placeholder="Örn. Renault Clio 2022" required>
+    </label>
+    <label class="field" data-fleet hidden><span>Filo araç adedi</span>
+      <input name="fleetSize" class="input" type="number" inputmode="numeric" min="1" max="9999" step="1" disabled>
+    </label>
+    <label class="field" data-fleet hidden><span>Bakım sıklığı</span>
+      <select name="frequency" class="input" disabled>
+        <option value="">Seçin</option>
+        <option value="Tek seferlik">Tek seferlik</option>
+        <option value="Haftalık">Haftalık</option>
+        <option value="Aylık">Aylık</option>
+        <option value="Görüşmede belirlenecek">Görüşmede belirlenecek</option>
+      </select>
+    </label>
+    <label class="field"><span data-detail-label></span>
+      <input name="detail" class="input" maxlength="66">
+    </label>
+    <div class="deger-result" aria-live="polite" aria-atomic="true">
+      <strong></strong>
+      <p></p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Bu kapsamla talep oluştur</button>
+    </div>`;
+
+  const { goal, vehicle, vehicleInfo, fleetSize, frequency, detail } = form.elements;
+  const resultTitle = form.querySelector(".deger-result strong");
+  const resultCopy = form.querySelector(".deger-result p");
+  const detailLabel = form.querySelector("[data-detail-label]");
+  let lastPersonalVehicle = vehicle.value;
+  let lastPersonalGoal = goal.value;
+
+  function render() {
+    const isFleet = vehicle.value === "Filo";
+    const plan = goals[goal.value];
+    form.querySelector("[data-personal]").hidden = isFleet;
+    vehicleInfo.disabled = isFleet;
+    vehicleInfo.required = !isFleet;
+    for (const row of form.querySelectorAll("[data-fleet]")) row.hidden = !isFleet;
+    for (const input of [fleetSize, frequency]) {
+      input.disabled = !isFleet;
+      input.required = isFleet;
+    }
+    detailLabel.textContent = plan.detailLabel;
+    detail.placeholder = plan.placeholder;
+    const fleetCount = isFleet && fleetSize.valueAsNumber > 0
+      ? ` · ${fleetSize.valueAsNumber} araç`
+      : "";
+    resultTitle.textContent = plan.service + fleetCount;
+    resultCopy.textContent = plan.recommendation;
+  }
+
+  goal.addEventListener("change", () => {
+    if (goal.value === "fleet") {
+      if (vehicle.value !== "Filo") lastPersonalVehicle = vehicle.value;
+      vehicle.value = "Filo";
+    } else {
+      lastPersonalGoal = goal.value;
+      if (vehicle.value === "Filo") vehicle.value = lastPersonalVehicle;
+    }
+    render();
+  });
+
+  vehicle.addEventListener("change", () => {
+    if (vehicle.value === "Filo") {
+      if (goal.value !== "fleet") lastPersonalGoal = goal.value;
+      goal.value = "fleet";
+    } else {
+      lastPersonalVehicle = vehicle.value;
+      if (goal.value === "fleet") goal.value = lastPersonalGoal;
+    }
+    render();
+  });
+
+  fleetSize.addEventListener("input", render);
+  vehicleInfo.addEventListener("input", () => vehicleInfo.setCustomValidity(""));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const isFleet = vehicle.value === "Filo";
+    if (!isFleet && !vehicleInfo.value.trim()) {
+      vehicleInfo.setCustomValidity("Araç bilgilerini yazın.");
+      vehicleInfo.reportValidity();
+      return;
+    }
+    const plan = goals[goal.value];
+    const details = isFleet ? [frequency.value, detail.value.trim()] : [detail.value.trim()];
+    onUse({
+      service: plan.service,
+      kind: vehicle.value,
+      unit: isFleet ? `${fleetSize.valueAsNumber} araç` : vehicleInfo.value.trim(),
+      detail: details.filter(Boolean).join(" · ")
+    });
+  });
+
+  render();
+  root.replaceChildren(form);
+};
+</script>
 <script>(() => {
   "use strict";
   const brand = JSON.parse(document.querySelector("#settings").textContent);
@@ -557,6 +722,49 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
       form.elements.kind.focus({ preventScroll: true });
     });
   }
+  window.degerKur({
+    root: $("#sector-tool"),
+    onUse(details) {
+      resetForm();
+      for (const [key, value] of Object.entries(details)) {
+        const field = form.elements.namedItem(key);
+        if (!field || value == null) continue;
+        const limit = field.maxLength > 0 ? field.maxLength : undefined;
+        field.value = String(value).slice(0, limit);
+      }
+      $("#talep").scrollIntoView();
+      (form.elements.service.value && form.elements.kind.value && form.elements.unit.value ? $("#next") : form.elements.service).focus({ preventScroll: true });
+    }
+  });
+  $("#show-sample").addEventListener("click", () => {
+    const id = "sample-" + brand.slug;
+    statusFilter.value = "";
+    if (!state.leads.some((lead) => lead.id === id)) {
+      state.leads.unshift({
+        id, ...brand.value.case, service: brand.primaryService, customer: brand.value.company,
+        date: dateToday, time: "12.00–15.00", channel: "Örnek senaryo", notes: "",
+        followup: "", status: brand.workflow[0]
+      });
+      persist();
+    }
+    renderPanel();
+    $("#panel").showModal();
+  });
+  $("#return-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const inputs = event.currentTarget.elements;
+    const investment = inputs.budget.valueAsNumber;
+    const contribution = inputs.margin.valueAsNumber;
+    const conversion = inputs.conversion.valueAsNumber / 100;
+    const jobs = Math.ceil(investment / contribution);
+    const leads = Math.ceil(jobs / conversion);
+    const format = new Intl.NumberFormat("tr-TR");
+    const result = $("#return-result");
+    result.textContent = "Bu varsayımlarla yatırımın karşılanması için " + format.format(jobs) +
+      " yeni iş gerekir. Girdiğiniz dönüşüm oranıyla bunun için yaklaşık " + format.format(leads) +
+      " nitelikli talep gerekir. Hesap yalnızca girdiğiniz rakamlara dayanır.";
+    result.hidden = false;
+  });
   const filters = [...document.querySelectorAll("[data-filter]")];
   for (const button of filters) {
     button.addEventListener("click", () => {

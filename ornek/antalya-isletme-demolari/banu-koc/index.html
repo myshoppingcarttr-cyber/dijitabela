@@ -381,21 +381,34 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
  .gallery { gap: 12px; }
 }
 @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+
+.value-section { background: var(--fg-soft); }
+.deger-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.deger-form .actions { grid-column: 1 / -1; }
+.deger-result { border-inline-start: 3px solid var(--accent); background: var(--fg-soft); padding: 13px 16px; overflow-wrap: anywhere; }
+#sector-tool .deger-result { margin-top: 16px; }
+#sector-tool figure { margin-inline: 0; }
+#sector-tool .actions { margin-top: 12px; }
+.owner-section .lead { font-size: 17px; }
+@media(max-width:620px) { .deger-form { grid-template-columns: minmax(0,1fr); } }
 .preview-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding-block:4px;font-size:12px;border-bottom:1px solid var(--border)}.preview-label a{text-decoration:underline;text-underline-offset:3px}</style>
 </head>
 <body class="clay">
 <a class="skip" href="#content">İçeriğe geç</a>
 <header class="topnav" data-od-id="topnav"><div class="container preview-label"><span>İşletmeye özel Dijitabela demosu</span><a href="../">Tüm prototipler ↗</a></div><div class="container topnav-inner">
 <a href="#content" class="logo">Banu Koç Craft</a>
-<nav aria-label="Ana menü"><a href="#hizmet">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav>
+<nav aria-label="Ana menü"><a href="#planla">Planla</a><a href="#hizmet">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav>
 <a class="btn btn-primary nav-cta" href="#talep">Atölye talebi hazırla</a></div></header>
 <main id="content">
 <section class="hero" data-od-id="hero"><div class="container hero-split">
 <div class="hero-copy"><p class="eyebrow">Şirinyalı · Muratpaşa / Antalya</p><h1>Kile dokun, kendi parçanı üret.</h1>
-<p class="lead">Şirinyalı’da Banu Koç’un seramik atölyesi. Seramikle tanışmak, el yapımı parçaları incelemek veya özel siparişinizi konuşmak için başlayın.</p><div class="hero-cta"><a class="btn btn-primary" href="#talep">Atölye talebi hazırla <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#galeri">Galeriyi keşfet</a></div></div>
+<p class="lead">Şirinyalı’da Banu Koç’un seramik atölyesi. Seramikle tanışmak, el yapımı parçaları incelemek veya özel siparişinizi konuşmak için başlayın.</p><div class="hero-cta"><a class="btn btn-primary" href="#planla">Atölye grubunu planla <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#talep">Atölye talebi hazırla</a></div></div>
 <figure class="hero-image"><img class="content-img" src="img/atolye.webp" alt="Atölye kayıt fotoğrafı" width="800" height="600" fetchpriority="high"><figcaption>Atölye kayıt fotoğrafı</figcaption></figure>
 </div></section>
 <div class="visit-bar"><div class="container row-between"><span>Şirinyalı Mahallesi, 1490. Sokak No:10/B, Muratpaşa/Antalya</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Banu%20Ko%C3%A7%20Craft%20Seramik%20At%C3%B6lyesi%20%C5%9Eirinyal%C4%B1%20Antalya" target="_blank" rel="noopener">Haritada aç ↗</a></div></div>
+<section class="section value-section" id="planla" data-od-id="planla"><div class="container grid-1-2">
+<div class="stack"><h2>Kaç oturum gerekiyor?</h2><p class="lead">Bir grup için kişi sayısını ve oturum kapasitesini deneyin. Özet, atölyenin değerlendireceği talebe aktarılır.</p></div>
+<div id="sector-tool" class="surface"></div></div></section>
 <section class="section" id="hizmet" data-od-id="hizmet"><div class="container">
 <h2>Hizmetler</h2><div class="chips" aria-label="Hizmet filtreleri"><button type="button" class="chip" aria-pressed="true" data-filter="Tümü">Tümü</button><button type="button" class="chip" aria-pressed="false" data-filter="Atölye">Atölye</button><button type="button" class="chip" aria-pressed="false" data-filter="Koleksiyon">Koleksiyon</button><button type="button" class="chip" aria-pressed="false" data-filter="Özel sipariş">Özel sipariş</button></div>
 <div class="grid-3 service-grid"><article class="feature service" data-category="Atölye">
@@ -443,6 +456,17 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
 <a class="contact-email" href="mailto:banukoccraft@gmail.com">banukoccraft@gmail.com</a>
 <a href="https://banukoccraft.com/" target="_blank" rel="noopener">Mevcut işletme sitesi ↗</a></div>
 </div></section>
+<section class="section owner-section" id="isletme" data-od-id="isletme"><div class="container grid-2">
+<div class="stack"><h2>İşletmenizde nasıl çalışır?</h2><p class="lead">Grubun kişi sayısı ve oturum ihtiyacı ilk mesajda gelir. İşletme uygun kapasiteyi ve tarihi tek konuşmada değerlendirebilir.</p><p>İlk ölçüm: gelen grup taleplerinden kaçının teyitli atölye kaydına dönüştüğü.</p>
+<div class="actions"><button class="btn btn-primary" type="button" id="show-sample">Örnek müşteri talebini aç ↗</button><button class="btn btn-secondary" type="button" data-open="panel">İşletme paneli</button></div></div>
+<div class="surface stack"><h3>Yatırım hesabı</h3><p class="demo-note">Varsayımlarınızı girin. İş başına katkı, satıştan doğrudan giderler düşüldükten sonra kalan tutardır.</p>
+<form id="return-form" class="stack"><div class="form-grid">
+<label class="field">Toplam yatırım (TL)<input class="input" name="budget" type="number" min="1" max="100000000" step="1" required></label>
+<label class="field">Bir grup rezervasyonu için katkı (TL)<input class="input" name="margin" type="number" min="1" max="100000000" step="1" required></label>
+<label class="field">Talepten satışa dönüşüm (%)<input class="input" name="conversion" type="number" min="0.1" max="100" step="0.1" required></label>
+</div><button type="submit" class="btn btn-secondary">Kaç yeni iş gerekir?</button></form>
+<p id="return-result" class="deger-result" hidden aria-live="polite"></p>
+</div></div></section>
 </main>
 <footer class="pagefoot" data-od-id="footer"><div class="container row-between">
 <p>İşletmeye özel önizleme · Dijitabela</p><div class="actions"><button type="button" class="text-button" data-open="assistant">Yardım asistanı</button><button type="button" class="text-button" data-open="panel">İşletme paneli ↗</button></div>
@@ -457,7 +481,77 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
 <div class="actions"><label class="field">Duruma göre filtre<select class="input" id="status-filter"><option value="">Tüm talepler</option><option value="Yeni atölye talebi">Yeni atölye talebi</option><option value="Tarih ve kapsam görüşülüyor">Tarih ve kapsam görüşülüyor</option><option value="Katılım / sipariş onaylandı">Katılım / sipariş onaylandı</option></select></label><button class="btn btn-secondary" type="button" id="download">CSV indir</button><button class="btn btn-secondary" id="show-qr" type="button">Google profil QR</button></div>
 <div id="qr" class="qr" hidden><img src="img/profil-qr.png" width="176" height="176" alt="Google Haritalar işletme araması QR kodu"><p>QR, Haritalar’daki işletme aramasını açar.</p></div>
 <div id="leads" class="stack"></div></div></dialog>
-<script id="settings" type="application/json">{"name": "Banu Koç Craft", "email": "banukoccraft@gmail.com", "phone": "905356946966", "workflow": ["Yeni atölye talebi", "Tarih ve kapsam görüşülüyor", "Katılım / sipariş onaylandı"], "questions": [["Daha önce seramik yapmadım, katılabilir miyim?", "İlk deneyim için uygun bir atölye çalışması olup olmadığını Banu Koç’a sorabilirsiniz."], ["Atölyeye grup olarak gelebilir miyiz?", "Kişi sayısını ve tercih ettiğiniz günü iletin. Atölye kapasiteyi ve saati teyit eder."], ["Belirli bir parça sipariş edebilir miyim?", "Parçanın tasarımını ve istediğiniz tarihi paylaşın. Üretim süresini atölye bildirir."]], "unitLabel": "Kişi veya parça sayısı", "detailLabel": "Atölye tercihi ya da parça fikri", "slug": "banu-koc"}</script>
+<script id="settings" type="application/json">{"name": "Banu Koç Craft", "email": "banukoccraft@gmail.com", "phone": "905356946966", "workflow": ["Yeni atölye talebi", "Tarih ve kapsam görüşülüyor", "Katılım / sipariş onaylandı"], "questions": [["Daha önce seramik yapmadım, katılabilir miyim?", "İlk deneyim için uygun bir atölye çalışması olup olmadığını Banu Koç’a sorabilirsiniz."], ["Atölyeye grup olarak gelebilir miyiz?", "Kişi sayısını ve tercih ettiğiniz günü iletin. Atölye kapasiteyi ve saati teyit eder."], ["Belirli bir parça sipariş edebilir miyim?", "Parçanın tasarımını ve istediğiniz tarihi paylaşın. Üretim süresini atölye bildirir."]], "unitLabel": "Kişi veya parça sayısı", "detailLabel": "Atölye tercihi ya da parça fikri", "slug": "banu-koc", "value": {"cta": "Atölye grubunu planla", "title": "Kaç oturum gerekiyor?", "intro": "Bir grup için kişi sayısını ve oturum kapasitesini deneyin. Özet, atölyenin değerlendireceği talebe aktarılır.", "benefit": "Grubun kişi sayısı ve oturum ihtiyacı ilk mesajda gelir. İşletme uygun kapasiteyi ve tarihi tek konuşmada değerlendirebilir.", "measure": "İlk ölçüm: gelen grup taleplerinden kaçının teyitli atölye kaydına dönüştüğü.", "deal": "grup rezervasyonu", "company": "Örnek ekip etkinliği", "case": {"kind": "Grup katılımı", "unit": "12 kişi", "detail": "Örnek olarak 8 kişilik oturumlarla 2 oturum"}}, "primaryService": "Seramik atölyesi"}</script>
+<script>window.degerKur = ({ root, onUse }) => {
+  root.innerHTML = `
+    <form class="deger-form" aria-label="Seramik atölyesi planlayıcısı">
+      <label class="field">Katılım amacı
+        <select class="input" name="occasion">
+          <option value="Arkadaş grubu">Arkadaş grubu</option>
+          <option value="Kurum ekibi">Kurum ekibi</option>
+          <option value="Özel gün">Özel gün</option>
+          <option value="İlk seramik deneyimi">İlk seramik deneyimi</option>
+        </select>
+      </label>
+      <label class="field">Katılımcı sayısı
+        <input class="input" name="party" type="number" min="1" max="300" step="1" value="12" required>
+      </label>
+      <details>
+        <summary>Oturum kapasitesi varsayımını ayarla</summary>
+        <label class="field">Bir oturuma sığan kişi sayısı
+          <input class="input" name="capacity" type="number" min="1" max="100" step="1" value="8" required>
+        </label>
+        <small>8 kişi örnek kapasitedir. Atölye sahibi gerçek kapasiteye göre değiştirebilir.</small>
+      </details>
+      <div class="deger-result">
+        <p role="status" aria-live="polite"></p>
+        <p>Uygun tarih, kapasite ve fiyatı atölye teyit eder.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Grup bilgilerini talebe ekle ↗</button>
+      </div>
+    </form>`;
+
+  const form = root.querySelector(".deger-form");
+  const status = form.querySelector("[role=status]");
+  const submit = form.querySelector("button[type=submit]");
+  const { party, capacity, occasion } = form.elements;
+
+  function plan() {
+    if (!party.validity.valid || !capacity.validity.valid) return null;
+    const people = party.valueAsNumber;
+    const seats = capacity.valueAsNumber;
+    const sessions = Math.ceil(people / seats);
+    const base = Math.floor(people / sessions);
+    const larger = people % sessions;
+    const groups = larger ? `${larger} × ${base + 1} ve ${sessions - larger} × ${base} kişi` : `${sessions} × ${base} kişi`;
+    return { people, seats, sessions, groups };
+  }
+
+  function render() {
+    const data = plan();
+    status.textContent = data
+      ? `${data.people} kişi için ${data.sessions} oturum. Önerilen dağılım ${data.groups}. Oturum başına örnek kapasite ${data.seats} kişi.`
+      : "Katılımcı sayısını ve örnek kapasiteyi tam sayı olarak girin.";
+    submit.disabled = !data;
+    submit.textContent = data?.people === 1 ? "Katılım bilgilerini talebe ekle ↗" : "Grup bilgilerini talebe ekle ↗";
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = plan();
+    if (!data) return;
+    onUse({
+      service: "Seramik atölyesi",
+      kind: data.people === 1 ? "Bireysel katılım" : "Grup katılımı",
+      unit: String(data.people),
+      detail: `${occasion.value}, ${data.sessions} oturum (${data.groups}), örnek kapasite ${data.seats} kişi`
+    });
+  });
+  render();
+};
+</script>
 <script>(() => {
   "use strict";
   const brand = JSON.parse(document.querySelector("#settings").textContent);
@@ -559,6 +653,49 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
       form.elements.kind.focus({ preventScroll: true });
     });
   }
+  window.degerKur({
+    root: $("#sector-tool"),
+    onUse(details) {
+      resetForm();
+      for (const [key, value] of Object.entries(details)) {
+        const field = form.elements.namedItem(key);
+        if (!field || value == null) continue;
+        const limit = field.maxLength > 0 ? field.maxLength : undefined;
+        field.value = String(value).slice(0, limit);
+      }
+      $("#talep").scrollIntoView();
+      (form.elements.service.value && form.elements.kind.value && form.elements.unit.value ? $("#next") : form.elements.service).focus({ preventScroll: true });
+    }
+  });
+  $("#show-sample").addEventListener("click", () => {
+    const id = "sample-" + brand.slug;
+    statusFilter.value = "";
+    if (!state.leads.some((lead) => lead.id === id)) {
+      state.leads.unshift({
+        id, ...brand.value.case, service: brand.primaryService, customer: brand.value.company,
+        date: dateToday, time: "12.00–15.00", channel: "Örnek senaryo", notes: "",
+        followup: "", status: brand.workflow[0]
+      });
+      persist();
+    }
+    renderPanel();
+    $("#panel").showModal();
+  });
+  $("#return-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const inputs = event.currentTarget.elements;
+    const investment = inputs.budget.valueAsNumber;
+    const contribution = inputs.margin.valueAsNumber;
+    const conversion = inputs.conversion.valueAsNumber / 100;
+    const jobs = Math.ceil(investment / contribution);
+    const leads = Math.ceil(jobs / conversion);
+    const format = new Intl.NumberFormat("tr-TR");
+    const result = $("#return-result");
+    result.textContent = "Bu varsayımlarla yatırımın karşılanması için " + format.format(jobs) +
+      " yeni iş gerekir. Girdiğiniz dönüşüm oranıyla bunun için yaklaşık " + format.format(leads) +
+      " nitelikli talep gerekir. Hesap yalnızca girdiğiniz rakamlara dayanır.";
+    result.hidden = false;
+  });
   const filters = [...document.querySelectorAll("[data-filter]")];
   for (const button of filters) {
     button.addEventListener("click", () => {

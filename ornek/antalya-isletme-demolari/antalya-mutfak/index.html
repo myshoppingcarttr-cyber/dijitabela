@@ -381,21 +381,34 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
  .gallery { gap: 12px; }
 }
 @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+
+.value-section { background: var(--fg-soft); }
+.deger-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.deger-form .actions { grid-column: 1 / -1; }
+.deger-result { border-inline-start: 3px solid var(--accent); background: var(--fg-soft); padding: 13px 16px; overflow-wrap: anywhere; }
+#sector-tool .deger-result { margin-top: 16px; }
+#sector-tool figure { margin-inline: 0; }
+#sector-tool .actions { margin-top: 12px; }
+.owner-section .lead { font-size: 17px; }
+@media(max-width:620px) { .deger-form { grid-template-columns: minmax(0,1fr); } }
 .preview-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding-block:4px;font-size:12px;border-bottom:1px solid var(--border)}.preview-label a{text-decoration:underline;text-underline-offset:3px}</style>
 </head>
 <body class="interior">
 <a class="skip" href="#content">İçeriğe geç</a>
 <header class="topnav" data-od-id="topnav"><div class="container preview-label"><span>İşletmeye özel Dijitabela demosu</span><a href="../">Tüm prototipler ↗</a></div><div class="container topnav-inner">
 <a href="#content" class="logo">Antalya Mutfak</a>
-<nav aria-label="Ana menü"><a href="#hizmet">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav>
+<nav aria-label="Ana menü"><a href="#planla">Planla</a><a href="#hizmet">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a></nav>
 <a class="btn btn-primary nav-cta" href="#talep">Keşif talebi hazırla</a></div></header>
 <main id="content">
 <section class="hero" data-od-id="hero"><div class="container hero-split">
 <div class="hero-copy"><p class="eyebrow">Güzeloba · Muratpaşa / Antalya</p><h1>Mekânınıza göre tasarlanan mutfaklar.</h1>
-<p class="lead">Modelleri inceleyin, ölçünüzü ve projenizi paylaşın. Antalya Mutfak’ın ölçü ve keşiften 3D tasarıma, üretimden montaja uzanan sürecini keşfedin.</p><div class="hero-cta"><a class="btn btn-primary" href="#talep">Keşif talebi hazırla <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#galeri">Galeriyi keşfet</a></div></div>
+<p class="lead">Modelleri inceleyin, ölçünüzü ve projenizi paylaşın. Antalya Mutfak’ın ölçü ve keşiften 3D tasarıma, üretimden montaja uzanan sürecini keşfedin.</p><div class="hero-cta"><a class="btn btn-primary" href="#planla">Mutfak ön ölçüsünü çıkar <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#talep">Keşif talebi hazırla</a></div></div>
 <figure class="hero-image"><img class="content-img" src="img/perla.webp" alt="Perla mutfak dolabı modeli" width="960" height="640" fetchpriority="high"><figcaption>Perla mutfak dolabı modeli</figcaption></figure>
 </div></section>
 <div class="visit-bar"><div class="container row-between"><span>Güzeloba Mahallesi, Rauf Denktaş Caddesi, EGDA Plaza No:56/102, Muratpaşa/Antalya</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Antalya%20Mutfak%20Dekorasyon%20EGDA%20Plaza%20G%C3%BCzeloba" target="_blank" rel="noopener">Haritada aç ↗</a></div></div>
+<section class="section value-section" id="planla" data-od-id="planla"><div class="container grid-1-2">
+<div class="stack"><h2>Keşif öncesi mutfağınızı tarif edin</h2><p class="lead">Yerleşimi ve yaklaşık duvar ölçülerini girin. Beğendiğiniz model ve mahalleyle birlikte keşif ekibine iletin.</p></div>
+<div id="sector-tool" class="surface"></div></div></section>
 <section class="section" id="hizmet" data-od-id="hizmet"><div class="container">
 <h2>Hizmetler</h2><div class="chips" aria-label="Hizmet filtreleri"><button type="button" class="chip" aria-pressed="true" data-filter="Tümü">Tümü</button><button type="button" class="chip" aria-pressed="false" data-filter="Mutfak">Mutfak</button><button type="button" class="chip" aria-pressed="false" data-filter="Banyo">Banyo</button><button type="button" class="chip" aria-pressed="false" data-filter="Yaşam alanı">Yaşam alanı</button></div>
 <div class="grid-3 service-grid"><article class="feature service" data-category="Mutfak">
@@ -441,6 +454,17 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
 <a class="contact-email" href="mailto:info@antalyamutfak.com.tr">info@antalyamutfak.com.tr</a>
 <a href="https://www.antalyamutfak.com.tr/" target="_blank" rel="noopener">Mevcut işletme sitesi ↗</a></div>
 </div></section>
+<section class="section owner-section" id="isletme" data-od-id="isletme"><div class="container grid-2">
+<div class="stack"><h2>İşletmenizde nasıl çalışır?</h2><p class="lead">Showroom model tercihini, yerleşim tipini ve ölçüleri randevu öncesinde görür. Keşif ekibi daha hazırlıklı gider ve dosyayı teklif aşamasına kadar izler.</p><p>İlk ölçüm: ölçüyle gelen keşif taleplerinden kaçının yazılı teklife ve satışa dönüştüğü.</p>
+<div class="actions"><button class="btn btn-primary" type="button" id="show-sample">Örnek müşteri talebini aç ↗</button><button class="btn btn-secondary" type="button" data-open="panel">İşletme paneli</button></div></div>
+<div class="surface stack"><h3>Yatırım hesabı</h3><p class="demo-note">Varsayımlarınızı girin. İş başına katkı, satıştan doğrudan giderler düşüldükten sonra kalan tutardır.</p>
+<form id="return-form" class="stack"><div class="form-grid">
+<label class="field">Toplam yatırım (TL)<input class="input" name="budget" type="number" min="1" max="100000000" step="1" required></label>
+<label class="field">Bir mobilya projesi için katkı (TL)<input class="input" name="margin" type="number" min="1" max="100000000" step="1" required></label>
+<label class="field">Talepten satışa dönüşüm (%)<input class="input" name="conversion" type="number" min="0.1" max="100" step="0.1" required></label>
+</div><button type="submit" class="btn btn-secondary">Kaç yeni iş gerekir?</button></form>
+<p id="return-result" class="deger-result" hidden aria-live="polite"></p>
+</div></div></section>
 </main>
 <footer class="pagefoot" data-od-id="footer"><div class="container row-between">
 <p>İşletmeye özel önizleme · Dijitabela</p><div class="actions"><button type="button" class="text-button" data-open="assistant">Yardım asistanı</button><button type="button" class="text-button" data-open="panel">İşletme paneli ↗</button></div>
@@ -455,7 +479,102 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
 <div class="actions"><label class="field">Duruma göre filtre<select class="input" id="status-filter"><option value="">Tüm talepler</option><option value="Yeni proje talebi">Yeni proje talebi</option><option value="Keşif ve ölçü planı">Keşif ve ölçü planı</option><option value="Tasarım ve teklif">Tasarım ve teklif</option></select></label><button class="btn btn-secondary" type="button" id="download">CSV indir</button><button class="btn btn-secondary" id="show-qr" type="button">Google profil QR</button></div>
 <div id="qr" class="qr" hidden><img src="img/profil-qr.png" width="176" height="176" alt="Google Haritalar işletme araması QR kodu"><p>QR, Haritalar’daki işletme aramasını açar.</p></div>
 <div id="leads" class="stack"></div></div></dialog>
-<script id="settings" type="application/json">{"name": "Antalya Mutfak", "email": "info@antalyamutfak.com.tr", "phone": "905455451210", "workflow": ["Yeni proje talebi", "Keşif ve ölçü planı", "Tasarım ve teklif"], "questions": [["Keşif isteği için çizim gerekiyor mu?", "İlk talepte yaklaşık ölçü ve ihtiyaç yeterli. Net ölçü ve teknik detaylar keşifte görüşülür."], ["Tasarım ve üretim nasıl ilerliyor?", "İşletme süreci ölçü ve keşif, 3D tasarım, imalat, ardından nakliye ve montaj olarak tanımlıyor."], ["Modeli sonra değiştirebilir miyim?", "İlk talep bir model tercihi içerebilir. Malzeme ve tasarım kararları teklif aşamasında netleştirilir."]], "unitLabel": "Yaklaşık ölçü veya mekân sayısı", "detailLabel": "Projenin bulunduğu mahalle", "slug": "antalya-mutfak"}</script>
+<script id="settings" type="application/json">{"name": "Antalya Mutfak", "email": "info@antalyamutfak.com.tr", "phone": "905455451210", "workflow": ["Yeni proje talebi", "Keşif ve ölçü planı", "Tasarım ve teklif"], "questions": [["Keşif isteği için çizim gerekiyor mu?", "İlk talepte yaklaşık ölçü ve ihtiyaç yeterli. Net ölçü ve teknik detaylar keşifte görüşülür."], ["Tasarım ve üretim nasıl ilerliyor?", "İşletme süreci ölçü ve keşif, 3D tasarım, imalat, ardından nakliye ve montaj olarak tanımlıyor."], ["Modeli sonra değiştirebilir miyim?", "İlk talep bir model tercihi içerebilir. Malzeme ve tasarım kararları teklif aşamasında netleştirilir."]], "unitLabel": "Yaklaşık ölçü veya mekân sayısı", "detailLabel": "Projenin bulunduğu mahalle", "slug": "antalya-mutfak", "value": {"cta": "Mutfak ön ölçüsünü çıkar", "title": "Keşif öncesi mutfağınızı tarif edin", "intro": "Yerleşimi ve yaklaşık duvar ölçülerini girin. Beğendiğiniz model ve mahalleyle birlikte keşif ekibine iletin.", "benefit": "Showroom model tercihini, yerleşim tipini ve ölçüleri randevu öncesinde görür. Keşif ekibi daha hazırlıklı gider ve dosyayı teklif aşamasına kadar izler.", "measure": "İlk ölçüm: ölçüyle gelen keşif taleplerinden kaçının yazılı teklife ve satışa dönüştüğü.", "deal": "mobilya projesi", "company": "Örnek Güzeloba projesi", "case": {"kind": "Ev yenileme", "unit": "L mutfak, 3,2 m + 2,4 m", "detail": "Güzeloba, giriş yanında kolon", "model": "Perla"}}, "primaryService": "Mutfak dolapları"}</script>
+<script>window.degerKur = ({ root, onUse }) => {
+  const layouts = { "Düz": 1, "L": 2, "U": 3 };
+  const format = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+
+  const form = document.createElement("form");
+  form.className = "deger-form";
+  form.innerHTML = `
+    <label class="field">Mutfak yerleşimi
+      <select name="plan" class="input">
+        <option value="Düz">Düz · tek duvar</option>
+        <option value="L">L · iki duvar</option>
+        <option value="U">U · üç duvar</option>
+      </select>
+    </label>
+    <label class="field">Proje türü
+      <select name="project" class="input">
+        <option>Ev yenileme</option>
+        <option>Yeni konut</option>
+        <option>Kurumsal / toplu proje</option>
+      </select>
+    </label>
+    <label class="field" data-wall="1">Birinci duvar (cm)
+      <input name="wall1" class="input" type="number" min="30" max="2500" step="1" placeholder="Örn. 320" required>
+    </label>
+    <label class="field" data-wall="2" hidden>İkinci duvar (cm)
+      <input name="wall2" class="input" type="number" min="30" max="2500" step="1" placeholder="Örn. 210" disabled>
+    </label>
+    <label class="field" data-wall="3" hidden>Üçüncü duvar (cm)
+      <input name="wall3" class="input" type="number" min="30" max="2500" step="1" placeholder="Örn. 180" disabled>
+    </label>
+    <label class="field">Model tercihi
+      <select name="look" class="input">
+        <option value="">Karar vermedim</option>
+        <option>Perla</option><option>Yucca</option><option>Etna</option>
+      </select>
+    </label>
+    <label class="field">Mahalle <span>(isteğe bağlı)</span>
+      <input name="neighborhood" class="input" maxlength="70" placeholder="Örn. Güzeloba">
+    </label>
+    <label class="field">Kapı, pencere veya kolon <span>(isteğe bağlı)</span>
+      <input name="projectNote" class="input" maxlength="120" placeholder="Örn. İkinci duvarda pencere var">
+    </label>
+    <div class="deger-result" style="grid-column: 1 / -1" aria-live="polite">
+      <strong data-plan-title>Yaklaşık duvar toplamı</strong>
+      <p data-plan-result>İlgili duvarların uzunluğunu santimetre olarak girin.</p>
+      <p>Bu hesap duvar uzunluklarını toplar. Kapı ve kolon boşlukları, net dolap ölçüsü ve teklif keşifte belirlenir.</p>
+    </div>
+    <div class="actions" style="grid-column: 1 / -1">
+      <button class="btn btn-primary" type="submit">Ölçüleri keşif talebine taşı</button>
+    </div>`;
+
+  const fields = [...form.querySelectorAll("[data-wall]")];
+  const output = form.querySelector("[data-plan-result]");
+
+  function update() {
+    const plan = form.elements.plan.value;
+    const count = layouts[plan];
+    const dimensions = fields.map((label, index) => {
+      const input = label.querySelector("input");
+      const visible = index < count;
+      label.hidden = !visible;
+      input.disabled = !visible;
+      input.required = visible;
+      return visible && input.validity.valid ? input.valueAsNumber : null;
+    }).slice(0, count);
+
+    if (dimensions.some((dimension) => dimension === null)) {
+      output.textContent = `${count} duvar için yaklaşık uzunluk girin.`;
+      return null;
+    }
+    const total = format.format(dimensions.reduce((sum, length) => sum + length, 0) / 100);
+    output.textContent = `${plan} plan · ${dimensions.join(" + ")} cm = ${total} m duvar hattı`;
+    return { plan, dimensions, total };
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const measurement = update();
+    if (!measurement) return;
+    const { plan, dimensions, total } = measurement;
+    const obstacle = form.elements.projectNote.value.trim();
+    onUse({
+      service: "Mutfak dolapları",
+      kind: form.elements.project.value,
+      unit: `${plan} plan · ${dimensions.join(" + ")} cm · toplam ${total} m duvar hattı`,
+      detail: form.elements.neighborhood.value.trim(),
+      model: form.elements.look.value,
+      notes: obstacle ? `Keşif notu: ${obstacle}` : "",
+    });
+  });
+
+  root.replaceChildren(form);
+};
+</script>
 <script>(() => {
   "use strict";
   const brand = JSON.parse(document.querySelector("#settings").textContent);
@@ -557,6 +676,49 @@ body.clay { --surface:#fff9f5; --border:#e7d9d0; --radius-lg: 14px; }
       form.elements.kind.focus({ preventScroll: true });
     });
   }
+  window.degerKur({
+    root: $("#sector-tool"),
+    onUse(details) {
+      resetForm();
+      for (const [key, value] of Object.entries(details)) {
+        const field = form.elements.namedItem(key);
+        if (!field || value == null) continue;
+        const limit = field.maxLength > 0 ? field.maxLength : undefined;
+        field.value = String(value).slice(0, limit);
+      }
+      $("#talep").scrollIntoView();
+      (form.elements.service.value && form.elements.kind.value && form.elements.unit.value ? $("#next") : form.elements.service).focus({ preventScroll: true });
+    }
+  });
+  $("#show-sample").addEventListener("click", () => {
+    const id = "sample-" + brand.slug;
+    statusFilter.value = "";
+    if (!state.leads.some((lead) => lead.id === id)) {
+      state.leads.unshift({
+        id, ...brand.value.case, service: brand.primaryService, customer: brand.value.company,
+        date: dateToday, time: "12.00–15.00", channel: "Örnek senaryo", notes: "",
+        followup: "", status: brand.workflow[0]
+      });
+      persist();
+    }
+    renderPanel();
+    $("#panel").showModal();
+  });
+  $("#return-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const inputs = event.currentTarget.elements;
+    const investment = inputs.budget.valueAsNumber;
+    const contribution = inputs.margin.valueAsNumber;
+    const conversion = inputs.conversion.valueAsNumber / 100;
+    const jobs = Math.ceil(investment / contribution);
+    const leads = Math.ceil(jobs / conversion);
+    const format = new Intl.NumberFormat("tr-TR");
+    const result = $("#return-result");
+    result.textContent = "Bu varsayımlarla yatırımın karşılanması için " + format.format(jobs) +
+      " yeni iş gerekir. Girdiğiniz dönüşüm oranıyla bunun için yaklaşık " + format.format(leads) +
+      " nitelikli talep gerekir. Hesap yalnızca girdiğiniz rakamlara dayanır.";
+    result.hidden = false;
+  });
   const filters = [...document.querySelectorAll("[data-filter]")];
   for (const button of filters) {
     button.addEventListener("click", () => {
