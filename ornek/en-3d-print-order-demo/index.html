@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Custom 3D Print Ordering - working demo</title>
+<style>
+:root{--ink:#14171c;--mut:#5d6672;--bg:#f4f2ee;--card:#fff;--line:#e2ded6;--acc:#ff5a1f;--acc2:#1f6feb;--ok:#1a7f4b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button,input,select,textarea{font:inherit}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:grid;place-items:center;overflow:hidden}
+.wm span{font:900 clamp(52px,11vw,150px)/1 'Segoe UI',Arial;color:rgba(255,90,31,.10);transform:rotate(-22deg);white-space:nowrap;text-align:center}
+.wm small{display:block;font-size:.28em;letter-spacing:.3em;color:rgba(20,23,28,.16)}
+.note{background:#14171c;color:#ffd9c9;text-align:center;font-size:.8rem;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hw{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:6px;background:repeating-linear-gradient(0deg,var(--acc) 0 3px,#ff8a5c 3px 6px);display:inline-block}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.86rem}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:34px 0 20px}
+.hero h1{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.02;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mut);margin:14px 0 20px;max-width:520px;font-size:1.05rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}
+.btn.d{background:var(--ink)}.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mv{background:radial-gradient(circle at 50% 40%,#fff 0,#ebe6dd 70%);border-radius:22px;height:420px;border:1px solid var(--line);position:relative;overflow:hidden}
+.mv img{position:absolute;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(20,23,28,.18))}.mv img.a{width:70%;left:2%;top:4%}.mv img.b{width:46%;right:3%;bottom:8%;background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 30px rgba(20,23,28,.15);filter:none}
+.mv .lb{position:absolute;left:14px;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.78rem;color:var(--mut)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 30px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.86rem;color:var(--mut)}
+.trust b{display:block;color:var(--ink);font-size:1rem}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin:30px 0 6px}.sub{color:var(--mut);margin-bottom:16px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal figure{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.gal figcaption{padding:8px 10px;font-size:.8rem;color:var(--mut)}
+/* wizard */
+.wiz{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start;margin-top:8px}
+.steps{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.steps span{font-size:.8rem;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--mut)}
+.steps span.on{background:var(--acc);color:#fff;border-color:var(--acc)}.steps span.done{background:#e8f5ee;color:var(--ok);border-color:#bfe3cf}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.drop{border:2px dashed #cfc8bb;border-radius:14px;padding:26px;text-align:center;color:var(--mut);transition:.15s;cursor:pointer}
+.drop.h{border-color:var(--acc);background:#fff4ef}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.thumbs div{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:#f7f5f1;display:grid;place-items:center;font-size:.72rem;color:var(--mut);text-align:center;padding:4px}
+.thumbs img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.thumbs button{position:absolute;top:4px;right:4px;z-index:2;border:0;background:rgba(20,23,28,.75);color:#fff;border-radius:99px;width:22px;height:22px;cursor:pointer}
+label.f{display:block;font-size:.8rem;color:var(--mut);margin:14px 0 6px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+textarea,input.t,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts.m{grid-template-columns:repeat(2,1fr)}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;background:#fff;text-align:left}
+.opt b{display:block;font-size:.95rem}.opt small{color:var(--mut);font-size:.76rem;display:block}
+.opt .p{color:var(--acc);font-weight:700;font-size:.8rem;margin-top:4px}
+.opt.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,90,31,.14)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:99px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button.on{box-shadow:0 0 0 2px var(--acc)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.qty input{width:64px;text-align:center}
+.sum{position:sticky;top:76px}
+.sum h3{font-size:1rem;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;font-size:.9rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.tot{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:800;margin:12px 0}
+.small{font-size:.78rem;color:var(--mut)}
+.nav2{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.okbox{text-align:center;padding:30px 10px}.okbox .id{font:800 1.6rem ui-monospace,Consolas,monospace;color:var(--acc);margin:8px 0}
+.tl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}.tl span{font-size:.78rem;padding:6px 10px;border-radius:99px;background:#f1eee8}
+.tl span.on{background:var(--ok);color:#fff}
+/* admin */
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.col{background:#ebe7df;border-radius:14px;padding:10px;min-height:200px}
+.col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between}
+.oc{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;font-size:.82rem;border:1px solid var(--line)}
+.oc b{display:block}.oc .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.oc button{border:0;background:var(--ink);color:#fff;border-radius:7px;padding:4px 8px;font-size:.74rem;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td input{width:110px;border:1px solid var(--line);border-radius:8px;padding:6px}
+.hide{display:none!important}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.how b{display:block;margin-bottom:4px}.how span{font:800 1.4rem ui-monospace,monospace;color:var(--acc)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px 0}
+@media(max-width:900px){.hw{flex-wrap:wrap}nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap}.hero,.wiz{grid-template-columns:1fr}.mv{height:320px}.gal{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr 1fr}.board{grid-template-columns:1fr}.how{grid-template-columns:1fr}.sum{position:static}.f2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wm"><span>SAMPLE<small>WORKING DEMO &middot; NOT A LIVE STORE</small></span></div>
+<div class="note">Working demo prototype. Orders are stored only in your browser and payment is simulated. Product photos are real prints from our own workshop.</div>
+<header><div class="hw"><div class="logo"><i></i>Layerline Prints</div>
+<nav><button class="on" data-v="shop">Order a print</button><button data-v="admin">Shop owner panel</button><button data-v="scope">Build scope</button></nav></div></header>
+<main>
+<section id="v-shop">
+ <div class="hero"><div>
+  <h1>Send a photo or sketch.<br>Get a <em>real 3D print</em> at a fixed price.</h1>
+  <p>Pick a size and material, see the price instantly, and our designer turns your idea into a printable model. You approve a preview before anything is printed.</p>
+  <div class="cta"><button class="btn" onclick="go('wiz')">Start my order</button><button class="btn l" onclick="go('gal')">See real prints</button></div>
+ </div>
+ <div class="mv"><img class="a" src="../../3d/media/ahtapot-mavi-temiz.webp" alt="Articulated octopus keychain printed in PLA"><img class="b" src="../../3d/media/samoyed-temiz.webp" alt="Flexi samoyed keychain"><span class="lb">Real prints from our workshop &middot; photographed as-is</span></div></div>
+ <div class="trust"><div><b>Fixed prices</b>by size &amp; material, no surprise quotes</div><div><b>Preview first</b>approve the 3D model before printing</div><div><b>0.2 mm layers</b>FDM and resin options</div><div><b>Order tracking</b>status from design to delivery</div></div>
+
+ <h2 id="wiz">Your custom order</h2><p class="sub">Three short steps. The price on the right updates as you choose.</p>
+ <div class="wiz"><div>
+  <div class="steps"><span id="s1" class="on">1 &middot; Photos / sketch</span><span id="s2">2 &middot; Size &amp; material</span><span id="s3">3 &middot; Details &amp; pay</span></div>
+  <div class="panel" id="p1">
+   <div class="drop" id="drop"><b>Drop photos or sketches here</b><br><span class="small">JPG, PNG, HEIC or PDF &middot; up to 8 files. Already have an STL/3MF? Add it too.</span><br><br><button class="btn l" type="button" id="pick">Choose files</button> <button class="btn l" type="button" id="sample">Use a sample photo</button>
+    <input type="file" id="file" multiple accept="image/*,.pdf,.stl,.3mf,.obj" class="hide"></div>
+   <div class="thumbs" id="thumbs"></div>
+   <label class="f">What should we make?</label>
+   <textarea id="brief" rows="3" placeholder="e.g. A keychain of my dog from these photos, name 'Bruno' on the back"></textarea>
+   <div class="nav2"><span class="small" id="e1"></span><button class="btn" id="n1">Continue</button></div>
+  </div>
+  <div class="panel hide" id="p2">
+   <label class="f" style="margin-top:0">Size (longest side)</label><div class="opts" id="oSize"></div>
+   <label class="f">Material</label><div class="opts m" id="oMat"></div>
+   <label class="f">Colour</label><div class="sw" id="oCol"></div><div class="small" id="colName" style="margin-top:6px"></div>
+   <label class="f">Finish</label><div class="opts m" id="oFin"></div>
+   <label class="f">Quantity</label><div class="qty"><button type="button" id="qm">&minus;</button><input class="t" id="q" value="1" inputmode="numeric"><button type="button" id="qp">+</button><span class="small">5+ pieces: 10% off &middot; 20+: 18% off</span></div>
+   <div class="nav2"><button class="btn l" onclick="step(1)">Back</button><button class="btn" onclick="step(3)">Continue</button></div>
+  </div>
+  <div class="panel hide" id="p3">
+   <div class="f2"><div><label class="f" style="margin-top:0">Full name</label><input class="t" id="nm" autocomplete="name"></div><div><label class="f" style="margin-top:0">Email</label><input class="t" id="em" type="email" autocomplete="email"></div></div>
+   <div class="f2"><div><label class="f">Phone</label><input class="t" id="ph" autocomplete="tel"></div><div><label class="f">Delivery</label><select id="dl"><option value="std">Standard courier (4-6 days)</option><option value="exp">Express courier (2-3 days)</option><option value="pick">Pick up from studio</option></select></div></div>
+   <label class="f">Address</label><textarea id="ad" rows="2" autocomplete="street-address"></textarea>
+   <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.86rem"><input type="checkbox" id="tc"> I understand I'll receive a 3D preview to approve before printing, and the design fee is non-refundable after approval.</label>
+   <div class="nav2"><button class="btn l" onclick="step(2)">Back</button><button class="btn" id="pay">Pay &amp; place order</button></div>
+   <p class="small" style="margin-top:8px">In the live build this button opens Razorpay (UPI, cards, netbanking) or Stripe. Here it is simulated.</p>
+  </div>
+  <div class="panel hide" id="p4"><div class="okbox"><div style="font-size:2rem">&#10003;</div><h3>Order received</h3><div class="id" id="oid"></div><p class="small">A confirmation email goes to the customer and the order appears in the shop owner panel.</p>
+   <div class="tl"><span class="on">Received</span><span>Designing</span><span>Preview approved</span><span>Printing</span><span>Shipped</span></div>
+   <div class="nav2" style="justify-content:center"><button class="btn l" onclick="resetOrder()">New order</button><button class="btn d" onclick="view('admin')">Open owner panel</button></div></div></div>
+ </div>
+ <aside class="panel sum"><h3>Price summary</h3><div id="lines"></div><div class="tot"><span>Total</span><span id="tot"></span></div><p class="small">Fixed price incl. design work for one model. Prices are editable by the owner in the panel.</p></aside>
+ </div>
+
+ <h2 id="gal">Real prints from our workshop</h2><p class="sub">Printed on our own Bambu Lab printers, photographed as-is.</p>
+ <div class="gal">
+  <figure><img src="../../3d/media/ahtapot-mavi-temiz.webp" alt="Articulated octopus keychain" loading="lazy"><figcaption>Articulated octopus &middot; PLA</figcaption></figure>
+  <figure><img src="../../3d/media/border-collie-temiz.webp" alt="Border collie keychain" loading="lazy"><figcaption>Border collie keychain</figcaption></figure>
+  <figure><img src="../../3d/media/samoyed-temiz.webp" alt="Samoyed flexi keychain" loading="lazy"><figcaption>Flexi samoyed keychain</figcaption></figure>
+  <figure><img src="../../3d/media/iskelet-temiz.webp" alt="Skeleton keychain" loading="lazy"><figcaption>Flexi skeleton keychain</figcaption></figure>
+ </div>
+ <h2>How it works</h2>
+ <div class="how"><div><span>01</span><b>Upload your idea</b>Photos from a few angles or a quick sketch is enough.</div><div><span>02</span><b>Approve the 3D preview</b>We model it and send an interactive preview within 48 hours.</div><div><span>03</span><b>We print &amp; ship</b>Printed, cleaned, checked, then tracked to your door.</div></div>
+</section>
+
+<section id="v-admin" class="hide">
+ <h2>Shop owner panel</h2><p class="sub">Orders placed in the demo appear here. Move them through the production stages; the customer sees the same status.</p>
+ <div class="board" id="board"></div>
+ <h2>Fixed price table</h2><p class="sub">Change a price and the order form updates instantly (try it, then go back to "Order a print").</p>
+ <div class="panel" style="overflow:auto"><table id="ptab"></table></div>
+</section>
+
+<section id="v-scope" class="hide">
+ <h2>What the real build includes</h2>
+ <div class="panel" style="line-height:1.7">
+  <b>Customer side:</b> responsive storefront, order wizard with photo/sketch upload (stored in S3/Cloudinary), fixed-price calculator driven by your own price table, Razorpay or Stripe checkout, order confirmation emails, customer order-status page, and 3D preview approval (GLB link the customer can rotate and approve or comment on).<br>
+  <b>Owner side:</b> login-protected panel, order board (Received &rarr; Designing &rarr; Preview &rarr; Printing &rarr; Shipped), price/material/colour editor, upload viewer, notes per order, CSV export.<br>
+  <b>Stack:</b> plain HTML/CSS/JS front end or WooCommerce if you prefer an e-commerce platform; Node or PHP API with MySQL; deploy on your hosting.<br>
+  <b>Needed from you:</b> brand name/logo, your sizes, materials and prices, payment gateway account, shipping rules, domain/hosting access.
+ </div>
+</section>
+<footer>Demo prototype by Dijitabela &middot; sample data only</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const DEF={size:[["S","up to 5 cm","Keychains, charms",499],["M","up to 10 cm","Figures, gifts",1199],["L","up to 15 cm","Busts, decor",2299],["XL","up to 20 cm","Display pieces",3899]],
+mat:[["PLA","Matte, vivid colours",0],["PETG","Tougher, outdoor use",15],["Resin","Fine detail, smooth",45],["TPU","Flexible, rubber-like",25]],
+fin:[["Standard","As printed, cleaned",0],["Hand finished","Sanded + primer/paint",35]],
+design:699,ship:{std:120,exp:290,pick:0}};
+let P=JSON.parse(localStorage.getItem("ll_prices")||"null")||DEF;
+const COLS=[["#f4f4f2","Bone white"],["#1b1c1f","Jet black"],["#3b82f6","Ocean blue"],["#ff5a1f","Signal orange"],["#22a06b","Fern green"],["#e9c46a","Sand gold"],["#9b5de5","Violet"]];
+let S={files:[],size:1,mat:0,fin:0,col:0,q:1};
+const inr=n=>"\u20B9"+Math.round(n).toLocaleString("en-IN");
+function opts(el,arr,key,fmt){el.innerHTML="";arr.forEach((a,i)=>{const b=document.createElement("button");b.type="button";b.className="opt"+(S[key]===i?" on":"");b.innerHTML=fmt(a);b.onclick=()=>{S[key]=i;render()};el.appendChild(b)})}
+function calc(){const sz=P.size[S.size],m=P.mat[S.mat],f=P.fin[S.fin];const unit=sz[3]*(1+m[2]/100)*(1+f[2]/100);const q=Math.max(1,S.q|0);const disc=q>=20?.18:q>=5?.10:0;const items=unit*q*(1-disc);const ship=P.ship[$("dl")?.value||"std"];return{unit,q,disc,items,design:P.design,ship,total:items+P.design+ship}}
+function render(){opts($("oSize"),P.size,"size",a=>`<b>${a[0]}</b><small>${a[1]}</small><small>${a[2]}</small><div class="p">from ${inr(a[3])}</div>`);
+opts($("oMat"),P.mat,"mat",a=>`<b>${a[0]}</b><small>${a[1]}</small><div class="p">${a[2]?"+"+a[2]+"%":"included"}</div>`);
+opts($("oFin"),P.fin,"fin",a=>`<b>${a[0]}</b><small>${a[1]}</small><div class="p">${a[2]?"+"+a[2]+"%":"included"}</div>`);
+$("oCol").innerHTML="";COLS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.style.background=c[0];b.title=c[1];if(S.col===i)b.className="on";b.onclick=()=>{S.col=i;render()};$("oCol").appendChild(b)});$("colName").textContent=COLS[S.col][1]+(P.mat[S.mat][0]==="Resin"?" (resin is painted to colour)":"");
+$("q").value=S.q;const c=calc();
+$("lines").innerHTML=`<div class="line"><span>${P.size[S.size][0]} &middot; ${P.mat[S.mat][0]} &middot; ${P.fin[S.fin][0]}</span><span>${inr(c.unit)}</span></div><div class="line"><span>Quantity</span><span>&times; ${c.q}</span></div>${c.disc?`<div class="line"><span>Volume discount</span><span>&minus;${c.disc*100}%</span></div>`:""}<div class="line"><span>Design from photo/sketch</span><span>${inr(c.design)}</span></div><div class="line"><span>Delivery</span><span>${c.ship?inr(c.ship):"Free"}</span></div><div class="line"><span>Files attached</span><span>${S.files.length}</span></div>`;$("tot").textContent=inr(c.total)}
+function step(n){["p1","p2","p3","p4"].forEach((p,i)=>$(p).classList.toggle("hide",i!==n-1));["s1","s2","s3"].forEach((s,i)=>{$(s).className=i<n-1?"done":i===n-1?"on":""});$("wiz").scrollIntoView({behavior:"smooth"})}
+function thumbs(){$("thumbs").innerHTML="";S.files.forEach((f,i)=>{const d=document.createElement("div");d.innerHTML=(f.url?`<img src="${f.url}" alt="">`:`<span>${f.name}</span>`)+`<button title="Remove">&times;</button>`;d.querySelector("button").onclick=()=>{S.files.splice(i,1);thumbs();render()};$("thumbs").appendChild(d)})}
+function add(list){[...list].slice(0,8-S.files.length).forEach(f=>S.files.push({name:f.name,url:f.type.startsWith("image/")?URL.createObjectURL(f):null}));thumbs();render()}
+$("pick").onclick=e=>{e.stopPropagation();$("file").click()};$("drop").onclick=()=>$("file").click();$("file").onchange=e=>add(e.target.files);
+$("sample").onclick=e=>{e.stopPropagation();S.files.push({name:"border-collie.webp",url:"../../3d/media/border-collie-urun.webp"});if(!$("brief").value)$("brief").value="A small figure of our dog from this photo, about 10 cm, on a round base.";thumbs();render()};
+["dragenter","dragover"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.add("h")}));["dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.remove("h")}));$("drop").addEventListener("drop",e=>add(e.dataTransfer.files));
+$("n1").onclick=()=>{if(!S.files.length&&!$("brief").value.trim()){$("e1").textContent="Add at least one photo/sketch or describe the idea.";return}$("e1").textContent="";step(2)};
+$("qm").onclick=()=>{S.q=Math.max(1,S.q-1);render()};$("qp").onclick=()=>{S.q++;render()};$("q").oninput=e=>{S.q=Math.max(1,parseInt(e.target.value)||1);render()};$("dl").onchange=render;
+const ORD=()=>JSON.parse(localStorage.getItem("ll_orders")||"[]");const SAVE=o=>localStorage.setItem("ll_orders",JSON.stringify(o));
+const ST=["Received","Designing","Preview approved","Printing","Shipped"];
+if(!localStorage.getItem("ll_orders"))SAVE([{id:"LL-24017",name:"Priya S.",what:"M · PLA · Ocean blue × 2",total:3297,st:1,brief:"Family dog figure from 3 photos"},{id:"LL-24018",name:"Arjun K.",what:"S · TPU · Jet black × 25",total:11028,st:3,brief:"Company logo keychains"},{id:"LL-24019",name:"Meera R.",what:"L · Resin · Hand finished × 1",total:5718,st:2,brief:"Bust from a pencil sketch"}]);
+$("pay").onclick=()=>{const nm=$("nm").value.trim(),em=$("em").value.trim();if(!nm||!/^\S+@\S+\.\S+$/.test(em)){alert("Please enter your name and a valid email.");return}if(!$("tc").checked){alert("Please confirm the preview/approval terms.");return}
+const c=calc(),o=ORD(),id="LL-"+(24020+o.length);o.unshift({id,name:nm,what:`${P.size[S.size][0]} · ${P.mat[S.mat][0]} · ${COLS[S.col][1]} × ${c.q}`,total:Math.round(c.total),st:0,brief:$("brief").value.trim()||"(photos only)",files:S.files.length});SAVE(o);$("oid").textContent=id;step(4);$("s3").className="done";board()};
+function resetOrder(){S={files:[],size:1,mat:0,fin:0,col:0,q:1};$("brief").value="";thumbs();render();step(1)}
+function board(){const o=ORD();$("board").innerHTML=ST.map((s,i)=>`<div class="col"><h4>${s}<span>${o.filter(x=>x.st===i).length}</span></h4>${o.filter(x=>x.st===i).map(x=>`<div class="oc"><b>${x.id} · ${x.name.replace(/</g,"&lt;")}</b>${x.what}<div class="small">${String(x.brief).replace(/</g,"&lt;").slice(0,70)}</div><div class="r"><span>${inr(x.total)}</span>${i<4?`<button data-id="${x.id}">Move &rarr;</button>`:"&#10003;"}</div></div>`).join("")}</div>`).join("");
+$("board").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>{const o=ORD();const x=o.find(y=>y.id===b.dataset.id);x.st++;SAVE(o);board()})}
+function ptab(){let h="<tr><th>Size</th><th>Description</th><th>Base price (INR)</th></tr>";P.size.forEach((s,i)=>h+=`<tr><td><b>${s[0]}</b></td><td>${s[1]} · ${s[2]}</td><td><input data-k="size" data-i="${i}" value="${s[3]}"></td></tr>`);
+h+="<tr><th>Material</th><th></th><th>Surcharge %</th></tr>";P.mat.forEach((s,i)=>h+=`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td><input data-k="mat" data-i="${i}" value="${s[2]}"></td></tr>`);
+h+=`<tr><th>Other</th><th></th><th></th></tr><tr><td><b>Design fee</b></td><td>per model</td><td><input data-k="design" value="${P.design}"></td></tr>`;
+$("ptab").innerHTML=h+`<tr><td colspan="3"><button class="btn l" id="rst">Reset to defaults</button></td></tr>`;
+$("ptab").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{const v=parseFloat(inp.value)||0;if(inp.dataset.k==="design")P.design=v;else P[inp.dataset.k][inp.dataset.i][inp.dataset.k==="size"?3:2]=v;localStorage.setItem("ll_prices",JSON.stringify(P));render()});$("rst").onclick=()=>{P=JSON.parse(JSON.stringify(DEF));localStorage.removeItem("ll_prices");ptab();render()}}
+function view(v){["shop","admin","scope"].forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(v==="admin"){board();ptab()}scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>view(b.dataset.v));
+function go(id){$(id).scrollIntoView({behavior:"smooth"})}
+render();
+</script></body></html>

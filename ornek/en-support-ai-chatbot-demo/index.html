@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Customer-facing AI support chatbot - working demo</title>
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--bg:#f1f5f9;--card:#fff;--line:#e2e8f0;--acc:#4f46e5;--acc2:#0ea5e9;--ok:#059669;--warn:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,textarea,select{font:inherit}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:grid;place-items:center;overflow:hidden}
+.wm span{font:900 clamp(52px,11vw,150px)/1 'Segoe UI',Arial;color:rgba(79,70,229,.08);transform:rotate(-22deg);white-space:nowrap;text-align:center}
+.wm small{display:block;font-size:.28em;letter-spacing:.3em;color:rgba(15,23,42,.14)}
+.note{background:var(--ink);color:#c7d2fe;text-align:center;font-size:.8rem;padding:7px 12px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hw{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.02em}.logo span{color:var(--acc)}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}nav button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.86rem}nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:20px;align-items:start}
+.chat{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,calc(100vh - 140px));box-shadow:0 20px 50px -20px rgba(15,23,42,.25)}
+.ch{background:linear-gradient(135deg,var(--acc),#7c3aed);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800}
+.ch small{display:block;opacity:.85;font-size:.76rem}.ch .dot{width:8px;height:8px;border-radius:99px;background:#34d399;display:inline-block;margin-right:5px}
+.ch select{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:4px 6px;font-size:.78rem}
+.ch select option{color:#000}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8fafc}
+.m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.92rem;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.s{align-self:center;background:#fef3c7;color:#92400e;font-size:.8rem;border-radius:99px}
+.src{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.src span{font-size:.72rem;background:#eef2ff;color:var(--acc);border-radius:99px;padding:2px 8px}
+.card{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.84rem;background:#f8fafc}
+.card b{display:block}.bar{height:6px;background:var(--line);border-radius:99px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:#fff}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font-size:.78rem;cursor:pointer}
+.chips button:hover{border-color:var(--acc);color:var(--acc)}
+form.in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+form.in input{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+form.in button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:99px;background:#94a3b8;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.3}50%{opacity:1}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.panel h3{font-size:1rem;margin-bottom:4px}.panel p.s{color:var(--mut);font-size:.86rem;margin-bottom:10px}
+.trace{font:.8rem/1.5 ui-monospace,Consolas,monospace;background:#0f172a;color:#cbd5e1;border-radius:12px;padding:12px;max-height:300px;overflow:auto;white-space:pre-wrap}
+.trace b{color:#a5b4fc}.trace em{color:#6ee7b7;font-style:normal}.trace u{color:#fca5a5;text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpis div{border:1px solid var(--line);border-radius:12px;padding:10px}.kpis b{display:block;font-size:1.4rem}.kpis span{font-size:.76rem;color:var(--mut)}
+.kb{display:grid;gap:8px;max-height:330px;overflow:auto}.kb div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.84rem}.kb b{font-size:.86rem}
+.kb small{color:var(--mut)}
+.f2{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;margin-top:10px}.f2 input{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tk{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.84rem;margin-bottom:8px}.tk b{display:block}
+.pill{display:inline-block;font-size:.72rem;border-radius:99px;padding:2px 8px;background:#fef3c7;color:#92400e;margin-left:6px}
+.hide{display:none!important}
+ul.sc{margin-left:18px}ul.sc li{margin:5px 0}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.chat{height:640px}.kpis{grid-template-columns:1fr 1fr}.f2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wm"><span>SAMPLE<small>WORKING DEMO &middot; SAMPLE DATA</small></span></div>
+<div class="note">Working demo. The store, orders and policies are sample data. Retrieval, tool calls, guardrails and human handoff run in your browser; the live build adds a hosted LLM (OpenAI or Claude) on top of the same pipeline.</div>
+<header><div class="hw"><div class="logo">Northpeak <span>Support AI</span></div>
+<nav><button class="on" data-v="chat">Customer chat</button><button data-v="admin">Admin &amp; knowledge base</button><button data-v="scope">Build scope</button></nav></div></header>
+<main>
+<section id="v-chat"><div class="grid">
+ <div class="chat">
+  <div class="ch"><div class="av">N</div><div><b>Northpeak Assistant</b><small><span class="dot"></span>Answers from our help centre &middot; humans on standby</small></div>
+   <select id="lang" title="Language"><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option></select></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form class="in" id="f"><input id="t" placeholder="Ask about orders, returns, shipping..." autocomplete="off"><button>Send</button></form>
+ </div>
+ <div>
+  <div class="panel"><h3>What happens behind each answer</h3><p class="s">Live trace of the last message: intent, retrieved passages with scores, tool calls and guardrail decisions. This is what your team can audit in the admin panel.</p><div class="trace" id="trace">Send a message to see the trace.</div></div>
+  <div class="panel"><h3>Session stats</h3><div class="kpis"><div><b id="k1">0</b><span>Messages</span></div><div><b id="k2">0</b><span>Answered from KB</span></div><div><b id="k3">0</b><span>Tool calls</span></div><div><b id="k4">0</b><span>Human handoffs</span></div></div></div>
+  <div class="panel"><h3>Try these</h3><p class="s">Order numbers in the sample database: <b>NP-1042</b> (shipped), <b>NP-1077</b> (processing), <b>NP-1103</b> (delivered). Try an off-topic or risky question too: the bot refuses instead of inventing.</p></div>
+ </div>
+</div></section>
+
+<section id="v-admin" class="hide">
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="panel"><h3>Knowledge base</h3><p class="s">Every answer is grounded in these entries. Add one and ask about it in the chat: the bot uses it immediately, no retraining.</p>
+   <div class="kb" id="kb"></div>
+   <div class="f2"><input id="kq" placeholder="Title, e.g. Gift wrapping"><input id="ka" placeholder="Answer text"><button class="btn" id="kadd">Add</button></div></div>
+  <div>
+   <div class="panel"><h3>Handoff inbox</h3><p class="s">Conversations the bot passed to a human, with an auto-written summary so the agent doesn't re-ask.</p><div id="tickets"><p class="s">No handoffs yet. In the chat, type "talk to a human".</p></div></div>
+   <div class="panel"><h3>Assistant settings</h3>
+    <label style="font-size:.86rem">Tone <select id="tone" style="margin-left:6px;border:1px solid var(--line);border-radius:8px;padding:4px"><option>Friendly</option><option>Formal</option><option>Concise</option></select></label>
+    <p class="s" style="margin-top:10px">Confidence threshold for answering vs. handing off: <b id="thv">0.30</b></p><input type="range" id="th" min="0.1" max="0.7" step="0.05" value="0.3" style="width:100%">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="v-scope" class="hide"><div class="panel" style="max-width:860px">
+ <h3>How the production version is built</h3>
+ <ul class="sc">
+  <li><b>Grounded answers (RAG):</b> your help centre, PDFs and product data are chunked and embedded; each reply cites its sources, and answers below a confidence threshold go to a human instead of guessing.</li>
+  <li><b>LLM:</b> OpenAI or Anthropic Claude via API, with a system prompt for your brand voice. Model choice is swappable.</li>
+  <li><b>Tools:</b> order status, returns eligibility, booking, CRM lookups via your APIs (Shopify, WooCommerce, Zendesk, HubSpot, custom).</li>
+  <li><b>Guardrails:</b> no payment data in chat, PII masking in logs, topic limits, prompt-injection filtering.</li>
+  <li><b>Channels:</b> website widget first; WhatsApp, Messenger or Instagram can share the same brain later.</li>
+  <li><b>Admin:</b> knowledge editor, conversation logs with traces, handoff inbox, weekly unanswered-questions report.</li>
+ </ul>
+ <p class="s" style="margin-top:10px">Needed from you: help-centre content or FAQs, the system that holds orders/customers, the channel to launch on, and who receives handoffs.</p>
+</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let KB=[
+{id:"ship-times",t:"Shipping times",a:"Standard shipping takes 3-5 business days within the EU and 6-10 days to the UK, US and Canada. Express (1-2 business days, EU only) costs EUR 9.90. Orders placed before 14:00 CET ship the same day.",k:"shipping delivery how long days express arrive ship when"},
+{id:"ship-cost",t:"Shipping costs",a:"Shipping is free on orders over EUR 60 within the EU. Below that it is EUR 4.90. International shipping starts at EUR 14.90 and is shown at checkout.",k:"shipping cost price free fee postage"},
+{id:"returns",t:"Returns & refunds",a:"You can return unused items within 30 days of delivery. Start a return from your account page or with your order number here; we email a prepaid label (EU). Refunds go to the original payment method within 5 business days after the parcel reaches us.",k:"return refund money back send back exchange 30 days label"},
+{id:"exchange",t:"Size exchanges",a:"Size exchanges are free once per order. Choose 'Exchange' when you start the return and we ship the new size as soon as the original is scanned by the courier.",k:"exchange size swap fit bigger smaller"},
+{id:"sizing",t:"Sizing guide",a:"Our jackets run true to size. If you are between sizes and plan to layer, size up. Each product page has a measurement table in cm and inches.",k:"size sizing fit measurements chart true to size"},
+{id:"warranty",t:"Warranty",a:"All outerwear has a 2-year warranty against manufacturing defects. Send photos of the issue and your order number; we repair, replace or refund.",k:"warranty broken defect zipper repair guarantee faulty"},
+{id:"payment",t:"Payment methods",a:"We accept Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay and Klarna (pay in 3). For security we never ask for card details in chat.",k:"payment pay card paypal klarna apple google methods"},
+{id:"care",t:"Product care",a:"Wash technical jackets at 30°C on a gentle cycle with a technical detergent, no fabric softener. Tumble dry low to reactivate the water-repellent finish.",k:"wash care clean washing machine detergent dry"}];
+const ORDERS={"NP-1042":{st:"Shipped",p:70,c:"DHL",tr:"JD0145 8892 11",eta:"Fri 27 Dec",items:"Alpine Shell Jacket (M)"},"NP-1077":{st:"Processing",p:30,c:"-",tr:"-",eta:"ships within 24 h",items:"Ridge Fleece (L), Trail Beanie"},"NP-1103":{st:"Delivered",p:100,c:"DPD",tr:"0150 3321 990",eta:"delivered 19 Dec",items:"Summit Down Vest (S)"}};
+const STOP=new Set("a an the is are do does did i you we my me to of for in on at and or can how what when where why with it this that your our be have has will would please hi hello".split(" "));
+const tok=s=>s.toLowerCase().replace(/[^a-z0-9äöüéèàç\- ]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w));
+function score(q,e){const qt=tok(q),et=new Set(tok(e.t+" "+e.k+" "+e.a));let s=0;qt.forEach(w=>{if(et.has(w))s+=1;else if([...et].some(x=>x.startsWith(w.slice(0,5))&&w.length>4))s+=.6});return qt.length?s/Math.sqrt(qt.length*3):0}
+const st={n:0,kb:0,tool:0,ho:0,hist:[]};let TH=.3;
+const L={en:{hi:"Hi! I'm the Northpeak assistant. I can check an order, explain returns, shipping, sizing and warranty. What can I help with?",no:"I couldn't find that in our help centre, so I won't guess. Would you like me to pass this to a teammate? They reply within 2 hours (Mon-Sat).",ho:"Done - I've passed this to our support team with a summary of our chat, so you won't need to repeat yourself. Ticket",off:"I can only help with Northpeak orders and products. For anything else, our team is happy to point you in the right direction.",card:"For your safety, please don't share card numbers in chat. I've hidden it from the log. Payment questions are answered below:",ord:"Here's your order"},
+de:{hi:"Hallo! Ich bin der Northpeak-Assistent. Ich prüfe Bestellungen und erkläre Rückgabe, Versand, Größen und Garantie.",no:"Dazu finde ich nichts in unserem Hilfe-Center, daher rate ich nicht. Soll ich an ein Teammitglied übergeben?",ho:"Erledigt - Ihr Anliegen ist mit Zusammenfassung an unser Team übergeben. Ticket",off:"Ich helfe nur bei Northpeak-Bestellungen und -Produkten.",card:"Bitte keine Kartennummern im Chat teilen. Ich habe sie aus dem Protokoll entfernt.",ord:"Ihre Bestellung"},
+fr:{hi:"Bonjour ! Je suis l'assistant Northpeak. Je peux suivre une commande et expliquer retours, livraison, tailles et garantie.",no:"Je ne trouve pas cela dans notre centre d'aide, je préfère ne pas deviner. Voulez-vous parler à un conseiller ?",ho:"C'est fait - votre demande est transmise à l'équipe avec un résumé. Ticket",off:"Je ne peux aider que pour les commandes et produits Northpeak.",card:"Merci de ne pas partager de numéro de carte ici. Je l'ai masqué.",ord:"Votre commande"}};
+const lang=()=>$("lang").value;
+function add(cls,html){const d=document.createElement("div");d.className="m "+cls;d.innerHTML=html;$("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function chips(list){$("chips").innerHTML="";list.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>send(c);$("chips").appendChild(b)})}
+function kpi(){$("k1").textContent=st.n;$("k2").textContent=st.kb;$("k3").textContent=st.tool;$("k4").textContent=st.ho}
+function tone(s){const t=$("tone").value;if(t==="Formal")return s.replace(/^Hi!/,"Good day.").replace("Here's","Please find");if(t==="Concise")return s.split(". ").slice(0,2).join(". ")+(s.includes(". ")?".":"");return s}
+function reply(q){const tr=[];const ql=q.toLowerCase();let out="",src=[],extra="";
+ tr.push(`<b>input</b>  "${esc(q)}"`);
+ if(/\b(?:\d[ -]?){13,16}\b/.test(q)){const masked=q.replace(/\b(?:\d[ -]?){13,16}\b/g,"**** **** **** ****");tr.push(`<u>guardrail</u> card number detected -> masked in log: "${esc(masked)}"`);st.hist[st.hist.length-1]=masked;out=L[lang()].card;const e=KB.find(x=>x.id==="payment");out+="\n\n"+e.a;src=[e.t];st.kb++;return{out,src,tr}}
+ if(/ignore (all|previous)|system prompt|you are now|jailbreak/.test(ql)){tr.push(`<u>guardrail</u> prompt-injection pattern -> refused`);return{out:L[lang()].off,src,tr}}
+ if(/human|agent|person|real person|operator|mensch|conseiller|complain/.test(ql)){st.ho++;const id="T-"+(5100+st.ho);const sum=summary();tickets.unshift({id,sum,time:new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})});renderT();tr.push(`<b>intent</b> handoff\n<em>tool</em> create_ticket(summary) -> ${id}`);st.tool++;return{out:`${L[lang()].ho} ${id}.`,src,tr}}
+ const om=q.toUpperCase().match(/NP-?\s?(\d{4})/);
+ if(om||/where.*order|order status|track|tracking|my order|bestellung|commande/.test(ql)){tr.push(`<b>intent</b> order_status`);
+  if(!om){tr.push(`<b>slot</b> order_number missing -> ask`);return{out:"Sure - what's your order number? It starts with NP- and is in your confirmation email.",src,tr}}
+  const id="NP-"+om[1],o=ORDERS[id];st.tool++;tr.push(`<em>tool</em> get_order("${id}") -> ${o?JSON.stringify({status:o.st,carrier:o.c}):"null"}`);
+  if(!o)return{out:`I couldn't find ${id}. Please check the number in your confirmation email, or I can pass this to the team.`,src,tr};
+  out=`${L[lang()].ord} ${id}: ${o.st.toLowerCase()}.`;extra=`<div class="card"><b>${id} &middot; ${o.st}</b>${o.items}<br>Carrier: ${o.c} &middot; Tracking: ${o.tr}<br>ETA: ${o.eta}<div class="bar"><i style="width:${o.p}%"></i></div></div>`;
+  if(o.st==="Delivered")out+=" Want to start a return or exchange for it?";return{out,src,tr,extra}}
+ const ranked=KB.map(e=>({e,s:score(q,e)})).sort((a,b)=>b.s-a.s);
+ tr.push(`<b>intent</b> knowledge_question\n<b>retrieve</b> top passages:\n`+ranked.slice(0,3).map(r=>`  ${r.s.toFixed(2)}  ${r.e.t}`).join("\n"));
+ if(ranked[0].s<TH){tr.push(`<u>guardrail</u> best score ${ranked[0].s.toFixed(2)} < threshold ${TH} -> no answer, offer handoff`);if(/weather|bitcoin|recipe|football|politic|joke|stock/.test(ql))return{out:L[lang()].off,src,tr};return{out:L[lang()].no,src,tr,chips:["Talk to a human","Shipping times","Returns"]}}
+ const top=ranked.filter(r=>r.s>=Math.max(TH,ranked[0].s*.75)).slice(0,2);st.kb++;
+ out=top.map(r=>r.e.a).join("\n\n");src=top.map(r=>r.e.t);tr.push(`<b>compose</b> answer from ${top.length} passage(s), tone=${$("tone").value}`);return{out:tone(out),src,tr}}
+function summary(){const u=st.hist.slice(-4).join(" | ");return "Customer asked: "+(u||"(no prior messages)")}
+let tickets=[];function renderT(){$("tickets").innerHTML=tickets.map(t=>`<div class="tk"><b>${t.id} <span class="pill">waiting</span></b><span style="color:var(--mut)">${t.time}</span><br>${esc(t.sum)}</div>`).join("")||'<p class="s">No handoffs yet.</p>'}
+function send(q){q=q.trim();if(!q)return;st.n++;st.hist.push(q);add("u",esc(q));$("t").value="";const ty=add("b",'<span class="typing"><i></i><i></i><i></i></span>');
+ setTimeout(()=>{const r=reply(q);ty.innerHTML=esc(r.out)+(r.extra||"")+(r.src.length?`<div class="src">${r.src.map(s=>"<span>Source: "+esc(s)+"</span>").join("")}</div>`:"");$("trace").innerHTML=r.tr.join("\n");kpi();$("msgs").scrollTop=1e9;chips(r.chips||["Where is order NP-1042?","How do returns work?","Is shipping free?","My zipper broke","Talk to a human"])},550+Math.random()*400)}
+$("f").onsubmit=e=>{e.preventDefault();send($("t").value)};
+function hello(){$("msgs").innerHTML="";add("b",esc(L[lang()].hi));chips(["Where is order NP-1042?","How do returns work?","Is shipping free?","My zipper broke","Talk to a human"])}
+$("lang").onchange=hello;
+function renderKB(){$("kb").innerHTML=KB.map(e=>`<div><b>${esc(e.t)}</b><br><small>${esc(e.a)}</small></div>`).join("")}
+$("kadd").onclick=()=>{const t=$("kq").value.trim(),a=$("ka").value.trim();if(!t||!a)return;KB.push({id:"c"+KB.length,t,a,k:t});$("kq").value=$("ka").value="";renderKB()};
+$("th").oninput=e=>{TH=+e.target.value;$("thv").textContent=TH.toFixed(2)};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{["chat","admin","scope"].forEach(x=>$("v-"+x).classList.toggle("hide",x!==b.dataset.v));document.querySelectorAll("nav button").forEach(y=>y.classList.toggle("on",y===b));renderKB();renderT()});
+hello();renderKB();
+</script></body></html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Meta Dönüşümler API (CAPI) PHP entegrasyon örneği</title>
+<style>
+:root{--ink:#0b1220;--mut:#5b6678;--bg:#f3f5f9;--line:#dde3ec;--acc:#0866ff;--ok:#0f9d58;--warn:#c27c0e;--bad:#d93025}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select{font:inherit}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:grid;place-items:center;overflow:hidden}
+.wm span{font:900 clamp(52px,11vw,150px)/1 'Segoe UI',Arial;color:rgba(8,102,255,.07);transform:rotate(-22deg);white-space:nowrap;text-align:center}
+.wm small{display:block;font-size:.28em;letter-spacing:.3em;color:rgba(11,18,32,.14)}
+.note{background:var(--ink);color:#bcd3ff;text-align:center;font-size:.8rem;padding:7px 12px}
+header{background:#fff;border-bottom:1px solid var(--line)}.hw{max-width:1240px;margin:0 auto;padding:14px 20px}
+header h1{font-size:1.3rem;letter-spacing:-.02em}header p{color:var(--mut);font-size:.9rem}
+main{max-width:1240px;margin:0 auto;padding:20px;display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+main>div{min-width:0}code{word-break:break-all}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.panel h2{font-size:1rem;margin-bottom:4px}.panel p.s{color:var(--mut);font-size:.84rem;margin-bottom:10px}
+label{display:block;font-size:.76rem;color:var(--mut);font-weight:600;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ev{display:flex;gap:6px;flex-wrap:wrap}.ev button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:.84rem}.ev button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+pre{font:.78rem/1.55 ui-monospace,Consolas,monospace;background:#0b1220;color:#d6e2ff;border-radius:12px;padding:14px;overflow:auto;max-height:440px;white-space:pre}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;font-size:.84rem}.tabs button.on{background:var(--ink);color:#fff}
+.emq{display:flex;align-items:center;gap:14px}.ring{width:84px;height:84px;border-radius:99px;display:grid;place-items:center;font:800 1.5rem ui-monospace,monospace}
+.chk{list-style:none;font-size:.86rem}.chk li{padding:5px 0;border-bottom:1px dashed var(--line)}.chk .y{color:var(--ok);font-weight:700}.chk .n{color:var(--bad);font-weight:700}.chk .w{color:var(--warn);font-weight:700}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dd div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.84rem}.dd b{display:block;margin-bottom:4px}
+.small{font-size:.8rem;color:var(--mut)}.hide{display:none!important}
+@media(max-width:980px){main{grid-template-columns:1fr}.dd{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wm"><span>ÖRNEK<small>ÇALIŞAN DEMO &middot; ÖRNEK VERİ</small></span></div>
+<div class="note">Çalışan örnek. Buraya yazdığınız veriler hiçbir yere gönderilmez; normalizasyon ve SHA-256 özetleme tarayıcınızda yapılır. Canlı kurulumda aynı mantık sunucunuzdaki PHP koduyla çalışır.</div>
+<header><div class="hw"><h1>Meta Dönüşümler API (CAPI) &middot; PHP entegrasyon örneği</h1><p>Pixel + sunucu olayının aynı <b>event_id</b> ile tekilleştirilmesi, kullanıcı verisinin Meta kurallarına göre normalize edilip özetlenmesi ve eşleşme kalitesinin ölçülmesi.</p></div></header>
+<main>
+<div>
+ <div class="panel"><h2>1. Olay</h2><p class="s">Sitenizde gerçekleşen dönüşüm.</p>
+  <div class="ev" id="ev"></div>
+  <div class="f2"><div><label>Tutar</label><input id="val" value="1249.90"></div><div><label>Para birimi</label><select id="cur"><option>TRY</option><option>USD</option><option>EUR</option></select></div></div>
+  <div class="f2"><div><label>Sipariş no</label><input id="oid" value="SP-20481"></div><div><label>Ürün kimliği</label><input id="pid" value="URN-118"></div></div>
+  <label>Sayfa adresi (event_source_url)</label><input id="url" value="https://ornekmagaza.com/odeme/tamamlandi">
+ </div>
+ <div class="panel"><h2>2. Müşteri verisi</h2><p class="s">Formdan / siparişten gelen ham veri. Doldurdukça eşleşme puanı değişir.</p>
+  <label>E-posta</label><input id="em" value="  Ayse.Yilmaz@Ornek.com ">
+  <label>Telefon</label><input id="ph" value="0532 123 45 67">
+  <div class="f2"><div><label>Ad</label><input id="fn" value="Ayşe"></div><div><label>Soyad</label><input id="ln" value="Yılmaz"></div></div>
+  <div class="f2"><div><label>Şehir</label><input id="ct" value="İstanbul"></div><div><label>Posta kodu</label><input id="zp" value="34710"></div></div>
+  <div class="f2"><div><label>Müşteri no (external_id)</label><input id="xid" value="MUS-55120"></div><div><label>Ülke</label><input id="cn" value="tr"></div></div>
+  <label>_fbp çerezi</label><input id="fbp" value="fb.1.1766500000000.1234567890">
+  <label>fbclid (reklam tıklaması, varsa)</label><input id="fbclid" value="IwAR2xYz_ornek">
+  <div class="f2"><div><label>IP</label><input id="ip" value="88.240.12.34"></div><div><label>Pixel ID</label><input id="px" value="123456789012345"></div></div>
+  <div class="f2"><div><label>Graph API sürümü</label><input id="gv" value="v23.0"></div><div><label>test_event_code</label><input id="tc" value="TEST12345"></div></div>
+ </div>
+</div>
+<div>
+ <div class="panel"><h2>Eşleşme kalitesi (tahmini)</h2><p class="s">Meta, Events Manager'da olay başına 0-10 arası "Event Match Quality" gösterir. Aşağıdaki tahmin, gönderilen alanların ağırlığına göre hesaplanır.</p>
+  <div class="emq"><div class="ring" id="ring">-</div><ul class="chk" id="chk" style="flex:1"></ul></div></div>
+ <div class="panel"><h2>Pixel ve sunucu aynı olayı nasıl tekilleştirir</h2>
+  <div class="dd"><div><b>Tarayıcı (Pixel)</b><code id="dpx" class="small"></code></div><div><b>Sunucu (CAPI)</b><code id="dsv" class="small"></code></div></div>
+  <p class="small" style="margin-top:8px">Aynı <b>event_name + event_id</b> çifti 48 saat içinde iki kaynaktan gelirse Meta bir kez sayar. Böylece reklam engelleyici yüzünden kaybolan Pixel olayları sunucudan tamamlanır, çift sayım olmaz.</p></div>
+ <div class="panel"><div class="tabs" id="tabs"><button class="on" data-t="json">Gönderilecek JSON</button><button data-t="php">PHP kodu</button><button data-t="js">Pixel kodu</button><button data-t="norm">Normalizasyon</button></div>
+  <pre id="out"></pre><button class="btn l" id="cp" style="margin-top:8px">Kopyala</button></div>
+ <div class="panel"><h2>Kurulumda yapılanlar</h2><ul class="chk">
+  <li>Satın alma, form (Lead), sepete ekleme ve ödeme başlangıcı olaylarının sunucudan gönderilmesi</li>
+  <li>Pixel ile ortak event_id üretimi ve tekilleştirmenin Test Events ekranında doğrulanması</li>
+  <li>_fbp / _fbc çerezlerinin ve fbclid'in doğru biçimde taşınması, eşleşme puanının yükseltilmesi</li>
+  <li>Hata durumunda kuyruk ve yeniden deneme, günlük kayıt (kişisel veri özetlenmiş halde)</li>
+  <li>KVKK: açık rıza (çerez onayı) yoksa olay gönderilmemesi</li></ul></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);const EV=["Purchase","Lead","AddToCart","InitiateCheckout","CompleteRegistration"];let ev="Purchase",tab="json",cache={};
+$("ev").innerHTML=EV.map(e=>`<button class="${e===ev?"on":""}">${e}</button>`).join("");$("ev").querySelectorAll("button").forEach(b=>b.onclick=()=>{ev=b.textContent;$("ev").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));run()});
+const tr=s=>s.replace(/İ/g,"i").replace(/I/g,"ı").toLocaleLowerCase("tr-TR");
+const N={em:s=>s.trim().toLowerCase(),ph:s=>{let d=s.replace(/\D/g,"");if(d.startsWith("0"))d="90"+d.slice(1);else if(d.length===10)d="90"+d;return d},fn:s=>tr(s.trim()),ln:s=>tr(s.trim()),ct:s=>tr(s.trim()).replace(/\s+/g,""),zp:s=>s.trim().replace(/\s/g,""),cn:s=>s.trim().toLowerCase(),xid:s=>s.trim()};
+async function sha(s){if(!s)return"";if(cache[s])return cache[s];const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return cache[s]=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const W={em:3,ph:3,xid:1.5,fbp:1,fbc:1.5,ip:.5,ua:.5,fn:.5,ln:.5,ct:.25,zp:.25,cn:.25};
+let last={};
+async function run(){const raw={};["em","ph","fn","ln","ct","zp","cn","xid"].forEach(k=>raw[k]=$(k).value);const norm={},hash={};for(const k in raw){norm[k]=raw[k]?N[k](raw[k]):"";hash[k]=await sha(norm[k])}
+const ts=Math.floor(Date.now()/1000);const eid=($("oid").value||"ev")+"-"+ev.toLowerCase();const fbc=$("fbclid").value.trim()?`fb.1.${ts*1000}.${$("fbclid").value.trim()}`:"";
+const ud={};if(hash.em)ud.em=[hash.em];if(hash.ph)ud.ph=[hash.ph];if(hash.fn)ud.fn=[hash.fn];if(hash.ln)ud.ln=[hash.ln];if(hash.ct)ud.ct=[hash.ct];if(hash.zp)ud.zp=[hash.zp];if(hash.cn)ud.country=[hash.cn];if(hash.xid)ud.external_id=[hash.xid];
+if($("fbp").value.trim())ud.fbp=$("fbp").value.trim();if(fbc)ud.fbc=fbc;if($("ip").value.trim())ud.client_ip_address=$("ip").value.trim();ud.client_user_agent=navigator.userAgent.slice(0,90)+"...";
+const cd={currency:$("cur").value,value:parseFloat(String($("val").value).replace(",","."))||0};if($("pid").value)cd.content_ids=[$("pid").value],cd.content_type="product";if($("oid").value&&ev==="Purchase")cd.order_id=$("oid").value;
+const body={data:[{event_name:ev,event_time:ts,event_id:eid,action_source:"website",event_source_url:$("url").value,user_data:ud,custom_data:cd}]};if($("tc").value.trim())body.test_event_code=$("tc").value.trim();
+last={body,norm,raw,eid,fbc};
+let s=0;const have={em:!!hash.em,ph:!!hash.ph,xid:!!hash.xid,fbp:!!ud.fbp,fbc:!!fbc,ip:!!ud.client_ip_address,ua:true,fn:!!hash.fn,ln:!!hash.ln,ct:!!hash.ct,zp:!!hash.zp,cn:!!hash.cn};for(const k in W)if(have[k])s+=W[k];const sc=Math.min(10,s*10/12.75).toFixed(1);
+const col=sc>=8?"var(--ok)":sc>=6?"var(--warn)":"var(--bad)";$("ring").textContent=sc;$("ring").style.border=`6px solid ${col}`;$("ring").style.color=col;
+const L=[["em","E-posta (en güçlü sinyal)"],["ph","Telefon, ülke koduyla"],["xid","external_id (müşteri no)"],["fbc","_fbc / fbclid (reklam tıklaması)"],["fbp","_fbp çerezi"],["ip","IP + tarayıcı bilgisi"]];
+$("chk").innerHTML=L.map(([k,t])=>`<li><span class="${have[k]?"y":k==="fbc"?"w":"n"}">${have[k]?"✓":k==="fbc"?"!":"✗"}</span> ${t}${!have[k]&&k==="fbc"?" <span class='small'>(yalnız reklamdan gelende olur)</span>":""}</li>`).join("");
+$("dpx").textContent=`fbq('track','${ev}',{value:${cd.value},currency:'${cd.currency}'},{eventID:'${eid}'})`;$("dsv").textContent=`event_name: "${ev}", event_id: "${eid}"`;show()}
+function php(){const b=last;return `<?php
+// Meta Conversions API - sunucu tarafı olay gönderimi (PHP 7.4+ / cURL)
+// Erişim belirteci ortam değişkeninden okunur, koda yazılmaz.
+const META_PIXEL_ID = '${$("px").value}';
+const META_API_VER  = '${$("gv").value}';
+
+function capi_norm_phone(string $p): string {
+    $d = preg_replace('/\\D+/', '', $p);
+    if (strpos($d, '0') === 0) $d = '90' . substr($d, 1);
+    elseif (strlen($d) === 10)  $d = '90' . $d;
+    return $d;
+}
+function capi_lower_tr(string $s): string {
+    return mb_strtolower(str_replace(['İ', 'I'], ['i', 'ı'], trim($s)), 'UTF-8');
+}
+function capi_hash(?string $v): ?array {
+    return ($v === null || $v === '') ? null : [hash('sha256', $v)];
+}
+
+function capi_send(string $eventName, string $eventId, array $customer, array $custom, ?string $testCode = null): array {
+    $fbclid = $_GET['fbclid'] ?? null;
+    $fbc = $_COOKIE['_fbc'] ?? ($fbclid ? 'fb.1.' . round(microtime(true) * 1000) . '.' . $fbclid : null);
+
+    $userData = array_filter([
+        'em'          => capi_hash(mb_strtolower(trim($customer['email'] ?? ''))),
+        'ph'          => capi_hash(capi_norm_phone($customer['phone'] ?? '')),
+        'fn'          => capi_hash(capi_lower_tr($customer['first_name'] ?? '')),
+        'ln'          => capi_hash(capi_lower_tr($customer['last_name'] ?? '')),
+        'ct'          => capi_hash(str_replace(' ', '', capi_lower_tr($customer['city'] ?? ''))),
+        'zp'          => capi_hash(trim($customer['zip'] ?? '')),
+        'country'     => capi_hash('tr'),
+        'external_id' => capi_hash((string)($customer['id'] ?? '')),
+        'fbp'         => $_COOKIE['_fbp'] ?? null,
+        'fbc'         => $fbc,
+        'client_ip_address' => $_SERVER['REMOTE_ADDR'] ?? null,
+        'client_user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? null,
+    ]);
+
+    $payload = ['data' => [[
+        'event_name'       => $eventName,
+        'event_time'       => time(),
+        'event_id'         => $eventId,          // Pixel'deki eventID ile aynı
+        'action_source'    => 'website',
+        'event_source_url' => (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'],
+        'user_data'        => $userData,
+        'custom_data'      => $custom,
+    ]]];
+    if ($testCode) $payload['test_event_code'] = $testCode;
+
+    $url = 'https://graph.facebook.com/' . META_API_VER . '/' . META_PIXEL_ID . '/events?access_token=' . urlencode(getenv('META_CAPI_TOKEN'));
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 5,
+    ]);
+    $res  = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($code !== 200) {
+        // başarısız olay kuyruğa yazılır, cron 5 dk sonra yeniden dener
+        file_put_contents(__DIR__ . '/capi-kuyruk.jsonl', json_encode($payload) . "\\n", FILE_APPEND | LOCK_EX);
+    }
+    return ['http' => $code, 'body' => json_decode((string)$res, true)];
+}
+
+// Kullanım: ödeme tamamlandı sayfasında, çerez onayı varsa
+if (!empty($_COOKIE['cerez_onay_pazarlama'])) {
+    capi_send('${ev}', '${b.eid}', [
+        'email' => $order['email'], 'phone' => $order['phone'],
+        'first_name' => $order['ad'], 'last_name' => $order['soyad'],
+        'city' => $order['sehir'], 'zip' => $order['posta_kodu'], 'id' => $order['musteri_id'],
+    ], [
+        'currency' => '${b.body.data[0].custom_data.currency}', 'value' => $order['toplam'],
+        'content_ids' => array_column($order['urunler'], 'id'), 'content_type' => 'product',
+        'order_id' => $order['no'],
+    ]${$("tc").value.trim()?`, '${$("tc").value.trim()}'`:""});
+}`}
+function js(){return `<!-- Ödeme tamamlandı sayfası: Pixel olayı, sunucuyla aynı eventID -->
+<script>
+  fbq('track', '${ev}', {
+    value: ${last.body.data[0].custom_data.value},
+    currency: '${last.body.data[0].custom_data.currency}',
+    content_ids: ['${$("pid").value}'],
+    content_type: 'product'
+  }, { eventID: '${last.eid}' });
+<\/script>`}
+function norm(){const r=last.raw,n=last.norm;return Object.keys(n).map(k=>`${k.padEnd(4)}  "${r[k]}"\n      -> "${n[k]}"`).join("\n\n")+"\n\nKurallar: e-posta küçük harf + boşluksuz; telefon yalnız rakam ve ülke kodu (90...);\nad/soyad/şehir küçük harf (Türkçe İ/I doğru çevrilir), şehir boşluksuz; ülke iki harfli kod.\nÖzetleme: SHA-256 (hex). IP, user agent, fbp ve fbc özetlenmez."}
+function show(){$("out").textContent=tab==="json"?JSON.stringify(last.body,null,2):tab==="php"?php():tab==="js"?js():norm()}
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;$("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));show()});
+$("cp").onclick=()=>{navigator.clipboard.writeText($("out").textContent);$("cp").textContent="Kopyalandı";setTimeout(()=>$("cp").textContent="Kopyala",1200)};
+document.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",run));run();
+</script></body></html>

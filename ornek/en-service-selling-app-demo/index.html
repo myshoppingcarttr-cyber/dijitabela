@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Service selling web app - working demo</title>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--bg:#fafaf7;--card:#fff;--line:#e5e7eb;--acc:#0f766e;--acc2:#f59e0b;--soft:#ecfdf5}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select,textarea{font:inherit}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:grid;place-items:center;overflow:hidden}
+.wm span{font:900 clamp(52px,11vw,150px)/1 'Segoe UI',Arial;color:rgba(15,118,110,.08);transform:rotate(-22deg);white-space:nowrap;text-align:center}
+.wm small{display:block;font-size:.28em;letter-spacing:.3em;color:rgba(17,24,39,.14)}
+.note{background:var(--ink);color:#a7f3d0;text-align:center;font-size:.8rem;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hw{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em}.logo b{color:var(--acc)}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}nav button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;cursor:pointer;font-size:.86rem}nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cartb{position:relative}.cartb i{position:absolute;top:-6px;right:-6px;background:var(--acc2);color:#111;font-style:normal;font-size:.7rem;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center}
+main{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+.hero{padding:40px 0 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.3vw,3.2rem);line-height:1.04;letter-spacing:-.035em}.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mut);margin:12px 0 18px;font-size:1.05rem}
+.search{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px}
+.search input{flex:1;border:0;outline:0;padding:10px}.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.y{background:var(--acc2);color:#111}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stats b{font-size:1.5rem;display:block}.stats span{color:var(--mut);font-size:.84rem}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.cats button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.86rem}.cats button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.sv:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(17,24,39,.3)}
+.sv .ic{height:120px;display:grid;place-items:center;font-size:2.6rem}
+.sv .b{padding:14px 16px;flex:1;display:flex;flex-direction:column}.sv h3{font-size:1.02rem;letter-spacing:-.01em}.sv p{color:var(--mut);font-size:.86rem;margin:4px 0 10px;flex:1}
+.sv .r{display:flex;justify-content:space-between;align-items:center;font-size:.86rem}.sv .r b{font-size:1rem}
+.tag{font-size:.72rem;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 8px;font-weight:600}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:28px 0 6px}.sub{color:var(--mut);margin-bottom:14px}
+.det{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tier{border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+.tier.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.tier b{display:block}.tier .p{font-size:1.15rem;font-weight:800;margin:4px 0}.tier ul{list-style:none;font-size:.8rem;color:var(--mut)}.tier li:before{content:"\2713  ";color:var(--acc)}
+.addon{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:.9rem}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.slots button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:.8rem;cursor:pointer}.slots button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days{display:flex;gap:6px;overflow:auto;margin-bottom:8px}.days button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;min-width:64px;cursor:pointer;font-size:.78rem}.days button.on{background:var(--ink);color:#fff}
+.line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.tot{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:800;margin:12px 0}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:600}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label.f{display:block;font-size:.78rem;color:var(--mut);margin:10px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+input.t,textarea,select.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.st{font-size:.74rem;border-radius:99px;padding:3px 9px;font-weight:700}.st.n{background:#fef3c7;color:#92400e}.st.c{background:#dbeafe;color:#1e40af}.st.d{background:#dcfce7;color:#166534}
+.small{font-size:.8rem;color:var(--mut)}.hide{display:none!important}
+.ok{text-align:center;padding:26px}.ok .id{font:800 1.5rem ui-monospace,Consolas,monospace;color:var(--acc);margin:6px 0}
+@media(max-width:900px){nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap}.hero,.det{grid-template-columns:1fr}.list{grid-template-columns:1fr 1fr}.tiers{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.f2{grid-template-columns:1fr}}
+@media(max-width:560px){.list{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wm"><span>SAMPLE<small>WORKING DEMO &middot; SAMPLE DATA</small></span></div>
+<div class="note">Working demo prototype. Services, prices and providers are sample data; checkout is simulated and orders are kept only in your browser.</div>
+<header><div class="hw"><div class="logo">Service<b>Desk</b></div>
+<nav><button class="on" data-v="home">Services</button><button data-v="orders">My orders</button><button data-v="admin">Admin</button><button data-v="cart" class="cartb">Cart<i id="cc">0</i></button></nav></div></header>
+<main>
+<section id="v-home">
+ <div class="hero"><div><h1>Book expert help, <span>priced upfront.</span></h1><p>Consulting, design and repair services with clear packages, fixed prices and a booked time slot. No back-and-forth quotes.</p>
+  <div class="search"><input id="q" placeholder="Try: logo, AC repair, tax, website..."><button class="btn" id="qs">Search</button></div></div>
+  <div class="stats"><div><b>3 steps</b><span>Choose a package, pick a slot, pay</span></div><div><b>Fixed</b><span>Price shown before you book</span></div><div><b>Tracked</b><span>Order status &amp; messages in one place</span></div><div><b>Refund rule</b><span>Free cancel up to 24 h before</span></div></div></div>
+ <div class="cats" id="cats"></div>
+ <div class="list" id="list"></div>
+</section>
+
+<section id="v-det" class="hide"><button class="btn l" style="margin-top:18px" onclick="view('home')">&larr; All services</button><div class="det" id="det"></div></section>
+
+<section id="v-cart" class="hide"><h2>Checkout</h2><p class="sub">Review your booking, add details and pay.</p>
+ <div class="det"><div class="panel" id="cartBody"></div>
+ <div class="panel"><h3>Your details</h3>
+  <div class="f2"><div><label class="f">Name</label><input class="t" id="nm" autocomplete="name"></div><div><label class="f">Phone</label><input class="t" id="ph" autocomplete="tel"></div></div>
+  <label class="f">Email</label><input class="t" id="em" type="email" autocomplete="email">
+  <label class="f">Notes for the provider</label><textarea id="nt" rows="3" placeholder="Anything they should know before the session or visit"></textarea>
+  <label class="f">Payment</label><select class="t" id="pm"><option>UPI</option><option>Card</option><option>Netbanking</option><option>Pay after service (repairs only)</option></select>
+  <div class="tot"><span>Total</span><span id="ctot"></span></div>
+  <button class="btn" style="width:100%" id="pay">Pay &amp; confirm booking</button><p class="small" style="margin-top:6px">Live build: Razorpay or Stripe checkout, confirmation email/SMS, calendar invite.</p></div></div>
+ <div class="panel ok hide" id="done"><div style="font-size:2rem">&#10003;</div><h3>Booking confirmed</h3><div class="id" id="oid"></div><p class="small">You'll find it under "My orders" with live status.</p><br><button class="btn" onclick="view('orders')">View my orders</button></div>
+</section>
+
+<section id="v-orders" class="hide"><h2>My orders</h2><p class="sub">Every booking with its status, slot and receipt.</p><div class="panel" style="overflow:auto"><table id="otab"></table></div></section>
+
+<section id="v-admin" class="hide"><h2>Admin</h2><p class="sub">Manage incoming orders and the service catalogue. Changes apply to the storefront immediately.</p>
+ <div class="panel" style="overflow:auto;margin-bottom:16px"><h3 style="margin-bottom:8px">Orders</h3><table id="atab"></table></div>
+ <div class="panel" style="overflow:auto"><h3 style="margin-bottom:8px">Catalogue &amp; base prices</h3><table id="ctab"></table><button class="btn l" style="margin-top:10px" id="rst">Reset sample data</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);const inr=n=>"\u20B9"+Math.round(n).toLocaleString("en-IN");const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DEF=[
+{id:"biz",cat:"Consulting",ic:"\uD83D\uDCC8",bg:"#ecfdf5",t:"Business strategy session",d:"A focused call to fix pricing, positioning or a growth plan.",mode:"Online",p:2499,tiers:[["Basic",1,["45-min video call","Written summary"]],["Standard",1.8,["90-min call","Action plan PDF","1 follow-up email"]],["Premium",3.2,["2 calls","Full 30-day plan","2 weeks chat support"]]],add:[["Recording of the call",299],["Competitor snapshot",999]],faq:[["Who will I talk to?","A vetted consultant with 8+ years in small-business growth."],["Can I reschedule?","Yes, free up to 24 hours before."]]},
+{id:"tax",cat:"Consulting",ic:"\uD83E\uDDFE",bg:"#fefce8",t:"GST & tax filing help",d:"Return filing, GST setup and notices handled by a professional.",mode:"Online",p:1499,tiers:[["Basic",1,["ITR for salaried","Document checklist"]],["Standard",2,["ITR + capital gains","Tax-saving review"]],["Premium",4,["Business/GST return","Notice reply support"]]],add:[["Express (48 h)",499]],faq:[["What documents do I need?","Form 16, bank statements and investment proofs; a checklist is sent after booking."]]},
+{id:"logo",cat:"Design",ic:"\u270F\uFE0F",bg:"#eef2ff",t:"Logo & brand kit",d:"An original logo with colours, fonts and social media sizes.",mode:"Online",p:3999,tiers:[["Basic",1,["2 concepts","2 revisions","PNG + SVG"]],["Standard",1.75,["3 concepts","Unlimited revisions","Brand colours & fonts"]],["Premium",2.75,["4 concepts","Full brand guide","Social kit + business card"]]],add:[["Source files (AI/Figma)",799],["Express 3-day delivery",1299]],faq:[["Do I own the logo?","Yes, full rights transfer on final delivery."]]},
+{id:"web",cat:"Design",ic:"\uD83D\uDCBB",bg:"#f0f9ff",t:"Landing page design",d:"A conversion-focused one-page website, designed and built.",mode:"Online",p:7999,tiers:[["Basic",1,["1 page, 5 sections","Mobile-ready","Contact form"]],["Standard",1.6,["Copywriting","Analytics setup","SEO basics"]],["Premium",2.5,["Booking/payment","3 extra pages","1 month support"]]],add:[["Domain + hosting setup",1499]],faq:[["What do you need from me?","Your logo, photos and a few lines about the business; we guide the rest."]]},
+{id:"ac",cat:"Repairs",ic:"\u2744\uFE0F",bg:"#ecfeff",t:"AC service & repair",d:"Technician visit for servicing, gas check or fault repair.",mode:"At home",p:599,tiers:[["Inspection",1,["Visit + diagnosis","Price for parts upfront"]],["Service",1.65,["Jet wash","Filter clean","Gas pressure check"]],["Repair",2.5,["Fault repair","30-day service warranty"]]],add:[["Gas top-up",1800],["Extra AC unit",449]],faq:[["Are parts included?","Parts are quoted after diagnosis and only fitted with your approval."]]},
+{id:"ph",cat:"Repairs",ic:"\uD83D\uDCF1",bg:"#fdf2f8",t:"Phone screen replacement",d:"Doorstep or pickup screen replacement with warranty.",mode:"Doorstep",p:1999,tiers:[["Compatible",1,["Quality compatible screen","3-month warranty"]],["Original",1.9,["Original part","6-month warranty"]],["Original + care",2.3,["Original part","Tempered glass + case","6-month warranty"]]],add:[["Battery health check",199]],faq:[["How long does it take?","Usually 45-60 minutes at your doorstep."]]}];
+let C=JSON.parse(localStorage.getItem("sd_cat")||"null")||JSON.parse(JSON.stringify(DEF));
+let cart=JSON.parse(localStorage.getItem("sd_cart")||"null");let cat="All";
+const ORD=()=>JSON.parse(localStorage.getItem("sd_orders")||"[]"),SAVE=o=>localStorage.setItem("sd_orders",JSON.stringify(o));
+const STS=["New","Confirmed","Done"];
+function cats(){const all=["All",...new Set(C.map(s=>s.cat))];$("cats").innerHTML=all.map(c=>`<button class="${c===cat?"on":""}">${c}</button>`).join("");$("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.textContent;cats();list()})}
+function list(){const q=$("q").value.toLowerCase().trim();const r=C.filter(s=>(cat==="All"||s.cat===cat)&&(!q||(s.t+" "+s.d+" "+s.cat).toLowerCase().includes(q)));
+$("list").innerHTML=r.map(s=>`<div class="sv" data-id="${s.id}"><div class="ic" style="background:${s.bg}">${s.ic}</div><div class="b"><span><span class="tag">${s.cat}</span> <span class="small">${s.mode}</span></span><h3 style="margin-top:6px">${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="r"><span class="small">from</span><b>${inr(s.p)}</b></div></div></div>`).join("")||'<p class="sub">No services match. Try another word.</p>';
+$("list").querySelectorAll(".sv").forEach(e=>e.onclick=()=>detail(e.dataset.id))}
+let D={};
+function days(){const o=[];const d=new Date();for(let i=1;i<=7;i++){const x=new Date(d);x.setDate(d.getDate()+i);o.push(x)}return o}
+function detail(id){const s=C.find(x=>x.id===id);D={id,tier:1,add:[],day:0,slot:null};view("det");drawDet(s)}
+function priceOf(s,d){return s.p*s.tiers[d.tier][1]+d.add.reduce((a,i)=>a+s.add[i][1],0)}
+function drawDet(s){const ds=days();const busy=k=>((k*7+D.day*3)%5)===0;
+$("det").innerHTML=`<div><div class="panel"><span class="tag">${s.cat}</span> <span class="small">${s.mode}</span><h2 style="margin:8px 0 4px">${esc(s.t)}</h2><p class="sub">${esc(s.d)}</p>
+<h3 style="font-size:1rem">Choose a package</h3><div class="tiers">${s.tiers.map((t,i)=>`<button class="tier ${D.tier===i?"on":""}" data-i="${i}"><b>${t[0]}</b><div class="p">${inr(s.p*t[1])}</div><ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></button>`).join("")}</div>
+<h3 style="font-size:1rem;margin:10px 0 8px">Add-ons</h3>${s.add.map((a,i)=>`<label class="addon"><span><input type="checkbox" data-a="${i}" ${D.add.includes(i)?"checked":""}> ${esc(a[0])}</span><b>+${inr(a[1])}</b></label>`).join("")}</div>
+<div class="panel faq" style="margin-top:16px"><h3 style="font-size:1rem">Questions</h3>${s.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p class="small" style="margin-top:6px">${esc(f[1])}</p></details>`).join("")}<details><summary>What if I need to cancel?</summary><p class="small" style="margin-top:6px">Free cancellation up to 24 hours before the slot; full refund to the original payment method.</p></details></div></div>
+<div class="panel" style="position:sticky;top:76px"><h3 style="font-size:1rem;margin-bottom:8px">Pick a time</h3><div class="days">${ds.map((d,i)=>`<button class="${D.day===i?"on":""}" data-d="${i}">${d.toLocaleDateString("en-IN",{weekday:"short"})}<br><b>${d.getDate()}</b></button>`).join("")}</div>
+<div class="slots">${["09:00","10:30","12:00","13:30","15:00","16:30","18:00","19:30"].map((t,k)=>`<button data-s="${t}" ${busy(k)?"disabled":""} class="${D.slot===t?"on":""}">${t}</button>`).join("")}</div>
+<div class="line" style="margin-top:14px"><span>${s.tiers[D.tier][0]} package</span><span>${inr(s.p*s.tiers[D.tier][1])}</span></div>${D.add.map(i=>`<div class="line"><span>${esc(s.add[i][0])}</span><span>${inr(s.add[i][1])}</span></div>`).join("")}
+<div class="tot"><span>Total</span><span>${inr(priceOf(s,D))}</span></div><button class="btn" style="width:100%" id="book" ${D.slot?"":"disabled"}>${D.slot?"Continue to checkout":"Select a time slot"}</button><p class="small" style="margin-top:6px">Price is fixed. You pay now or after service (repairs).</p></div>`;
+$("det").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{D.tier=+b.dataset.i;drawDet(s)});$("det").querySelectorAll("[data-a]").forEach(b=>b.onchange=()=>{const i=+b.dataset.a;D.add=b.checked?[...D.add,i]:D.add.filter(x=>x!==i);drawDet(s)});
+$("det").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{D.day=+b.dataset.d;D.slot=null;drawDet(s)});$("det").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{D.slot=b.dataset.s;drawDet(s)});
+const bk=$("book");if(bk)bk.onclick=()=>{if(!D.slot)return;cart={...D,date:days()[D.day].toDateString()};localStorage.setItem("sd_cart",JSON.stringify(cart));cc();view("cart")}}
+function cc(){$("cc").textContent=cart?1:0}
+function drawCart(){$("done").classList.add("hide");document.querySelector("#v-cart .det").classList.remove("hide");if(!cart){$("cartBody").innerHTML='<p class="sub">Your cart is empty.</p><button class="btn" onclick="view(\'home\')">Browse services</button>';$("ctot").textContent=inr(0);return}
+const s=C.find(x=>x.id===cart.id);$("cartBody").innerHTML=`<h3>${esc(s.t)}</h3><p class="small">${s.tiers[cart.tier][0]} package &middot; ${cart.date} at ${cart.slot} &middot; ${s.mode}</p><div style="margin-top:12px"><div class="line"><span>Package</span><span>${inr(s.p*s.tiers[cart.tier][1])}</span></div>${cart.add.map(i=>`<div class="line"><span>${esc(s.add[i][0])}</span><span>${inr(s.add[i][1])}</span></div>`).join("")}<div class="line"><span>GST 18% (included)</span><span>${inr(priceOf(s,cart)*18/118)}</span></div></div><button class="btn l" style="margin-top:12px" id="rm">Remove</button>`;
+$("ctot").textContent=inr(priceOf(s,cart));$("rm").onclick=()=>{cart=null;localStorage.removeItem("sd_cart");cc();drawCart()}}
+$("pay").onclick=()=>{if(!cart)return;const nm=$("nm").value.trim(),em=$("em").value.trim();if(!nm||!/^\S+@\S+\.\S+$/.test(em)){alert("Please add your name and a valid email.");return}
+const s=C.find(x=>x.id===cart.id),o=ORD(),id="SD-"+(3100+o.length+1);o.unshift({id,svc:s.t,tier:s.tiers[cart.tier][0],when:cart.date+" "+cart.slot,total:Math.round(priceOf(s,cart)),name:nm,pay:$("pm").value,st:0});SAVE(o);cart=null;localStorage.removeItem("sd_cart");cc();
+document.querySelector("#v-cart .det").classList.add("hide");$("done").classList.remove("hide");$("oid").textContent=id};
+function drawOrders(){const o=ORD();$("otab").innerHTML=`<tr><th>Order</th><th>Service</th><th>When</th><th>Total</th><th>Status</th></tr>`+(o.map(x=>`<tr><td><b>${x.id}</b></td><td>${esc(x.svc)} &middot; ${x.tier}</td><td>${x.when}</td><td>${inr(x.total)}</td><td><span class="st ${["n","c","d"][x.st]}">${STS[x.st]}</span></td></tr>`).join("")||`<tr><td colspan="5" class="small">No orders yet. Book a service to see it here.</td></tr>`)}
+function drawAdmin(){const o=ORD();$("atab").innerHTML=`<tr><th>Order</th><th>Customer</th><th>Service</th><th>When</th><th>Payment</th><th>Total</th><th>Status</th></tr>`+(o.map((x,i)=>`<tr><td><b>${x.id}</b></td><td>${esc(x.name)}</td><td>${esc(x.svc)}</td><td>${x.when}</td><td>${esc(x.pay)}</td><td>${inr(x.total)}</td><td><select data-o="${i}">${STS.map((s,k)=>`<option ${k===x.st?"selected":""} value="${k}">${s}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="7" class="small">No orders yet.</td></tr>`);
+$("atab").querySelectorAll("select").forEach(sl=>sl.onchange=()=>{const o=ORD();o[sl.dataset.o].st=+sl.value;SAVE(o)});
+$("ctab").innerHTML=`<tr><th>Service</th><th>Category</th><th>Mode</th><th>Base price (INR)</th></tr>`+C.map((s,i)=>`<tr><td><b>${esc(s.t)}</b></td><td>${s.cat}</td><td>${s.mode}</td><td><input class="t" style="width:120px" data-p="${i}" value="${s.p}"></td></tr>`).join("");
+$("ctab").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{C[inp.dataset.p].p=parseFloat(inp.value)||0;localStorage.setItem("sd_cat",JSON.stringify(C));list()})}
+$("rst").onclick=()=>{C=JSON.parse(JSON.stringify(DEF));localStorage.removeItem("sd_cat");localStorage.removeItem("sd_orders");seed();drawAdmin();list()};
+function seed(){if(!localStorage.getItem("sd_orders"))SAVE([{id:"SD-3101",svc:"AC service & repair",tier:"Service",when:"Tomorrow 10:30",total:988,name:"Rahul M.",pay:"UPI",st:1},{id:"SD-3100",svc:"Logo & brand kit",tier:"Standard",when:"Mon 15:00",total:6998,name:"Ananya P.",pay:"Card",st:2}])}
+function view(v){["home","det","cart","orders","admin"].forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(v==="cart")drawCart();if(v==="orders")drawOrders();if(v==="admin")drawAdmin();scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>view(b.dataset.v));
+$("qs").onclick=list;$("q").oninput=list;seed();cats();list();cc();
+</script></body></html>
