@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en" dir="ltr" class="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D Hair Transplant Planner · Graft Calculator | XPRIME Hair</title>
+<meta name="description" content="Select transplant zones on a head model and calculate your graft count and donor capacity instantly.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F6F3ED">
+<link rel="canonical" href="https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/en/planner.html">
+<link rel="alternate" hreflang="tr" href="https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/tr/planner.html">
+<link rel="alternate" hreflang="en" href="https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/en/planner.html">
+<link rel="alternate" hreflang="de" href="https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/de/planner.html">
+<link rel="alternate" hreflang="ar" href="https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/ar/planner.html">
+<link rel="alternate" hreflang="x-default" href="https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/tr/planner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPRIME Hair">
+<meta property="og:title" content="3D Hair Transplant Planner · Graft Calculator | XPRIME Hair">
+<meta property="og:description" content="Select transplant zones on a head model and calculate your graft count and donor capacity instantly.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"../assets/js/vendor/three.module.min.js","three/addons/":"../assets/js/vendor/addons/"}}</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=984176">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["MedicalClinic", "MedicalBusiness"], "@id": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/#clinic", "name": "XPRIME Hair", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/en/index.html", "logo": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/logo-sm.png", "image": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/share.jpg", "address": {"@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR"}, "medicalSpecialty": ["Dermatology", "PlasticSurgery"], "availableLanguage": ["tr", "en", "de", "ar"], "sameAs": ["https://www.instagram.com/xprimesacekim/"], "availableService": [{"@type": "MedicalProcedure", "name": "Sapphire FUE"}, {"@type": "MedicalProcedure", "name": "DHI"}, {"@type": "MedicalProcedure", "name": "Beard transplant"}, {"@type": "MedicalProcedure", "name": "Eyebrow transplant"}, {"@type": "MedicalProcedure", "name": "Female hair transplant"}, {"@type": "MedicalProcedure", "name": "PRP and mesotherapy"}]}, {"@type": "WebPage", "name": "3D Hair Transplant Planner · Graft Calculator | XPRIME Hair", "description": "Select transplant zones on a head model and calculate your graft count and donor capacity instantly.", "inLanguage": "en", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/en/planner.html"}]}</script>
+</head>
+<body data-page="planner" data-lang="en">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></symbol>
+ <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.5" opacity=".35"/><path d="M6 10.2l2.6 2.6L14 7.4"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+ <symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+ <symbol id="i-star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.3-4 5.8-.7z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-5.5 4.5-9 10-9s10 3.5 10 9"/><path d="M12 21v3a2 2 0 1 0 4 0M20 20.5v4"/><circle cx="20" cy="26" r="1.6"/></symbol>
+ <symbol id="i-badge" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="13" r="8"/><path d="M11 20l-3 9 8-3 8 3-3-9"/><path d="M12.5 13l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-pack" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="9" width="22" height="18" rx="2"/><path d="M11 9V6h10v3M5 16h22"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M11 19l3 3 6-6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12"/></symbol>
+ <symbol id="i-rotate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8"/><path d="M12 1v3.2H8.8"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></symbol>
+ <symbol id="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="util"><div class="wrap">
+ <div class="util-l"><span>Istanbul · Sapphire FUE and DHI</span><span class="hide-s">Advice every day 09:00–21:00 (GMT+3)</span></div>
+ <div class="util-r">
+  <a href="#" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <nav class="langs" aria-label="Language"><a href="../tr/planner.html" hreflang="tr" lang="tr" data-lang-set="tr">TR</a><a href="../en/planner.html" hreflang="en" lang="en" data-lang-set="en" aria-current="true">EN</a><a href="../de/planner.html" hreflang="de" lang="de" data-lang-set="de">DE</a><a href="../ar/planner.html" hreflang="ar" lang="ar" data-lang-set="ar">AR</a></nav>
+ </div>
+</div></div>
+<header class="hdr" id="hdr">
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="XPRIME Hair · Home"><img class="lc" src="../assets/img/logo-sm.png" alt="XPRIME Hair Transplant" width="240" height="159"><img class="lw" src="../assets/img/logo-beyaz-sm.png" alt="" width="240" height="159"></a>
+  <nav class="nav" aria-label="Menu">
+   <div class="mm" id="mm"><button type="button" aria-expanded="false" aria-controls="mega">Treatments<svg aria-hidden="true" class="chev"><use href="#i-chev"/></svg></button>
+    <div class="mega" id="mega"><div class="wrap">
+     <a class="mega-i" href="fue.html"><img src="../assets/img/fue-t.webp" alt="" width="84" height="84" loading="lazy"><span><b>Sapphire FUE</b><span>Hair transplant, the most common technique</span></span></a>
+     <a class="mega-i" href="dhi.html"><img src="../assets/img/dhi-t.webp" alt="" width="84" height="84" loading="lazy"><span><b>DHI</b><span>Pen implantation, unshaven option</span></span></a>
+     <a class="mega-i" href="beard.html"><img src="../assets/img/sakal-koyu-t.webp" alt="" width="84" height="84" loading="lazy"><span><b>Beard transplant</b><span>Fills gaps and shapes direction</span></span></a>
+     <a class="mega-i" href="eyebrow.html"><img src="../assets/img/kas-firca-t.webp" alt="" width="84" height="84" loading="lazy"><span><b>Eyebrow transplant</b><span>A permanent, natural brow shape</span></span></a>
+     <a class="mega-i" href="women.html"><img src="../assets/img/kadin-dermatoskop-t.webp" alt="" width="84" height="84" loading="lazy"><span><b>Female hair transplant</b><span>Thinning and hairline correction</span></span></a>
+     <a class="mega-i" href="prp.html"><img src="../assets/img/prp-tup-t.webp" alt="" width="84" height="84" loading="lazy"><span><b>PRP and mesotherapy</b><span>Supportive treatment that strengthens roots</span></span></a>
+     <div class="mega-side"><b class="d4">Plan your hair on a 3D model</b><p>Select the zones, see your graft count instantly and send the plan to our surgeon.</p><a class="btn sm line" href="planner.html">Open the 3D planner<span class="ar"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a class="tlink" href="faq.html">Frequently asked questions<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div></div>
+   </div>
+   <a href="results.html">Results</a>
+   <a href="prices.html">Prices</a>
+   <a href="istanbul.html">Istanbul journey</a>
+   <a href="about.html">About us</a>
+   <a href="blog.html">Guide</a>
+  </nav>
+  <span class="hdr-cta"><a class="btn sm" href="analysis.html">Free analysis<span class="ar"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></span>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button>
+ </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+ <a href="index.html">Home</a>
+ <a href="fue.html">Treatments</a>
+ <div class="sub"><a href="fue.html">Sapphire FUE</a><a href="dhi.html">DHI</a><a href="beard.html">Beard transplant</a><a href="eyebrow.html">Eyebrow transplant</a><a href="women.html">Female hair transplant</a><a href="prp.html">PRP and mesotherapy</a></div>
+ <a href="results.html">Results</a>
+ <a href="prices.html">Prices</a>
+ <a href="planner.html">3D planner</a>
+ <a href="istanbul.html">Istanbul journey</a>
+ <a href="about.html">About us</a>
+ <a href="blog.html">Guide</a>
+ <a href="faq.html">FAQ</a>
+ <div class="sub"><a href="../tr/planner.html" hreflang="tr" lang="tr" data-lang-set="tr">Türkçe</a><a href="../en/planner.html" hreflang="en" lang="en" data-lang-set="en">English</a><a href="../de/planner.html" hreflang="de" lang="de" data-lang-set="de">Deutsch</a><a href="../ar/planner.html" hreflang="ar" lang="ar" data-lang-set="ar">العربية</a></div>
+ <a class="btn " href="analysis.html">Free analysis<span class="ar"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</nav>
+<main id="main">
+
+<section class="phead" style="padding-bottom:28px">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">3D planner</span></nav>
+  <div class="phead-grid"><div><h1 class="d1">3D <em>planner</em></h1></div><p class="lead">Drag to turn the head and tap the zones. Each zone updates your graft count instantly, and you can send your plan to our surgeon in one click.</p></div>
+ </div>
+</section>
+<section class="sec tight" style="padding-top:10px">
+ <div class="wrap">
+  <div class="pl-grid">
+   <div class="pl-stage" id="plStage">
+    <canvas id="plCanvas" role="img" aria-label="Drag to rotate, tap a zone to add or remove it"></canvas>
+    <div class="pl-total" aria-live="polite"><small>Grafts in your plan</small><b class="num" id="plTotal">0</b></div>
+    <p class="pl-hint">Drag to rotate, tap a zone to add or remove it</p>
+    <div class="labels" id="plLabels" aria-hidden="true"></div>
+    <div class="pl-tools" role="toolbar" aria-label="3D">
+     <button type="button" data-view="front" class="on" aria-label="Front view">F</button><button type="button" data-view="side" aria-label="Side view">S</button><button type="button" data-view="back" aria-label="Back view">B</button><button type="button" data-view="top" aria-label="Top view">T</button>
+     <span class="sep"></span>
+     <button type="button" data-zoom="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"/></svg></button><button type="button" data-zoom="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><button type="button" data-view="reset" aria-label="Reset view"><svg aria-hidden="true"><use href="#i-rotate"/></svg></button>
+    </div>
+   </div>
+   <aside class="pl-side">
+    <div><div class="pl-label"><span>Graft density</span><b><span class="num" id="dVal">30</span> grafts/cm²</b></div>
+     <input type="range" id="density" min="25" max="50" step="1" value="30" aria-label="Graft density"><div class="range-ends"><span>Natural, lighter</span><span>High density</span></div></div>
+    <div class="tg-row"><button class="tg" type="button" id="tgZones" aria-pressed="true">Zones</button><button class="tg" type="button" id="tgRotate" aria-pressed="true">Rotate</button><button class="tg" type="button" id="tgSim" aria-pressed="false">Result</button></div>
+    <div class="zhead"><span>Transplant zones</span><div><button type="button" id="zAll">Select all</button><button type="button" id="zNone">Clear</button></div></div>
+    <ul class="zlist" id="zlist"></ul>
+    <div><div class="pl-label"><span>Donor capacity</span><b><span class="num" id="dUse">0</span>%</b></div><div class="donor-bar" id="donorBar"><i></i></div><p class="donor-txt" id="donorTxt"></p><p class="warn" id="warn" role="status"></p></div>
+   </aside>
+  </div>
+ </div>
+</section>
+<section class="sec close" aria-labelledby="ps-h">
+ <div class="wrap close-grid">
+  <div><h2 class="d2" id="ps-h">Send your plan <em>to our surgeon</em></h2><p class="lead" style="margin-top:18px">Your zones and graft count are added to your request. Our surgeon reviews the plan within 24 hours.</p><p style="margin-top:22px"><span class="label">Selected zones</span><b id="sumZ">—</b> · <b class="num" id="sumN">0</b></p></div>
+  <div>
+
+<form class="form" id="f-planner" data-form="planner" novalidate>
+ <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <div class="fld"><label for="planner-n">Full name</label><input id="planner-n" name="name" autocomplete="name" placeholder="Your first and last name" required><span class="err-t">Please enter your first and last name.</span></div>
+ <div class="fld"><label for="planner-p">Phone / WhatsApp</label><input id="planner-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="With country code, e.g. +44" required><span class="err-t">Please enter a valid phone number with country code.</span></div>
+ 
+ <div class="fld"><label for="planner-e">Email</label><input id="planner-e" name="email" type="email" autocomplete="email" placeholder="Optional"><span class="err-t">This email address does not look valid.</span></div>
+ <div class="fld"><label for="planner-t">Treatment of interest</label><select id="planner-t" name="treatment"><option>Hair transplant (Sapphire FUE)</option><option>DHI hair transplant</option><option>Beard transplant</option><option>Eyebrow transplant</option><option>Female hair transplant</option><option>PRP / mesotherapy</option><option>Not sure yet</option></select></div>
+ <div class="fld full"><label for="planner-m">Your message</label><textarea id="planner-m" name="message" placeholder="Tell us briefly (optional)"></textarea></div>
+ 
+ <label class="chk full"><input type="checkbox" name="kvkk" required><span>I agree that my details may be processed for my assessment. <a href="privacy.html">Privacy notice</a></span></label>
+ <button class="btn full" type="submit">Send my analysis request<span class="ar"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+</form>
+<div class="ok" id="ok-planner" tabindex="-1" role="status"><h3>We have received your request.</h3><p class="muted" style="margin:0">Your patient coordinator will get back to you within 24 hours. Having your photos ready speeds up the assessment.</p><span class="ref"></span></div></div>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-top">
+   <div><img src="../assets/img/logo-beyaz-sm.png" alt="XPRIME Hair Transplant" width="150" height="99" loading="lazy" decoding="async" style="width:150px"><p class="big">Your hair, yours again.</p><p style="max-width:44ch">Hair, beard and eyebrow transplants in Istanbul, planned by a surgeon. An all-inclusive journey for international patients.</p>
+    <div class="social"><a href="https://www.instagram.com/xprimesacekim/" rel="noopener" target="_blank" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="#" data-wa aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a></div></div>
+   <div><h4>Treatments</h4><ul><li><a href="fue.html">Sapphire FUE</a></li><li><a href="dhi.html">DHI</a></li><li><a href="beard.html">Beard transplant</a></li><li><a href="eyebrow.html">Eyebrow transplant</a></li><li><a href="women.html">Female hair transplant</a></li><li><a href="prp.html">PRP and mesotherapy</a></li></ul></div>
+   <div><h4>Clinic</h4><ul><li><a href="results.html">Results</a></li><li><a href="prices.html">Prices</a></li><li><a href="istanbul.html">Istanbul journey</a></li><li><a href="about.html">About us</a></li><li><a href="blog.html">Guide</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+   <div><h4>Contact</h4><ul><li><a href="analysis.html">Free analysis</a></li><li><a href="planner.html">3D planner</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><span style="display:inline-flex;min-height:36px;align-items:center">Istanbul, Türkiye</span></li><li><span style="display:inline-flex;min-height:36px;align-items:center">Türkçe · English · Deutsch · العربية</span></li></ul></div>
+  </div>
+  <div class="foot-bot"><span>© 2026 XPRIME Hair. All rights reserved.</span><span>Photos and videos on this site are licensed stock imagery; result images are illustrative. They will be replaced with the clinic’s consented patient photos at handover.</span><span><a href="privacy.html">Privacy notice</a></span></div>
+ </div>
+</footer>
+<a class="wa" href="#" data-wa aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="mbar" id="mbar"><a href="#" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a href="analysis.html">Free analysis</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="pt" id="pt" aria-hidden="true"></div>
+<script>window.XP_I18N={"lang": "en", "form": {"e_name": "Please enter your first and last name.", "e_phone": "Please enter a valid phone number with country code.", "e_email": "This email address does not look valid.", "e_kvkk": "Please tick the consent box to continue.", "ref": "Request no.", "sending": "Sending…"}, "wa_toast": "The WhatsApp line will be connected to the clinic’s number at handover. For now, please use the free analysis form.", "defcur": "GBP", "rates": {"EUR": 1, "USD": 1.17, "GBP": 0.86, "TRY": 50.5}, "sym": {"EUR": "€", "USD": "$", "GBP": "£", "TRY": "₺"}, "caps": ["Pre-assessment", "Surgery day", "Twelve months later"], "planner": {"zn": {"hairline": ["Hairline", "Front line and forehead"], "mid": ["Mid-scalp", "In front of the crown"], "crown": ["Crown", "Vertex"], "temples": ["Temples", "Both sides"], "donor": ["Donor", "Extraction area"], "nape": ["Nape", "Extra extraction"]}, "reserve": "reserve", "donor_t": "In this scan, the donor area and nape hold about {n} grafts.", "warn": "The plan exceeds 85% of donor capacity; the surgeon may suggest two sessions.", "nogl": "The 3D view could not start on this device; you can choose zones from the list."}, "video": {"pause": "Pause the video", "play": "Play the video"}, "months": "Month"};</script>
+<script src="../assets/js/config.js?v=984176"></script>
+<script src="../assets/js/vendor/lenis.min.js" defer></script>
+<script src="../assets/js/vendor/gsap.min.js" defer></script>
+<script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/js/site.js?v=984176" defer></script>
+<script type="module" src="../assets/js/planner.js?v=984176"></script>
+</body>
+</html>
