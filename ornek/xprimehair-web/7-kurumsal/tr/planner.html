@@ -25,7 +25,7 @@
 <link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"../assets/js/vendor/three.module.min.js","three/addons/":"../assets/js/vendor/addons/"}}</script>
-<link rel="stylesheet" href="../assets/css/site.css?v=984176">
+<link rel="stylesheet" href="../assets/css/site.css?v=027166">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["MedicalClinic", "MedicalBusiness"], "@id": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/#clinic", "name": "XPRIME Hair", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/tr/index.html", "logo": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/logo-sm.png", "image": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/share.jpg", "address": {"@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR"}, "medicalSpecialty": ["Dermatology", "PlasticSurgery"], "availableLanguage": ["tr", "en", "de", "ar"], "sameAs": ["https://www.instagram.com/xprimesacekim/"], "availableService": [{"@type": "MedicalProcedure", "name": "Safir FUE"}, {"@type": "MedicalProcedure", "name": "DHI"}, {"@type": "MedicalProcedure", "name": "Sakal ekimi"}, {"@type": "MedicalProcedure", "name": "Kaş ekimi"}, {"@type": "MedicalProcedure", "name": "Kadın saç ekimi"}, {"@type": "MedicalProcedure", "name": "PRP ve mezoterapi"}]}, {"@type": "WebPage", "name": "3D Saç Ekimi Planlayıcı · Greft Hesaplama | XPRIME Hair", "description": "Bir baş modeli üzerinde ekim bölgelerini seçin, greft sayınızı ve donör kapasitenizi anında hesaplayın.", "inLanguage": "tr", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/tr/planner.html"}]}</script>
 </head>
@@ -139,13 +139,13 @@
   <div>
 
 <form class="form" id="f-planner" data-form="planner" novalidate>
- <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <input class="hp" type="text" name="xp_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
  <div class="fld"><label for="planner-n">Ad soyad</label><input id="planner-n" name="name" autocomplete="name" placeholder="Adınız ve soyadınız" required><span class="err-t">Lütfen adınızı ve soyadınızı yazın.</span></div>
- <div class="fld"><label for="planner-p">Telefon / WhatsApp</label><input id="planner-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ülke koduyla, ör. +90" required><span class="err-t">Lütfen ülke koduyla geçerli bir telefon numarası yazın.</span></div>
+ <div class="fld"><label for="planner-p">Telefon / WhatsApp</label><input id="planner-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon numaranız" required><span class="err-t">Lütfen geçerli bir telefon numarası yazın ve ülke kodunu seçin.</span></div>
  
  <div class="fld"><label for="planner-e">E-posta</label><input id="planner-e" name="email" type="email" autocomplete="email" placeholder="İsteğe bağlı"><span class="err-t">E-posta adresi geçerli görünmüyor.</span></div>
  <div class="fld"><label for="planner-t">İlgilendiğiniz tedavi</label><select id="planner-t" name="treatment"><option>Saç ekimi (Safir FUE)</option><option>DHI saç ekimi</option><option>Sakal ekimi</option><option>Kaş ekimi</option><option>Kadın saç ekimi</option><option>PRP / mezoterapi</option><option>Henüz emin değilim</option></select></div>
- <div class="fld full"><label for="planner-m">Mesajınız</label><textarea id="planner-m" name="message" placeholder="Kısaca anlatın (isteğe bağlı)"></textarea></div>
+ <div class="fld full"><label for="planner-m">Mesajınız</label><textarea id="planner-m" name="message" maxlength="1000" placeholder="Kısaca anlatın (isteğe bağlı)"></textarea></div>
  
  <label class="chk full"><input type="checkbox" name="kvkk" required><span>Bilgilerimin değerlendirme amacıyla işlenmesini kabul ediyorum. <a href="privacy.html">Aydınlatma metni</a></span></label>
  <button class="btn full" type="submit">Analiz talebimi gönder<span class="ar"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
@@ -171,12 +171,13 @@
 <div class="mbar" id="mbar"><a href="#" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a href="analysis.html">Ücretsiz analiz</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="pt" id="pt" aria-hidden="true"></div>
-<script>window.XP_I18N={"lang": "tr", "form": {"e_name": "Lütfen adınızı ve soyadınızı yazın.", "e_phone": "Lütfen ülke koduyla geçerli bir telefon numarası yazın.", "e_email": "E-posta adresi geçerli görünmüyor.", "e_kvkk": "Devam etmek için onay kutusunu işaretleyin.", "ref": "Talep no", "sending": "Gönderiliyor…"}, "wa_toast": "WhatsApp hattı teslimde kliniğin numarasına bağlanacak. Şimdilik ücretsiz analiz formunu kullanabilirsiniz.", "defcur": "TRY", "rates": {"EUR": 1, "USD": 1.17, "GBP": 0.86, "TRY": 50.5}, "sym": {"EUR": "€", "USD": "$", "GBP": "£", "TRY": "₺"}, "caps": ["Ön değerlendirme", "Operasyon günü", "On iki ay sonra"], "planner": {"zn": {"hairline": ["Saç çizgisi", "Ön hat ve alın"], "mid": ["Orta bölge", "Tepe önü"], "crown": ["Tepe", "Vertex"], "temples": ["Şakaklar", "İki yan"], "donor": ["Donör", "Alım bölgesi"], "nape": ["Ense", "Ek alım"]}, "reserve": "rezerv", "donor_t": "Bu taramada donör ve ense yaklaşık {n} greft taşıyor.", "warn": "Plan donör kapasitesinin %85’ini aşıyor; hekim iki seans önerebilir.", "nogl": "3D görünüm bu cihazda açılamadı; bölgeleri listeden seçebilirsiniz."}, "video": {"pause": "Videoyu durdur", "play": "Videoyu oynat"}, "months": "Ay"};</script>
-<script src="../assets/js/config.js?v=984176"></script>
+<script>window.XP_I18N={"lang": "tr", "form": {"e_name": "Lütfen adınızı ve soyadınızı yazın.", "e_phone": "Lütfen geçerli bir telefon numarası yazın ve ülke kodunu seçin.", "e_email": "E-posta adresi geçerli görünmüyor.", "e_kvkk": "Devam etmek için onay kutusunu işaretleyin.", "ref": "Talep no", "sending": "Gönderiliyor…", "e_send": "Talebiniz gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin; bilgileriniz formda duruyor.", "retry": "Tekrar dene"}, "wa_toast": "WhatsApp hattı teslimde kliniğin numarasına bağlanacak. Şimdilik ücretsiz analiz formunu kullanabilirsiniz.", "defcur": "TRY", "rates": {"EUR": 1, "USD": 1.17, "GBP": 0.86, "TRY": 50.5}, "sym": {"EUR": "€", "USD": "$", "GBP": "£", "TRY": "₺"}, "caps": ["Ön değerlendirme", "Operasyon günü", "On iki ay sonra"], "planner": {"zn": {"hairline": ["Saç çizgisi", "Ön hat ve alın"], "mid": ["Orta bölge", "Tepe önü"], "crown": ["Tepe", "Vertex"], "temples": ["Şakaklar", "İki yan"], "donor": ["Donör", "Alım bölgesi"], "nape": ["Ense", "Ek alım"]}, "reserve": "rezerv", "donor_t": "Bu taramada donör ve ense yaklaşık {n} greft taşıyor.", "warn": "Plan donör kapasitesinin %85’ini aşıyor; hekim iki seans önerebilir.", "nogl": "3D görünüm bu cihazda açılamadı; bölgeleri listeden seçebilirsiniz."}, "video": {"pause": "Videoyu durdur", "play": "Videoyu oynat"}, "months": "Ay"};</script>
+<script src="../assets/js/config.js?v=027166"></script>
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
 <script src="../assets/js/vendor/gsap.min.js" defer></script>
 <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="../assets/js/site.js?v=984176" defer></script>
-<script type="module" src="../assets/js/planner.js?v=984176"></script>
+<script src="../assets/js/xp-phone.js?v=027166" defer></script>
+<script src="../assets/js/site.js?v=027166" defer></script>
+<script type="module" src="../assets/js/planner.js?v=027166"></script>
 </body>
 </html>

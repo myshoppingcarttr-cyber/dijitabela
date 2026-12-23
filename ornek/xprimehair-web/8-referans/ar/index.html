@@ -66,7 +66,7 @@
  <div class="wz-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
  <template id="nw-m"><button type="button" data-lv="II" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><path d="M11 10q4 4 3 7l-4-2zM33 10q-4 4-3 7l4-2z"/></g></svg>II</button><button type="button" data-lv="III" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><path d="M10 11q6 4 5 10l-6-3zM34 11q-6 4-5 10l6-3z"/><path d="M14 6q8-3 16 0l-1 3q-7-2-14 0z"/></g></svg>III</button><button type="button" data-lv="IV" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><path d="M9 12q4-9 13-9t13 9q-3 6-6 8-3-3-7-3t-7 3q-3-2-6-8z"/><circle cx="22" cy="28" r="4"/></g></svg>IV</button><button type="button" data-lv="V" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><path d="M8 13q4-10 14-10t14 10q-2 7-6 10-4-2-8-2t-8 2q-4-3-6-10z"/><circle cx="22" cy="28.5" r="5.5"/></g></svg>V</button><button type="button" data-lv="VI" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><path d="M8 13q4-10 14-10t14 10q0 12-6 19-4 1-8 1t-8-1q-6-7-6-19z"/></g></svg>VI</button><button type="button" data-lv="VII" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><path d="M7.5 15q3-12 14.5-12t14.5 12q0 12-5 20-5 1.5-9.5 1.5t-9.5-1.5q-5-8-5-20z"/></g></svg>VII</button></template><template id="nw-w"><button type="button" data-lv="I" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><path d="M21.2 5h1.6v26h-1.6z"/><path d="M19 8q3-1 6 0v8q-3 1-6 0z" opacity=".55"/></g></svg>نوع I</button><button type="button" data-lv="II" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><ellipse cx="22" cy="15" rx="6" ry="10" opacity=".8"/></g></svg>نوع II</button><button type="button" data-lv="III" aria-pressed="false"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="21" rx="15" ry="17" fill="#5E6E6C"/><g fill="#F2D8C4"><ellipse cx="22" cy="17" rx="10" ry="13"/></g></svg>نوع III</button></template>
  <form id="f-wizard" data-form="wizard" novalidate>
-  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input class="hp" type="text" name="xp_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
   <div class="wz-step on"><p class="q">يرجى اختيار الجنس</p>
    <div class="gsel"><button type="button" class="m" data-g="m" aria-pressed="false"><span class="gi"><svg class="i" aria-hidden="true"><use href="#i-male"/></svg></span>ذكر</button><button type="button" class="w" data-g="w" aria-pressed="false"><span class="gi"><svg class="i" aria-hidden="true"><use href="#i-female"/></svg></span>أنثى</button></div>
    <p class="note" style="margin:0">3 خطوات · دقيقة واحدة · مجاناً</p>
@@ -74,7 +74,7 @@
   <div class="wz-step"><p class="q">أي نمط هو الأقرب لحالتك؟</p><div class="nw" id="wzLv"></div><button type="button" class="wz-back" data-back>رجوع</button></div>
   <div class="wz-step"><div class="estimate" id="wzEst" hidden></div>
    <div class="fld"><label for="wz-n">الاسم الكامل</label><input id="wz-n" name="name" autocomplete="name" required><span class="et">يرجى كتابة الاسم الكامل.</span></div>
-   <div class="fld"><label for="wz-p">الهاتف / واتساب</label><input id="wz-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+90" required><span class="et">يرجى إدخال رقم هاتف صالح مع رمز الدولة.</span></div>
+   <div class="fld"><label for="wz-p">الهاتف / واتساب</label><input id="wz-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="الهاتف / واتساب" required><span class="et">يرجى إدخال رقم هاتف صالح واختيار رمز الدولة.</span></div>
    <label class="chk"><input type="checkbox" name="kvkk" required><span>أوافق على معالجة بياناتي للتقييم المبدئي (<a href="../kvkk.html">إشعار الخصوصية</a>).</span></label>
    <button class="btn btn-p btn-block" type="submit">أرسل تحليلي</button><button type="button" class="wz-back" data-back>رجوع</button>
   </div>
@@ -115,9 +115,9 @@
  <div><h3>لزراعة شعر بمظهر طبيعي</h3><h2 id="bh-1">قدّم الآن!</h2><p>مستشارونا بانتظارك. املأ النموذج وسنتصل بك لتقييم مبدئي مجاني.</p></div>
  <div>
   <form id="f-band1" data-form="hizli-basvuru" novalidate>
-   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input class="hp" type="text" name="xp_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
    <div class="fld"><label class="sr" for="bn1">الاسم الكامل</label><input id="bn1" name="name" autocomplete="name" placeholder="الاسم الكامل" required><span class="et">يرجى كتابة الاسم الكامل.</span></div>
-   <div class="fld"><label class="sr" for="bp1">رقم الهاتف</label><input id="bp1" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" required><span class="et">يرجى إدخال رقم هاتف صالح مع رمز الدولة.</span></div>
+   <div class="fld"><label class="sr" for="bp1">رقم الهاتف</label><input id="bp1" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" required><span class="et">يرجى إدخال رقم هاتف صالح واختيار رمز الدولة.</span></div>
    <label class="chk"><input type="checkbox" name="kvkk" required><span>أوافق على معالجة بياناتي للتقييم المبدئي (<a href="../kvkk.html">إشعار الخصوصية</a>).</span></label>
    <button class="btn btn-g" type="submit">إرسال</button>
   </form>
@@ -136,9 +136,9 @@
  <div><h3>لزراعة شعر بمظهر طبيعي</h3><h2 id="bh-2">قدّم الآن!</h2><p>مستشارونا بانتظارك. املأ النموذج وسنتصل بك لتقييم مبدئي مجاني.</p></div>
  <div>
   <form id="f-band2" data-form="hizli-basvuru" novalidate>
-   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input class="hp" type="text" name="xp_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
    <div class="fld"><label class="sr" for="bn2">الاسم الكامل</label><input id="bn2" name="name" autocomplete="name" placeholder="الاسم الكامل" required><span class="et">يرجى كتابة الاسم الكامل.</span></div>
-   <div class="fld"><label class="sr" for="bp2">رقم الهاتف</label><input id="bp2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" required><span class="et">يرجى إدخال رقم هاتف صالح مع رمز الدولة.</span></div>
+   <div class="fld"><label class="sr" for="bp2">رقم الهاتف</label><input id="bp2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" required><span class="et">يرجى إدخال رقم هاتف صالح واختيار رمز الدولة.</span></div>
    <label class="chk"><input type="checkbox" name="kvkk" required><span>أوافق على معالجة بياناتي للتقييم المبدئي (<a href="../kvkk.html">إشعار الخصوصية</a>).</span></label>
    <button class="btn btn-g" type="submit">إرسال</button>
   </form>
@@ -180,9 +180,9 @@
  <div><h3>لزراعة شعر بمظهر طبيعي</h3><h2 id="bh-3">قدّم الآن!</h2><p>مستشارونا بانتظارك. املأ النموذج وسنتصل بك لتقييم مبدئي مجاني.</p></div>
  <div>
   <form id="f-band3" data-form="hizli-basvuru" novalidate>
-   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input class="hp" type="text" name="xp_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
    <div class="fld"><label class="sr" for="bn3">الاسم الكامل</label><input id="bn3" name="name" autocomplete="name" placeholder="الاسم الكامل" required><span class="et">يرجى كتابة الاسم الكامل.</span></div>
-   <div class="fld"><label class="sr" for="bp3">رقم الهاتف</label><input id="bp3" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" required><span class="et">يرجى إدخال رقم هاتف صالح مع رمز الدولة.</span></div>
+   <div class="fld"><label class="sr" for="bp3">رقم الهاتف</label><input id="bp3" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" required><span class="et">يرجى إدخال رقم هاتف صالح واختيار رمز الدولة.</span></div>
    <label class="chk"><input type="checkbox" name="kvkk" required><span>أوافق على معالجة بياناتي للتقييم المبدئي (<a href="../kvkk.html">إشعار الخصوصية</a>).</span></label>
    <button class="btn btn-g" type="submit">إرسال</button>
   </form>
@@ -220,8 +220,9 @@
 </footer>
 <div class="wa"><span class="bub">تحتاج مساعدة؟ <b>راسلنا</b></span><a href="#" data-wa aria-label="WhatsApp"><svg class="i f" aria-hidden="true"><use href="#i-wa"/></svg></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>window.XP_I18N={"lang": "ar", "form": {"e_name": "يرجى كتابة الاسم الكامل.", "e_phone": "يرجى إدخال رقم هاتف صالح مع رمز الدولة.", "e_email": "البريد الإلكتروني غير صالح.", "ref": "رقم الطلب", "est": "العدد التقديري للبصيلات", "est_n": "تقدير أولي؛ يحدد الطبيب العدد الدقيق من صورك.", "sending": "جارٍ الإرسال…", "fail_h": "تعذّر إرسال طلبك الآن.", "fail_p": "قد تكون هناك مشكلة في الاتصال. تم حفظ بياناتك على هذا الجهاز وستُرسل تلقائياً. يمكنك المحاولة مرة أخرى أو مراسلتنا عبر واتساب.", "retry": "أعد المحاولة"}, "wa_toast": "سيتم ربط خط واتساب برقم العيادة عند الإطلاق. يرجى استخدام النموذج حالياً.", "wa_msg": "مرحباً، أود الحصول على معلومات حول زراعة الشعر.", "planner": {"zn": {"hairline": ["Saç çizgisi", "Ön hat ve alın"], "mid": ["Orta bölge", "Tepe önü"], "crown": ["Tepe", "Vertex"], "temples": ["Şakaklar", "İki yan"], "donor": ["Donör", "Alım bölgesi"], "nape": ["Ense", "Ek alım"]}, "reserve": "rezerv", "donor_t": "Bu modelde donör ve ense yaklaşık {n} greft taşıyor (örnek değer).", "warn": "Plan donör kapasitesinin %85’ini aşıyor; hekim iki seans ya da yoğunluk dağılımı önerebilir.", "nogl": "3D görünüm bu cihazda açılamadı; bölgeleri listeden seçebilirsiniz."}};window.XP_BASE="../";</script>
+<script>window.XP_I18N={"lang": "ar", "form": {"e_name": "يرجى كتابة الاسم الكامل.", "e_phone": "يرجى إدخال رقم هاتف صالح واختيار رمز الدولة.", "e_email": "البريد الإلكتروني غير صالح.", "ref": "رقم الطلب", "est": "العدد التقديري للبصيلات", "est_n": "تقدير أولي؛ يحدد الطبيب العدد الدقيق من صورك.", "sending": "جارٍ الإرسال…", "fail_h": "تعذّر إرسال طلبك الآن.", "fail_p": "قد تكون هناك مشكلة في الاتصال. تم حفظ بياناتك على هذا الجهاز وستُرسل تلقائياً. يمكنك المحاولة مرة أخرى أو مراسلتنا عبر واتساب.", "retry": "أعد المحاولة"}, "wa_toast": "سيتم ربط خط واتساب برقم العيادة عند الإطلاق. يرجى استخدام النموذج حالياً.", "wa_msg": "مرحباً، أود الحصول على معلومات حول زراعة الشعر.", "planner": {"zn": {"hairline": ["Saç çizgisi", "Ön hat ve alın"], "mid": ["Orta bölge", "Tepe önü"], "crown": ["Tepe", "Vertex"], "temples": ["Şakaklar", "İki yan"], "donor": ["Donör", "Alım bölgesi"], "nape": ["Ense", "Ek alım"]}, "reserve": "rezerv", "donor_t": "Bu modelde donör ve ense yaklaşık {n} greft taşıyor (örnek değer).", "warn": "Plan donör kapasitesinin %85’ini aşıyor; hekim iki seans ya da yoğunluk dağılımı önerebilir.", "nogl": "3D görünüm bu cihazda açılamadı; bölgeleri listeden seçebilirsiniz."}};window.XP_BASE="../";</script>
 <script src="../assets/js/config.js"></script>
+<script src="../assets/js/xp-phone.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
 </html>

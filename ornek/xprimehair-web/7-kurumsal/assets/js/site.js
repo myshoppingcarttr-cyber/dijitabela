@@ -130,20 +130,59 @@
 
   /* formlar → CRM köprüsü */
   const isName = v => v.trim().split(/\s+/).length >= 2 && v.trim().length >= 4;
-  const isPhone = v => v.replace(/[^\d]/g, '').length >= 10;
+  const isPhoneRaw = v => v.replace(/[^\d]/g, '').length >= 10; // ülke seçici yoksa yedek kural
   const isMail = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const refNo = () => 'XP-' + Date.now().toString(36).toUpperCase().slice(-6);
-  function pushLead(lead) {
-    try { const k = 'xp-web-inbox'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(lead); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {}
-    if (C.CRM_API_URL) {
-      try { fetch(C.CRM_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), mode: 'cors', keepalive: true }).catch(() => {}); } catch (e) {}
-    }
+  const TX = {
+    tr: { ph_bad: 'Yalnız JPG, PNG, WEBP veya HEIC ve en fazla 8 MB fotoğraf eklenebilir.', ph_up: 'Fotoğraflar yükleniyor…', ph_fail: 'Fotoğraflarınız yüklenemedi, ancak başvurunuz alındı. Lütfen fotoğraflarınızı WhatsApp’tan gönderin.', ph_wa: 'Fotoğrafları WhatsApp’tan gönder', ph_local: 'Fotoğraflarınızı WhatsApp’tan göndermeniz gerekir.' },
+    en: { ph_bad: 'Only JPG, PNG, WEBP or HEIC photos up to 8 MB can be added.', ph_up: 'Uploading photos…', ph_fail: 'Your photos could not be uploaded, but your request was received. Please send your photos via WhatsApp.', ph_wa: 'Send photos via WhatsApp', ph_local: 'Please send your photos via WhatsApp.' },
+    de: { ph_bad: 'Es können nur JPG-, PNG-, WEBP- oder HEIC-Fotos bis 8 MB hinzugefügt werden.', ph_up: 'Fotos werden hochgeladen …', ph_fail: 'Ihre Fotos konnten nicht hochgeladen werden, Ihre Anfrage ist aber eingegangen. Bitte senden Sie die Fotos per WhatsApp.', ph_wa: 'Fotos per WhatsApp senden', ph_local: 'Bitte senden Sie Ihre Fotos per WhatsApp.' },
+    ar: { ph_bad: 'يمكن إضافة صور JPG أو PNG أو WEBP أو HEIC فقط وبحجم لا يتجاوز 8 ميغابايت.', ph_up: 'جارٍ رفع الصور…', ph_fail: 'تعذّر رفع صورك، لكن تم استلام طلبك. يرجى إرسال الصور عبر واتساب.', ph_wa: 'أرسل الصور عبر واتساب', ph_local: 'يرجى إرسال صورك عبر واتساب.' }
+  };
+  const T = TX[I.lang] || TX.tr;
+  /* Gönderim: CRM_API_URL boşsa yalnız yerel kutu (xp-web-inbox, eski davranış). Doluysa POST; hata olursa talep xp-web-outbox kuyruğunda bekler ve
+     çevrim içi olunca, sayfa açılınca ve 60 sn'de bir yeniden denenir (8-referans ile aynı mantık). Aynı ref → CRM'de tek kayıt (sunucu da ref ile idempotent). Başarıda kişisel veri cihazda tutulmaz. */
+  const INBOX = 'xp-web-inbox', OUTBOX = 'xp-web-outbox';
+  const readK = k => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const writeK = (k, a) => { try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} };
+  const dropQ = ref => writeK(OUTBOX, readK(OUTBOX).filter(x => x.ref !== ref));
+  const queue = lead => { const q = readK(OUTBOX).filter(x => x.ref !== lead.ref); q.push(lead); writeK(OUTBOX, q); };
+  function post(lead) {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(() => { if (ctl) ctl.abort(); }, 20000);
+    return fetch(C.CRM_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), mode: 'cors', signal: ctl ? ctl.signal : undefined })
+      .then(r => { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(() => ({})); }, e => { clearTimeout(to); throw e; });
   }
-  window.XP_PUSH = pushLead;
+  let flushing = false;
+  function flush() {
+    if (!C.CRM_API_URL || flushing) return; const q = readK(OUTBOX); if (!q.length) return;
+    flushing = true;
+    q.reduce((pr, lead) => pr.then(() => post(lead).then(() => dropQ(lead.ref)).catch(() => {})), Promise.resolve()).then(() => { flushing = false; });
+  }
+  if (C.CRM_API_URL) { flush(); addEventListener('online', flush); setInterval(flush, 60000); }
+  // Promise<{ok, data}>: CRM bağlı değilse (yalnız yerel kutu) ok:true, local:true; bağlıysa yalnız sunucu 2xx yanıtında ok:true. Ağ hatası / 4xx / 5xx = ok:false ("gönderildi" gösterilmez, talep kuyrukta bekler).
+  function pushLead2(lead) {
+    if (!C.CRM_API_URL) { writeK(INBOX, readK(INBOX).filter(x => x.ref !== lead.ref).concat([Object.assign({}, lead, { crm: 'local' })])); return Promise.resolve({ ok: true, local: true, data: {} }); }
+    return post(lead).then(d => { dropQ(lead.ref); return { ok: true, data: d || {} }; }).catch(() => { queue(lead); return { ok: false }; });
+  }
+  window.XP_PUSH = lead => pushLead2(lead).then(r => r.ok);
+  const kvkkOk = f => !!(f.elements.kvkk && f.elements.kvkk.checked);
+  // telefon: ülke seçici varsa "+4915123456789" + ISO-2 ülke; yoksa yazıldığı gibi
+  const phoneOf = f => { const i = f.elements.phone; return i && i.xpPhone ? { phone: i.xpPhone.value(), country: i.xpPhone.iso() } : { phone: i ? i.value.trim() : '', country: '' }; };
+  const waLink = () => (C.WHATSAPP ? 'https://wa.me/' + String(C.WHATSAPP).replace(/\D/g, '') : '');
+  // Gönder: başarılıysa ok(data); başarısızsa formda hata + "yeniden dene" (form kapanmaz, kullanıcı verisi kaybolmaz)
+  function sendLead(f, lead, ok, btn) {
+    if (f.dataset.busy) return;
+    const old = btn ? btn.textContent : '', setErr = m => { let p = $('.send-err', f); if (!m) { if (p) p.remove(); return; } if (!p) { p = document.createElement('p'); p.className = 'send-err'; p.setAttribute('role', 'alert'); (btn && btn.parentNode ? btn.parentNode : f).insertBefore(p, btn || null); } p.textContent = m; };
+    f.dataset.busy = '1'; setErr(''); if (btn) { btn.disabled = true; btn.textContent = (I.form && I.form.sending) || '…'; }
+    pushLead2(lead).then(r => {
+      delete f.dataset.busy; if (btn) { btn.disabled = false; btn.textContent = old; }
+      if (r.ok) ok(r); else { setErr((I.form && I.form.e_send) || 'Gönderilemedi. Lütfen tekrar deneyin.'); if (btn) { btn.textContent = (I.form && I.form.retry) || old; } toast((I.form && I.form.e_send) || 'Gönderilemedi.'); }
+    });
+  }
   function validate(f) {
     let ok = true;
-    const chk = (name, fn) => { const i = f.elements[name]; if (!i) return; const fl = i.closest('.fld'); const good = fn(i.value); fl.classList.toggle('err', !good); if (!good && ok) { i.focus(); ok = false; } };
-    chk('name', isName); chk('phone', isPhone); chk('email', isMail);
+    const chk = (name, fn) => { const i = f.elements[name]; if (!i) return; const fl = i.closest('.fld'); const good = fn(i.value, i); fl.classList.toggle('err', !good); if (!good && ok) { i.focus(); ok = false; } };
+    chk('name', isName); chk('phone', (v, i) => i.xpPhone ? i.xpPhone.valid() : isPhoneRaw(v)); chk('email', isMail);
     const k = f.elements.kvkk; if (k) { const l = k.closest('.chk'); l.classList.toggle('err', !k.checked); if (!k.checked && ok) { k.focus(); ok = false; } }
     return ok;
   }
@@ -156,14 +195,15 @@
     if (f.dataset.form === 'wiz') return;
     f.addEventListener('submit', e => {
       e.preventDefault();
-      if (f.elements.website && f.elements.website.value) return;
+      if ((f.elements.website && f.elements.website.value) || (f.elements.xp_trap && f.elements.xp_trap.value)) return;
       if (!validate(f)) return;
-      const ref = refNo(), g = n => (f.elements[n] ? f.elements[n].value.trim() : '');
-      const lead = { ref, name: g('name'), phone: g('phone'), email: g('email'), treatment: g('treatment'), message: g('message'), source: 'web', site: C.SITE_ID || '7-kurumsal', form: f.dataset.form, lang: I.lang, page: location.pathname.split('/').pop(), created: new Date().toISOString() };
-      if (f.dataset.form === 'planner' && window.__xp) { lead.grafts = window.__xp.total(); lead.zones = window.__xp.zones(); lead.form = 'planlayici'; }
-      pushLead(lead); done(f, ref);
+      const ref = f.dataset.ref || (f.dataset.ref = refNo()), g = n => (f.elements[n] ? f.elements[n].value.trim() : ''), ph = phoneOf(f); // aynı talep (yeniden dene) aynı numarayla gider
+      const lead = { ref, name: g('name'), phone: ph.phone, country: ph.country, email: g('email'), treatment: g('treatment'), message: g('message'), kvkk: kvkkOk(f), source: 'web', site: C.SITE_ID || '7-kurumsal', form: f.dataset.form, lang: I.lang, page: location.pathname.split('/').pop(), created: new Date().toISOString() };
+      // planlayıcı bölgeleri okunur metin olarak gider ("Ön saç çizgisi (1.200)"); [object Object] olmaz
+      if (f.dataset.form === 'planner' && window.__xp) { lead.grafts = window.__xp.total(); lead.zones = window.__xp.zones().map(z => z.name + ' (' + z.grafts + ')'); lead.form = 'planlayici'; }
+      sendLead(f, lead, () => done(f, ref), $('button[type=submit]', f));
     });
-    $$('input,select,textarea', f).forEach(i => i.addEventListener('input', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); const c = i.closest('.chk'); if (c) c.classList.remove('err'); }));
+    $$('input,select,textarea', f).forEach(i => { i.addEventListener('input', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); const c = i.closest('.chk'); if (c) c.classList.remove('err'); }); i.addEventListener('xp-phone', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); }); });
   });
 
   /* analiz sihirbazı */
@@ -192,8 +232,14 @@
     const nf = new Intl.NumberFormat(I.lang === 'ar' ? 'en-US' : I.lang);
     function est() { const r = gender === 'm' ? NWG[nw] : FWG[fw]; $('#estN').textContent = nf.format(r[0]) + '–' + nf.format(r[1]); return r; }
     est();
+    /* fotoğraflar: seçimde tür/boyut denetimi (yalnız JPG/PNG/WEBP/HEIC, ≤ 8 MB); gerçek yükleme gönderimde (CRM'e /api/web-lead/photo) */
+    const PH_OK = /^(image\/(jpeg|png|webp|heic|heif))$/i, PH_EXT = /\.(jpe?g|png|webp|heic|heif)$/i, PH_MAX = 8 * 1024 * 1024;
+    const phOk = f => (PH_OK.test(f.type) || (!f.type && PH_EXT.test(f.name))) && f.size > 0 && f.size <= PH_MAX;
+    const phNote = $('#wPhNote') || (() => { const p = document.createElement('p'); p.id = 'wPhNote'; p.className = 'send-err'; p.setAttribute('role', 'alert'); p.hidden = true; const d = $('.drop', wiz); d.parentNode.insertBefore(p, d.nextSibling); return p; })();
     $$('.drop input').forEach(inp => inp.addEventListener('change', () => {
       const f = inp.files && inp.files[0]; const l = inp.closest('label'); const old = $('img', l); if (old) old.remove();
+      phNote.hidden = true;
+      if (f && !phOk(f)) { inp.value = ''; phNote.textContent = T.ph_bad; phNote.hidden = false; return; }
       if (f) { const im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(f); l.appendChild(im); }
     }));
     function go(n) {
@@ -204,15 +250,40 @@
       const w = $('#wiz'); if (w.getBoundingClientRect().top < 60) w.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
     }
     next.addEventListener('click', () => go(s + 1)); back.addEventListener('click', () => go(s - 1));
+    // fotoğraf yükleme: sıralı; her biri başarısız olabilir, lead zaten kayıtlı. Sonuç /photo-done ile CRM'e bildirilir (başarısızsa nota "Fotoğraf yüklenemedi" düşer).
+    function upload(files, data, btn) {
+      const base = C.CRM_API_URL.replace(/\/+$/, ''), id = encodeURIComponent(data.id), t = encodeURIComponent(data.photoToken);
+      let bad = 0, why = '', i = 0;
+      const one = () => {
+        if (i >= files.length) return Promise.resolve();
+        const f = files[i], n = ++i;
+        if (btn) btn.textContent = T.ph_up + ' ' + n + '/' + files.length;
+        return fetch(base + '/photo?id=' + id + '&t=' + t + '&slot=' + n + '&name=' + encodeURIComponent(f.name), { method: 'POST', headers: { 'Content-Type': f.type && PH_OK.test(f.type) ? f.type : 'application/octet-stream' }, body: f, mode: 'cors' })
+          .then(r => { if (!r.ok) { bad++; why = 'HTTP ' + r.status; } }, e => { bad++; why = 'ağ hatası'; }).then(one);
+      };
+      return one().then(() => fetch(base + '/photo-done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: data.id, t: data.photoToken, failed: bad, reason: why }), mode: 'cors' }).catch(() => {})).then(() => bad);
+    }
+    function photoNotice(show) {
+      const box = $('#ok-wiz'); if (!box) return; let p = $('.ph-fail', box); if (p) p.remove(); if (!show) return;
+      p = document.createElement('p'); p.className = 'ph-fail'; p.setAttribute('role', 'status'); p.textContent = (C.CRM_API_URL ? T.ph_fail : T.ph_local) + ' ';
+      const w = waLink(); if (w) { const a = document.createElement('a'); a.href = w; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T.ph_wa; p.appendChild(a); }
+      box.appendChild(p);
+    }
     wiz.addEventListener('submit', e => {
       e.preventDefault();
-      if (wiz.elements.website.value) return;
+      if ((wiz.elements.website && wiz.elements.website.value) || (wiz.elements.xp_trap && wiz.elements.xp_trap.value)) return;
       if (!validate(wiz)) return;
-      const ref = refNo(), r = est(), g = n => wiz.elements[n].value.trim();
-      const photos = $$('.drop input').filter(i => i.files && i.files.length).length;
-      pushLead({ ref, name: g('name'), phone: g('phone'), email: g('email'), treatment: g('treatment'), gender, norwood: gender === 'm' ? nw : 'F' + (fw + 1), since: g('since'),
-        grafts: Math.round((r[0] + r[1]) / 2), graftRange: r, photos, channel: ch, source: 'web', site: C.SITE_ID || '7-kurumsal', form: 'analiz', lang: I.lang, created: new Date().toISOString() });
-      $('.wiz-prog').hidden = true; done(wiz, ref);
+      const ref = wiz.dataset.ref || (wiz.dataset.ref = refNo()), r = est(), g = n => wiz.elements[n].value.trim(), ph = phoneOf(wiz);
+      const files = $$('.drop input').map(i => i.files && i.files[0]).filter(f => f && phOk(f)).slice(0, 4);
+      const btn = $('#wSend'), label = btn.textContent;
+      sendLead(wiz, { ref, name: g('name'), phone: ph.phone, country: ph.country, email: g('email'), treatment: g('treatment'), kvkk: kvkkOk(wiz), gender, norwood: gender === 'm' ? nw : 'F' + (fw + 1), since: g('since'),
+        grafts: Math.round((r[0] + r[1]) / 2), graftRange: r, photos: files.length, channel: ch, source: 'web', site: C.SITE_ID || '7-kurumsal', form: 'analiz', lang: I.lang, page: location.pathname.split('/').pop(), created: new Date().toISOString() }, res => {
+        const fin = failed => { $('.wiz-prog').hidden = true; done(wiz, ref); photoNotice(failed); };
+        if (!files.length) return fin(false);
+        if (res.local || !res.data || !res.data.photoToken) return fin(true); // CRM bağlı değil / yükleme anahtarı yok → "WhatsApp'tan gönderin"
+        btn.disabled = true; wiz.dataset.busy = '1';
+        upload(files, res.data, btn).then(bad => { delete wiz.dataset.busy; btn.disabled = false; btn.textContent = label; fin(bad > 0); }, () => { delete wiz.dataset.busy; btn.disabled = false; btn.textContent = label; fin(true); });
+      }, btn);
     });
   }
 

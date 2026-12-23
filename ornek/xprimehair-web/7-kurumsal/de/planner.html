@@ -25,7 +25,7 @@
 <link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"../assets/js/vendor/three.module.min.js","three/addons/":"../assets/js/vendor/addons/"}}</script>
-<link rel="stylesheet" href="../assets/css/site.css?v=984176">
+<link rel="stylesheet" href="../assets/css/site.css?v=027166">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["MedicalClinic", "MedicalBusiness"], "@id": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/#clinic", "name": "XPRIME Hair", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/de/index.html", "logo": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/logo-sm.png", "image": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/share.jpg", "address": {"@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR"}, "medicalSpecialty": ["Dermatology", "PlasticSurgery"], "availableLanguage": ["tr", "en", "de", "ar"], "sameAs": ["https://www.instagram.com/xprimesacekim/"], "availableService": [{"@type": "MedicalProcedure", "name": "Saphir-FUE"}, {"@type": "MedicalProcedure", "name": "DHI"}, {"@type": "MedicalProcedure", "name": "Barttransplantation"}, {"@type": "MedicalProcedure", "name": "Augenbrauentransplantation"}, {"@type": "MedicalProcedure", "name": "Haartransplantation für Frauen"}, {"@type": "MedicalProcedure", "name": "PRP und Mesotherapie"}]}, {"@type": "WebPage", "name": "3D-Planer für Haartransplantation · Graftrechner | XPRIME Hair", "description": "Wählen Sie Zonen an einem Kopfmodell und berechnen Sie sofort Graftzahl und Spenderkapazität.", "inLanguage": "de", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/de/planner.html"}]}</script>
 </head>
@@ -139,13 +139,13 @@
   <div>
 
 <form class="form" id="f-planner" data-form="planner" novalidate>
- <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <input class="hp" type="text" name="xp_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
  <div class="fld"><label for="planner-n">Vor- und Nachname</label><input id="planner-n" name="name" autocomplete="name" placeholder="Ihr Vor- und Nachname" required><span class="err-t">Bitte geben Sie Vor- und Nachnamen ein.</span></div>
- <div class="fld"><label for="planner-p">Telefon / WhatsApp</label><input id="planner-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mit Ländervorwahl, z. B. +49" required><span class="err-t">Bitte geben Sie eine gültige Telefonnummer mit Ländervorwahl ein.</span></div>
+ <div class="fld"><label for="planner-p">Telefon / WhatsApp</label><input id="planner-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ihre Telefonnummer" required><span class="err-t">Bitte geben Sie eine gültige Telefonnummer ein und wählen Sie die Ländervorwahl.</span></div>
  
  <div class="fld"><label for="planner-e">E-Mail</label><input id="planner-e" name="email" type="email" autocomplete="email" placeholder="Optional"><span class="err-t">Diese E-Mail-Adresse scheint nicht gültig zu sein.</span></div>
  <div class="fld"><label for="planner-t">Gewünschte Behandlung</label><select id="planner-t" name="treatment"><option>Haartransplantation (Saphir-FUE)</option><option>DHI-Haartransplantation</option><option>Barttransplantation</option><option>Augenbrauentransplantation</option><option>Haartransplantation für Frauen</option><option>PRP / Mesotherapie</option><option>Noch unsicher</option></select></div>
- <div class="fld full"><label for="planner-m">Ihre Nachricht</label><textarea id="planner-m" name="message" placeholder="Kurz beschreiben (optional)"></textarea></div>
+ <div class="fld full"><label for="planner-m">Ihre Nachricht</label><textarea id="planner-m" name="message" maxlength="1000" placeholder="Kurz beschreiben (optional)"></textarea></div>
  
  <label class="chk full"><input type="checkbox" name="kvkk" required><span>Ich bin einverstanden, dass meine Angaben für die Beurteilung verarbeitet werden. <a href="privacy.html">Datenschutzhinweis</a></span></label>
  <button class="btn full" type="submit">Analyseanfrage senden<span class="ar"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
@@ -171,12 +171,13 @@
 <div class="mbar" id="mbar"><a href="#" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a href="analysis.html">Kostenlose Analyse</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="pt" id="pt" aria-hidden="true"></div>
-<script>window.XP_I18N={"lang": "de", "form": {"e_name": "Bitte geben Sie Vor- und Nachnamen ein.", "e_phone": "Bitte geben Sie eine gültige Telefonnummer mit Ländervorwahl ein.", "e_email": "Diese E-Mail-Adresse scheint nicht gültig zu sein.", "e_kvkk": "Bitte setzen Sie das Häkchen, um fortzufahren.", "ref": "Anfrage-Nr.", "sending": "Wird gesendet…"}, "wa_toast": "Die WhatsApp-Leitung wird bei der Übergabe mit der Nummer der Klinik verbunden. Bitte nutzen Sie bis dahin das Formular für die kostenlose Analyse.", "defcur": "EUR", "rates": {"EUR": 1, "USD": 1.17, "GBP": 0.86, "TRY": 50.5}, "sym": {"EUR": "€", "USD": "$", "GBP": "£", "TRY": "₺"}, "caps": ["Vorbeurteilung", "Tag des Eingriffs", "Zwölf Monate später"], "planner": {"zn": {"hairline": ["Haaransatz", "Vordere Linie und Stirn"], "mid": ["Mittelbereich", "Vor der Krone"], "crown": ["Krone", "Vertex"], "temples": ["Schläfen", "Beide Seiten"], "donor": ["Spender", "Entnahmebereich"], "nape": ["Nacken", "Zusätzliche Entnahme"]}, "reserve": "Reserve", "donor_t": "In diesem Scan tragen Spenderbereich und Nacken etwa {n} Grafts.", "warn": "Der Plan übersteigt 85 % der Spenderkapazität; der Chirurg schlägt eventuell zwei Sitzungen vor.", "nogl": "Die 3D-Ansicht konnte auf diesem Gerät nicht starten; Sie können die Zonen aus der Liste wählen."}, "video": {"pause": "Video anhalten", "play": "Video abspielen"}, "months": "Monat"};</script>
-<script src="../assets/js/config.js?v=984176"></script>
+<script>window.XP_I18N={"lang": "de", "form": {"e_name": "Bitte geben Sie Vor- und Nachnamen ein.", "e_phone": "Bitte geben Sie eine gültige Telefonnummer ein und wählen Sie die Ländervorwahl.", "e_email": "Diese E-Mail-Adresse scheint nicht gültig zu sein.", "e_kvkk": "Bitte setzen Sie das Häkchen, um fortzufahren.", "ref": "Anfrage-Nr.", "sending": "Wird gesendet…", "e_send": "Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut; Ihre Angaben bleiben im Formular erhalten.", "retry": "Erneut versuchen"}, "wa_toast": "Die WhatsApp-Leitung wird bei der Übergabe mit der Nummer der Klinik verbunden. Bitte nutzen Sie bis dahin das Formular für die kostenlose Analyse.", "defcur": "EUR", "rates": {"EUR": 1, "USD": 1.17, "GBP": 0.86, "TRY": 50.5}, "sym": {"EUR": "€", "USD": "$", "GBP": "£", "TRY": "₺"}, "caps": ["Vorbeurteilung", "Tag des Eingriffs", "Zwölf Monate später"], "planner": {"zn": {"hairline": ["Haaransatz", "Vordere Linie und Stirn"], "mid": ["Mittelbereich", "Vor der Krone"], "crown": ["Krone", "Vertex"], "temples": ["Schläfen", "Beide Seiten"], "donor": ["Spender", "Entnahmebereich"], "nape": ["Nacken", "Zusätzliche Entnahme"]}, "reserve": "Reserve", "donor_t": "In diesem Scan tragen Spenderbereich und Nacken etwa {n} Grafts.", "warn": "Der Plan übersteigt 85 % der Spenderkapazität; der Chirurg schlägt eventuell zwei Sitzungen vor.", "nogl": "Die 3D-Ansicht konnte auf diesem Gerät nicht starten; Sie können die Zonen aus der Liste wählen."}, "video": {"pause": "Video anhalten", "play": "Video abspielen"}, "months": "Monat"};</script>
+<script src="../assets/js/config.js?v=027166"></script>
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
 <script src="../assets/js/vendor/gsap.min.js" defer></script>
 <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="../assets/js/site.js?v=984176" defer></script>
-<script type="module" src="../assets/js/planner.js?v=984176"></script>
+<script src="../assets/js/xp-phone.js?v=027166" defer></script>
+<script src="../assets/js/site.js?v=027166" defer></script>
+<script type="module" src="../assets/js/planner.js?v=027166"></script>
 </body>
 </html>

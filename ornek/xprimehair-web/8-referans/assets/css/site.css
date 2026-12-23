@@ -563,3 +563,21 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .fail b{display:block;margin-bottom:4px}
 .fail p{font-size:13.5px;margin:0 0 12px}
 .band .fail{background:#fff}
+
+/* telefon ülke kodu seçici (xp-phone.js) */
+.pf{position:relative;display:flex;gap:6px;align-items:stretch}
+.pf>input{flex:1;min-width:0}
+.pf-b{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.pf-b:hover{border-color:var(--muted)}
+.pf-b:focus-visible{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(15,168,160,.15)}
+.pf-i{font-weight:600}
+.pf-d{direction:ltr;unicode-bidi:isolate;color:var(--text)}
+.pf-p{position:absolute;z-index:60;top:calc(100% + 6px);inset-inline-start:0;width:100%;min-width:260px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -16px rgba(6,80,77,.35);padding:10px;color:var(--ink);text-align:start}
+.pf-p[hidden]{display:none}
+.fld .pf-s{min-height:42px;padding:0 12px}
+.pf-l{list-style:none;margin:8px 0 0;padding:0;max-height:240px;overflow:auto}
+.pf-l li{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.pf-l li:hover,.pf-l li.on{background:rgba(15,168,160,.12)}
+.pf-l li[aria-selected=true]{font-weight:700}
+.pf-l .pf-none{cursor:default;color:var(--muted)}
+.fld.err .pf-b{border-color:#C4372B}

@@ -350,6 +350,7 @@ h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
 .chk{display:flex;gap:12px;align-items:flex-start;font-size:.875rem;color:var(--ink2);cursor:pointer;min-height:44px;padding-top:4px}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ink)}
 .chk.err{color:#B3261E}
+.send-err{color:#B3261E;font-weight:600;margin:12px 0}
 .chk a{text-decoration:underline}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
 .form .btn{justify-content:space-between}
@@ -670,3 +671,23 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 h1,h2,h3,b,.mega-i b,.tx-row h3{overflow-wrap:break-word}
 .tx-row h3,.pcard h3,.rel b,.tm-c b,.case-b h3{overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:720px){.tx-row{grid-template-columns:minmax(0,1fr) 48px}.reviews,.cases,.ptable,.posts,.related,.team,.values{grid-template-columns:minmax(0,1fr)}}
+
+/* telefon ülke kodu seçici (xp-phone.js) */
+.pf{position:relative;display:flex;gap:8px;align-items:stretch}
+.pf>input{flex:1;min-width:0}
+.pf-b{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.9375rem;cursor:pointer;white-space:nowrap}
+.pf-b:hover{border-color:var(--ink3)}
+.pf-b:focus-visible{outline:0;border-color:var(--teal-b);box-shadow:0 0 0 4px rgba(8,159,166,.14)}
+.pf-i{font-weight:600;letter-spacing:.02em}
+.pf-d{direction:ltr;unicode-bidi:isolate;color:var(--ink2)}
+.pf-p{position:absolute;z-index:40;top:calc(100% + 6px);inset-inline-start:0;width:100%;min-width:260px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:10px}
+.pf-p[hidden]{display:none}
+.fld .pf-s{min-height:44px;padding:8px 12px}
+.pf-l{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow:auto}
+.pf-l li{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:.9375rem}
+.pf-l li:hover,.pf-l li.on{background:rgba(8,159,166,.1)}
+.pf-l li[aria-selected=true]{font-weight:600}
+.pf-l .pf-none{cursor:default;color:var(--ink3)}
+.fld.err .pf-b{border-color:#B3261E}
+.ph-fail{margin-top:14px;color:#7A2E1F;background:#FFF4F1;border:1px solid #F3C4B8;border-radius:10px;padding:12px 14px;font-size:.9375rem}
+.ph-fail a{font-weight:600;text-decoration:underline}

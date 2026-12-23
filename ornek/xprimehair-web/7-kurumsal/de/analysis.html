@@ -25,7 +25,7 @@
 <link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="../assets/css/site.css?v=984176">
+<link rel="stylesheet" href="../assets/css/site.css?v=027166">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["MedicalClinic", "MedicalBusiness"], "@id": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/#clinic", "name": "XPRIME Hair", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/de/index.html", "logo": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/logo-sm.png", "image": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/assets/img/share.jpg", "address": {"@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR"}, "medicalSpecialty": ["Dermatology", "PlasticSurgery"], "availableLanguage": ["tr", "en", "de", "ar"], "sameAs": ["https://www.instagram.com/xprimesacekim/"], "availableService": [{"@type": "MedicalProcedure", "name": "Saphir-FUE"}, {"@type": "MedicalProcedure", "name": "DHI"}, {"@type": "MedicalProcedure", "name": "Barttransplantation"}, {"@type": "MedicalProcedure", "name": "Augenbrauentransplantation"}, {"@type": "MedicalProcedure", "name": "Haartransplantation für Frauen"}, {"@type": "MedicalProcedure", "name": "PRP und Mesotherapie"}]}, {"@type": "WebPage", "name": "Kostenlose Haaranalyse · Online-Beurteilung | XPRIME Hair", "description": "Wählen Sie Ihr Ausfallmuster und laden Sie Fotos hoch; unser Chirurg nennt Ihnen Graftbereich und Pauschalpreis innerhalb von 24 Stunden.", "inLanguage": "de", "url": "https://dijitabela.com/ornek/xprimehair-web/7-kurumsal/de/analysis.html"}]}</script>
 </head>
@@ -113,7 +113,7 @@
   <div class="wiz" id="wiz">
    <div class="wiz-prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
    <form id="f-wiz" data-form="wiz" novalidate>
-    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input class="hp" type="text" name="xp_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
     <fieldset class="wiz-step on" data-s="0" style="border:0;padding:0;margin:0">
      <legend class="sr">Für wen?</legend>
      <h2>Für wen ist die Analyse?</h2><p>Ihre Auswahl bestimmt die passenden Fragen.</p>
@@ -131,14 +131,14 @@
     <fieldset class="wiz-step" data-s="2" style="border:0;padding:0;margin:0">
      <legend class="sr">Ihre Fotos</legend>
      <h2>Ihre Fotos</h2><p>Drei Fotos bei gutem Licht, von vorn, oben und hinten, genügen. Dieser Schritt ist optional; Sie können sie auch per WhatsApp senden.</p>
-     <div class="drop"><label><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Vorn</span><small>Foto hinzufügen</small><input type="file" accept="image/*" name="photo1"></label><label><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Oben</span><small>Foto hinzufügen</small><input type="file" accept="image/*" name="photo2"></label><label><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Hinten</span><small>Foto hinzufügen</small><input type="file" accept="image/*" name="photo3"></label></div>
+     <div class="drop"><label><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Vorn</span><small>Foto hinzufügen</small><input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" name="photo1"></label><label><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Oben</span><small>Foto hinzufügen</small><input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" name="photo2"></label><label><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Hinten</span><small>Foto hinzufügen</small><input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" name="photo3"></label></div>
     </fieldset>
     <fieldset class="wiz-step" data-s="3" style="border:0;padding:0;margin:0">
      <legend class="sr">Kontakt</legend>
      <h2>Wie erreichen wir Sie?</h2><p>Ihre Koordinatorin antwortet innerhalb von 24 Stunden über den gewählten Kanal.</p>
      <div class="form" style="grid-template-columns:1fr 1fr">
       <div class="fld"><label for="w-n">Vor- und Nachname</label><input id="w-n" name="name" autocomplete="name" placeholder="Ihr Vor- und Nachname" required><span class="err-t">Bitte geben Sie Vor- und Nachnamen ein.</span></div>
-      <div class="fld"><label for="w-p">Telefon / WhatsApp</label><input id="w-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mit Ländervorwahl, z. B. +49" required><span class="err-t">Bitte geben Sie eine gültige Telefonnummer mit Ländervorwahl ein.</span></div>
+      <div class="fld"><label for="w-p">Telefon / WhatsApp</label><input id="w-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ihre Telefonnummer" required><span class="err-t">Bitte geben Sie eine gültige Telefonnummer ein und wählen Sie die Ländervorwahl.</span></div>
       <div class="fld full"><label for="w-e">E-Mail</label><input id="w-e" name="email" type="email" autocomplete="email" placeholder="Optional"><span class="err-t">Diese E-Mail-Adresse scheint nicht gültig zu sein.</span></div>
       <div class="full"><span class="label" style="margin-bottom:8px">Bevorzugter Kanal</span><div class="chips" id="wCh" role="group" aria-label="Bevorzugter Kanal"><button type="button" class="chip" data-ch="WhatsApp" aria-pressed="true">WhatsApp</button><button type="button" class="chip" data-ch="Telefon" aria-pressed="false">Telefon</button><button type="button" class="chip" data-ch="E-Mail" aria-pressed="false">E-Mail</button></div></div>
       <label class="chk full"><input type="checkbox" name="kvkk" required><span>Ich bin einverstanden, dass meine Angaben für die Beurteilung verarbeitet werden. <a href="privacy.html">Datenschutzhinweis</a></span></label>
@@ -172,12 +172,13 @@
 <div class="mbar" id="mbar"><a href="#" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a href="analysis.html">Kostenlose Analyse</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="pt" id="pt" aria-hidden="true"></div>
-<script>window.XP_I18N={"lang": "de", "form": {"e_name": "Bitte geben Sie Vor- und Nachnamen ein.", "e_phone": "Bitte geben Sie eine gültige Telefonnummer mit Ländervorwahl ein.", "e_email": "Diese E-Mail-Adresse scheint nicht gültig zu sein.", "e_kvkk": "Bitte setzen Sie das Häkchen, um fortzufahren.", "ref": "Anfrage-Nr.", "sending": "Wird gesendet…"}, "wa_toast": "Die WhatsApp-Leitung wird bei der Übergabe mit der Nummer der Klinik verbunden. Bitte nutzen Sie bis dahin das Formular für die kostenlose Analyse.", "defcur": "EUR", "rates": {"EUR": 1, "USD": 1.17, "GBP": 0.86, "TRY": 50.5}, "sym": {"EUR": "€", "USD": "$", "GBP": "£", "TRY": "₺"}, "caps": ["Vorbeurteilung", "Tag des Eingriffs", "Zwölf Monate später"], "planner": {"zn": {"hairline": ["Haaransatz", "Vordere Linie und Stirn"], "mid": ["Mittelbereich", "Vor der Krone"], "crown": ["Krone", "Vertex"], "temples": ["Schläfen", "Beide Seiten"], "donor": ["Spender", "Entnahmebereich"], "nape": ["Nacken", "Zusätzliche Entnahme"]}, "reserve": "Reserve", "donor_t": "In diesem Scan tragen Spenderbereich und Nacken etwa {n} Grafts.", "warn": "Der Plan übersteigt 85 % der Spenderkapazität; der Chirurg schlägt eventuell zwei Sitzungen vor.", "nogl": "Die 3D-Ansicht konnte auf diesem Gerät nicht starten; Sie können die Zonen aus der Liste wählen."}, "video": {"pause": "Video anhalten", "play": "Video abspielen"}, "months": "Monat"};</script>
-<script src="../assets/js/config.js?v=984176"></script>
+<script>window.XP_I18N={"lang": "de", "form": {"e_name": "Bitte geben Sie Vor- und Nachnamen ein.", "e_phone": "Bitte geben Sie eine gültige Telefonnummer ein und wählen Sie die Ländervorwahl.", "e_email": "Diese E-Mail-Adresse scheint nicht gültig zu sein.", "e_kvkk": "Bitte setzen Sie das Häkchen, um fortzufahren.", "ref": "Anfrage-Nr.", "sending": "Wird gesendet…", "e_send": "Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut; Ihre Angaben bleiben im Formular erhalten.", "retry": "Erneut versuchen"}, "wa_toast": "Die WhatsApp-Leitung wird bei der Übergabe mit der Nummer der Klinik verbunden. Bitte nutzen Sie bis dahin das Formular für die kostenlose Analyse.", "defcur": "EUR", "rates": {"EUR": 1, "USD": 1.17, "GBP": 0.86, "TRY": 50.5}, "sym": {"EUR": "€", "USD": "$", "GBP": "£", "TRY": "₺"}, "caps": ["Vorbeurteilung", "Tag des Eingriffs", "Zwölf Monate später"], "planner": {"zn": {"hairline": ["Haaransatz", "Vordere Linie und Stirn"], "mid": ["Mittelbereich", "Vor der Krone"], "crown": ["Krone", "Vertex"], "temples": ["Schläfen", "Beide Seiten"], "donor": ["Spender", "Entnahmebereich"], "nape": ["Nacken", "Zusätzliche Entnahme"]}, "reserve": "Reserve", "donor_t": "In diesem Scan tragen Spenderbereich und Nacken etwa {n} Grafts.", "warn": "Der Plan übersteigt 85 % der Spenderkapazität; der Chirurg schlägt eventuell zwei Sitzungen vor.", "nogl": "Die 3D-Ansicht konnte auf diesem Gerät nicht starten; Sie können die Zonen aus der Liste wählen."}, "video": {"pause": "Video anhalten", "play": "Video abspielen"}, "months": "Monat"};</script>
+<script src="../assets/js/config.js?v=027166"></script>
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
 <script src="../assets/js/vendor/gsap.min.js" defer></script>
 <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="../assets/js/site.js?v=984176" defer></script>
+<script src="../assets/js/xp-phone.js?v=027166" defer></script>
+<script src="../assets/js/site.js?v=027166" defer></script>
 
 </body>
 </html>

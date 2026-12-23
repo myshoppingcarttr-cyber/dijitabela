@@ -65,7 +65,9 @@
 
   /* formlar → CRM köprüsü (web/7-kurumsal ile aynı yapı: xp-web-inbox + CRM_API_URL) */
   const isName = v => v.trim().split(/\s+/).length >= 2 && v.trim().length >= 4;
-  const isPhone = v => v.replace(/[^\d]/g, '').length >= 10;
+  const isPhoneRaw = v => v.replace(/[^\d]/g, '').length >= 10; // ülke seçici yoksa yedek kural
+  // telefon: ülke seçici (xp-phone.js) varsa "+4915123456789" + ISO-2 ülke gönderilir; yoksa yazıldığı gibi
+  const phoneOf = f => { const i = f.elements.phone; return i && i.xpPhone ? { phone: i.xpPhone.value(), country: i.xpPhone.iso() } : { phone: i ? i.value.trim() : '', country: '' }; };
   const isMail = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const refNo = () => 'XP-' + Date.now().toString(36).toUpperCase().slice(-6);
   /* Gönderim: CRM_API_URL boşsa yalnız xp-web-inbox (eski davranış). Doluysa POST; hata olursa
@@ -120,10 +122,10 @@
     let ok = true;
     const chk = (name, fn) => {
       if (only && !only.includes(name)) return;
-      const i = f.elements[name]; if (!i) return; const fl = i.closest('.fld'); const good = fn(i.value);
+      const i = f.elements[name]; if (!i) return; const fl = i.closest('.fld'); const good = fn(i.value, i);
       if (fl) fl.classList.toggle('err', !good); if (!good && ok) { i.focus(); ok = false; }
     };
-    chk('name', isName); chk('phone', isPhone); chk('email', isMail);
+    chk('name', isName); chk('phone', (v, i) => i.xpPhone ? i.xpPhone.valid() : isPhoneRaw(v)); chk('email', isMail);
     const k = f.elements.kvkk;
     if (k && (!only || only.includes('kvkk'))) { const l = k.closest('.chk'); l.classList.toggle('err', !k.checked); if (!k.checked && ok) { k.focus(); ok = false; } }
     return ok;
@@ -138,18 +140,18 @@
     if (f.dataset.form === 'wizard') return;
     f.addEventListener('submit', e => {
       e.preventDefault();
-      if (f.elements.website && f.elements.website.value) return;
+      if ((f.elements.website && f.elements.website.value) || (f.elements.xp_trap && f.elements.xp_trap.value)) return;
       if (!validate(f)) return;
-      const g = n => (f.elements[n] ? f.elements[n].value.trim() : '');
+      const g = n => (f.elements[n] ? f.elements[n].value.trim() : ''), ph = phoneOf(f);
       const ref = refNo();
-      const lead = Object.assign({ ref, kvkk: true, name: g('name'), phone: g('phone'), email: g('email'), treatment: g('treatment'), message: g('message'), form: f.dataset.form }, base());
+      const lead = Object.assign({ ref, kvkk: true, name: g('name'), phone: ph.phone, country: ph.country, email: g('email'), treatment: g('treatment'), message: g('message'), form: f.dataset.form }, base());
       if (f.dataset.form === 'planlayici' && window.__xp) {
-        lead.grafts = window.__xp.total(); lead.zones = window.__xp.zones();
+        lead.grafts = window.__xp.total(); lead.zones = window.__xp.zones().map(z => z.name + ' (' + z.grafts + ')'); // okunur metin ("Ön saç çizgisi (1.200)")
         $$('.pl-form .pills').forEach(p => { const s = $('[aria-pressed=true]', p); if (s) lead[p.dataset.key] = s.textContent.trim(); });
       }
       submitLead(f, lead);
     });
-    $$('input,select,textarea', f).forEach(i => i.addEventListener('input', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); const c = i.closest('.chk'); if (c) c.classList.remove('err'); }));
+    $$('input,select,textarea', f).forEach(i => { i.addEventListener('input', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); const c = i.closest('.chk'); if (c) c.classList.remove('err'); }); i.addEventListener('xp-phone', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); }); });
   });
   $$('.pills').forEach(p => $$('button', p).forEach(b => b.addEventListener('click', () => { $$('button', p).forEach(x => x.setAttribute('aria-pressed', x === b)); })));
 
@@ -184,12 +186,12 @@
     $$('[data-back]', wz).forEach(b => b.addEventListener('click', () => go(Math.max(0, s - 1))));
     wz.addEventListener('submit', e => {
       e.preventDefault();
-      if (wz.elements.website && wz.elements.website.value) return;
+      if ((wz.elements.website && wz.elements.website.value) || (wz.elements.xp_trap && wz.elements.xp_trap.value)) return;
       if (!validate(wz)) return;
-      const ref = refNo();
-      submitLead(wz, Object.assign({ ref, kvkk: true, name: wz.elements.name.value.trim(), phone: wz.elements.phone.value.trim(), gender: st.gender === 'w' ? 'Kadın' : 'Erkek', norwood: st.level, treatment: 'Saç ekimi analizi', form: 'analiz' }, base()));
+      const ref = refNo(), ph = phoneOf(wz);
+      submitLead(wz, Object.assign({ ref, kvkk: true, name: wz.elements.name.value.trim(), phone: ph.phone, country: ph.country, gender: st.gender === 'w' ? 'Kadın' : 'Erkek', norwood: st.level, treatment: 'Saç ekimi analizi', form: 'analiz' }, base()));
     });
-    $$('input', wz).forEach(i => i.addEventListener('input', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); const c = i.closest('.chk'); if (c) c.classList.remove('err'); }));
+    $$('input', wz).forEach(i => { i.addEventListener('input', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); const c = i.closest('.chk'); if (c) c.classList.remove('err'); }); i.addEventListener('xp-phone', () => { const fl = i.closest('.fld'); if (fl) fl.classList.remove('err'); }); });
   }
 
   /* öncesi-sonrası filtresi */
