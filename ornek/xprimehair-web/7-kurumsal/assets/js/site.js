@@ -1,6 +1,7 @@
 /* XPRIME Hair · site etkileşimleri */
 (function () {
   'use strict';
+  window.XP_SITE_BOOT = 1; // yükleme denetimi: sayfa sonundaki yedek yükleyici bu bayrak yoksa betiği bir kez daha ister (geçici ağ/sunucu hatası sihirbazı ölü bırakmasın)
   const I = window.XP_I18N || {}, C = window.XP_CONFIG || {};
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,14 +131,15 @@
 
   /* formlar → CRM köprüsü */
   const isName = v => v.trim().split(/\s+/).length >= 2 && v.trim().length >= 4;
-  const isPhoneRaw = v => v.replace(/[^\d]/g, '').length >= 10; // ülke seçici yoksa yedek kural
+  const asc = v => String(v).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) >= 0x06F0 ? c.charCodeAt(0) - 0x06F0 : c.charCodeAt(0) - 0x0660));
+  const isPhoneRaw = v => asc(v).replace(/[^\d]/g, '').length >= 10; // ülke seçici yoksa yedek kural (Arapça-Hint rakamlar dahil)
   const isMail = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const refNo = () => 'XP-' + Date.now().toString(36).toUpperCase().slice(-6);
   const TX = {
-    tr: { ph_bad: 'Yalnız JPG, PNG, WEBP veya HEIC ve en fazla 8 MB fotoğraf eklenebilir.', ph_up: 'Fotoğraflar yükleniyor…', ph_fail: 'Fotoğraflarınız yüklenemedi, ancak başvurunuz alındı. Lütfen fotoğraflarınızı WhatsApp’tan gönderin.', ph_wa: 'Fotoğrafları WhatsApp’tan gönder', ph_local: 'Fotoğraflarınızı WhatsApp’tan göndermeniz gerekir.' },
-    en: { ph_bad: 'Only JPG, PNG, WEBP or HEIC photos up to 8 MB can be added.', ph_up: 'Uploading photos…', ph_fail: 'Your photos could not be uploaded, but your request was received. Please send your photos via WhatsApp.', ph_wa: 'Send photos via WhatsApp', ph_local: 'Please send your photos via WhatsApp.' },
-    de: { ph_bad: 'Es können nur JPG-, PNG-, WEBP- oder HEIC-Fotos bis 8 MB hinzugefügt werden.', ph_up: 'Fotos werden hochgeladen …', ph_fail: 'Ihre Fotos konnten nicht hochgeladen werden, Ihre Anfrage ist aber eingegangen. Bitte senden Sie die Fotos per WhatsApp.', ph_wa: 'Fotos per WhatsApp senden', ph_local: 'Bitte senden Sie Ihre Fotos per WhatsApp.' },
-    ar: { ph_bad: 'يمكن إضافة صور JPG أو PNG أو WEBP أو HEIC فقط وبحجم لا يتجاوز 8 ميغابايت.', ph_up: 'جارٍ رفع الصور…', ph_fail: 'تعذّر رفع صورك، لكن تم استلام طلبك. يرجى إرسال الصور عبر واتساب.', ph_wa: 'أرسل الصور عبر واتساب', ph_local: 'يرجى إرسال صورك عبر واتساب.' }
+    tr: { q_perm: 'Başvurunuz kabul edilmedi. Lütfen telefon/e-posta bilgilerinizi kontrol edip tekrar deneyin ya da WhatsApp’tan yazın.', q_drop: 'Daha önce gönderilemeyen bir başvurunuz kabul edilmedi ve silindi. Lütfen formu yeniden doldurun ya da WhatsApp’tan yazın.', ph_bad: 'Yalnız JPG, PNG, WEBP veya HEIC ve en fazla 8 MB fotoğraf eklenebilir.', ph_up: 'Fotoğraflar yükleniyor…', ph_fail: 'Fotoğraflarınız yüklenemedi, ancak başvurunuz alındı. Lütfen fotoğraflarınızı WhatsApp’tan gönderin.', ph_wa: 'Fotoğrafları WhatsApp’tan gönder', ph_local: 'Fotoğraflarınızı WhatsApp’tan göndermeniz gerekir.' },
+    en: { q_perm: 'Your request was not accepted. Please check your phone/email details and try again, or write to us on WhatsApp.', q_drop: 'A request that could not be sent earlier was rejected and removed. Please fill in the form again or write to us on WhatsApp.', ph_bad: 'Only JPG, PNG, WEBP or HEIC photos up to 8 MB can be added.', ph_up: 'Uploading photos…', ph_fail: 'Your photos could not be uploaded, but your request was received. Please send your photos via WhatsApp.', ph_wa: 'Send photos via WhatsApp', ph_local: 'Please send your photos via WhatsApp.' },
+    de: { q_perm: 'Ihre Anfrage wurde nicht angenommen. Bitte prüfen Sie Telefonnummer/E-Mail und versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.', q_drop: 'Eine zuvor nicht gesendete Anfrage wurde abgelehnt und entfernt. Bitte füllen Sie das Formular erneut aus oder schreiben Sie uns per WhatsApp.', ph_bad: 'Es können nur JPG-, PNG-, WEBP- oder HEIC-Fotos bis 8 MB hinzugefügt werden.', ph_up: 'Fotos werden hochgeladen …', ph_fail: 'Ihre Fotos konnten nicht hochgeladen werden, Ihre Anfrage ist aber eingegangen. Bitte senden Sie die Fotos per WhatsApp.', ph_wa: 'Fotos per WhatsApp senden', ph_local: 'Bitte senden Sie Ihre Fotos per WhatsApp.' },
+    ar: { q_perm: 'لم يتم قبول طلبك. يرجى التحقق من رقم الهاتف/البريد الإلكتروني والمحاولة مجددًا أو مراسلتنا عبر واتساب.', q_drop: 'تم رفض طلب لم يُرسل سابقًا وتمت إزالته. يرجى تعبئة النموذج مجددًا أو مراسلتنا عبر واتساب.', ph_bad: 'يمكن إضافة صور JPG أو PNG أو WEBP أو HEIC فقط وبحجم لا يتجاوز 8 ميغابايت.', ph_up: 'جارٍ رفع الصور…', ph_fail: 'تعذّر رفع صورك، لكن تم استلام طلبك. يرجى إرسال الصور عبر واتساب.', ph_wa: 'أرسل الصور عبر واتساب', ph_local: 'يرجى إرسال صورك عبر واتساب.' }
   };
   const T = TX[I.lang] || TX.tr;
   /* Gönderim: CRM_API_URL boşsa yalnız yerel kutu (xp-web-inbox, eski davranış). Doluysa POST; hata olursa talep xp-web-outbox kuyruğunda bekler ve
@@ -146,23 +148,27 @@
   const readK = k => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
   const writeK = (k, a) => { try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} };
   const dropQ = ref => writeK(OUTBOX, readK(OUTBOX).filter(x => x.ref !== ref));
+  // QA-10 D-5: kalıcı 4xx (400/413/422…; 408 ve 429 hariç) yeniden denemekle düzelmez → kuyruğa alınmaz/kuyruktan atılır ve ziyaretçiye bildirilir; 5xx / ağ / 429 yeniden denenir. 7 günden eski kayıt atılır (kişisel veri cihazda süresiz kalmasın).
+  const permanent = e => !!e && e.status >= 400 && e.status < 500 && e.status !== 408 && e.status !== 429;
+  const QTTL = 7 * 864e5, stale = l => { const t = Date.parse(l && l.created); return Number.isFinite(t) && Date.now() - t > QTTL; };
   const queue = lead => { const q = readK(OUTBOX).filter(x => x.ref !== lead.ref); q.push(lead); writeK(OUTBOX, q); };
   function post(lead) {
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(() => { if (ctl) ctl.abort(); }, 20000);
     return fetch(C.CRM_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), mode: 'cors', signal: ctl ? ctl.signal : undefined })
-      .then(r => { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(() => ({})); }, e => { clearTimeout(to); throw e; });
+      .then(r => { clearTimeout(to); if (!r.ok) { const er = new Error('HTTP ' + r.status); er.status = r.status; throw er; } return r.json().catch(() => ({})); }, e => { clearTimeout(to); throw e; });
   }
   let flushing = false;
   function flush() {
-    if (!C.CRM_API_URL || flushing) return; const q = readK(OUTBOX); if (!q.length) return;
-    flushing = true;
-    q.reduce((pr, lead) => pr.then(() => post(lead).then(() => dropQ(lead.ref)).catch(() => {})), Promise.resolve()).then(() => { flushing = false; });
+    if (!C.CRM_API_URL || flushing) return; let q = readK(OUTBOX).filter(x => x && typeof x === 'object' && x.ref); if (!q.length) { if (readK(OUTBOX).length) writeK(OUTBOX, []); return; }
+    const old = q.filter(stale); if (old.length) { writeK(OUTBOX, q.filter(x => !stale(x))); q = q.filter(x => !stale(x)); toast(T.q_drop); }
+    flushing = true; let halt = false;
+    q.reduce((pr, lead) => pr.then(() => halt ? null : post(lead).then(() => dropQ(lead.ref)).catch(e => { if (permanent(e)) { dropQ(lead.ref); toast(T.q_drop); } else halt = true; })), Promise.resolve()).then(() => { flushing = false; });
   }
   if (C.CRM_API_URL) { flush(); addEventListener('online', flush); setInterval(flush, 60000); }
   // Promise<{ok, data}>: CRM bağlı değilse (yalnız yerel kutu) ok:true, local:true; bağlıysa yalnız sunucu 2xx yanıtında ok:true. Ağ hatası / 4xx / 5xx = ok:false ("gönderildi" gösterilmez, talep kuyrukta bekler).
   function pushLead2(lead) {
     if (!C.CRM_API_URL) { writeK(INBOX, readK(INBOX).filter(x => x.ref !== lead.ref).concat([Object.assign({}, lead, { crm: 'local' })])); return Promise.resolve({ ok: true, local: true, data: {} }); }
-    return post(lead).then(d => { dropQ(lead.ref); return { ok: true, data: d || {} }; }).catch(() => { queue(lead); return { ok: false }; });
+    return post(lead).then(d => { dropQ(lead.ref); return { ok: true, data: d || {} }; }).catch(e => { if (permanent(e)) { dropQ(lead.ref); return { ok: false, perm: true, status: e.status }; } queue(lead); return { ok: false }; });
   }
   window.XP_PUSH = lead => pushLead2(lead).then(r => r.ok);
   const kvkkOk = f => !!(f.elements.kvkk && f.elements.kvkk.checked);
@@ -176,12 +182,17 @@
     f.dataset.busy = '1'; setErr(''); if (btn) { btn.disabled = true; btn.textContent = (I.form && I.form.sending) || '…'; }
     pushLead2(lead).then(r => {
       delete f.dataset.busy; if (btn) { btn.disabled = false; btn.textContent = old; }
-      if (r.ok) ok(r); else { setErr((I.form && I.form.e_send) || 'Gönderilemedi. Lütfen tekrar deneyin.'); if (btn) { btn.textContent = (I.form && I.form.retry) || old; } toast((I.form && I.form.e_send) || 'Gönderilemedi.'); }
+      if (r.ok) ok(r); else { const m = r.perm ? T.q_perm : (I.form && I.form.e_send) || 'Gönderilemedi. Lütfen tekrar deneyin.'; setErr(m); if (btn) { btn.textContent = (I.form && I.form.retry) || old; } toast(m); }
     });
   }
   function validate(f) {
     let ok = true;
-    const chk = (name, fn) => { const i = f.elements[name]; if (!i) return; const fl = i.closest('.fld'); const good = fn(i.value, i); fl.classList.toggle('err', !good); if (!good && ok) { i.focus(); ok = false; } };
+    const chk = (name, fn) => {
+      const i = f.elements[name]; if (!i) return; const fl = i.closest('.fld'); const good = fn(i.value, i); fl.classList.toggle('err', !good);
+      // QA-10 O-4: geçersiz telefonda sebep ziyaretçinin dilinde (çok kısa / çok uzun / geçersiz karakter)
+      if (name === 'phone') { const et = $('.err-t', fl); if (et) { if (!et.dataset.def) et.dataset.def = et.textContent; et.textContent = (!good && i.xpPhone && i.xpPhone.reason()) || et.dataset.def; } }
+      if (!good && ok) { i.focus(); ok = false; }
+    };
     chk('name', isName); chk('phone', (v, i) => i.xpPhone ? i.xpPhone.valid() : isPhoneRaw(v)); chk('email', isMail);
     const k = f.elements.kvkk; if (k) { const l = k.closest('.chk'); l.classList.toggle('err', !k.checked); if (!k.checked && ok) { k.focus(); ok = false; } }
     return ok;

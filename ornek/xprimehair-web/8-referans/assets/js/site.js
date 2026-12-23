@@ -1,6 +1,7 @@
 // XPRIME Hair · 8-referans ortak betik (menü, analiz kartı, öncesi/sonrası, formlar → CRM köprüsü)
 (function () {
   'use strict';
+  window.XP_SITE_BOOT = 1; // yükleme denetimi: sayfa sonundaki yedek yükleyici bu bayrak yoksa betiği bir kez daha ister
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const C = window.XP_CONFIG || {}, I = window.XP_I18N || {};
   const F = I.form || {};
@@ -65,7 +66,18 @@
 
   /* formlar → CRM köprüsü (web/7-kurumsal ile aynı yapı: xp-web-inbox + CRM_API_URL) */
   const isName = v => v.trim().split(/\s+/).length >= 2 && v.trim().length >= 4;
-  const isPhoneRaw = v => v.replace(/[^\d]/g, '').length >= 10; // ülke seçici yoksa yedek kural
+  const asc = v => String(v).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) >= 0x06F0 ? c.charCodeAt(0) - 0x06F0 : c.charCodeAt(0) - 0x0660));
+  const isPhoneRaw = v => asc(v).replace(/[^\d]/g, '').length >= 10; // ülke seçici yoksa yedek kural (Arapça-Hint rakamlar dahil)
+  const QT = {
+    tr: { perm: 'Başvurunuz kabul edilmedi. Lütfen telefon/e-posta bilgilerinizi kontrol edip tekrar deneyin ya da WhatsApp’tan yazın.', drop: 'Daha önce gönderilemeyen bir başvurunuz kabul edilmedi ve silindi. Lütfen formu yeniden doldurun ya da WhatsApp’tan yazın.' },
+    en: { perm: 'Your request was not accepted. Please check your phone/email details and try again, or write to us on WhatsApp.', drop: 'A request that could not be sent earlier was rejected and removed. Please fill in the form again or write to us on WhatsApp.' },
+    de: { perm: 'Ihre Anfrage wurde nicht angenommen. Bitte prüfen Sie Telefonnummer/E-Mail und versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.', drop: 'Eine zuvor nicht gesendete Anfrage wurde abgelehnt und entfernt. Bitte füllen Sie das Formular erneut aus oder schreiben Sie uns per WhatsApp.' },
+    ar: { perm: 'لم يتم قبول طلبك. يرجى التحقق من رقم الهاتف/البريد الإلكتروني والمحاولة مجددًا أو مراسلتنا عبر واتساب.', drop: 'تم رفض طلب لم يُرسل سابقًا وتمت إزالته. يرجى تعبئة النموذج مجددًا أو مراسلتنا عبر واتساب.' }
+  };
+  const Q = QT[I.lang] || QT.tr;
+  // QA-10 D-5: kalıcı 4xx (408/429 hariç) yeniden denemekle düzelmez → kuyruğa alınmaz/atılır ve bildirilir; 5xx/ağ/429 yeniden denenir; 7 günden eski kayıt atılır
+  const permanent = e => !!e && e.status >= 400 && e.status < 500 && e.status !== 408 && e.status !== 429;
+  const stale = l => { const t = Date.parse(l && l.created); return Number.isFinite(t) && Date.now() - t > 7 * 864e5; };
   // telefon: ülke seçici (xp-phone.js) varsa "+4915123456789" + ISO-2 ülke gönderilir; yoksa yazıldığı gibi
   const phoneOf = f => { const i = f.elements.phone; return i && i.xpPhone ? { phone: i.xpPhone.value(), country: i.xpPhone.iso() } : { phone: i ? i.value.trim() : '', country: '' }; };
   const isMail = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -73,21 +85,23 @@
   /* Gönderim: CRM_API_URL boşsa yalnız xp-web-inbox (eski davranış). Doluysa POST; hata olursa
      kayıt xp-web-outbox kuyruğunda bekler; çevrim içi olunca, sayfa açılınca ve 60 sn'de bir yeniden denenir. */
   const OUTBOX = 'xp-web-outbox';
-  const readQ = () => { try { return JSON.parse(localStorage.getItem(OUTBOX) || '[]'); } catch (e) { return []; } };
+  // QA-10 D-6: bozuk/yabancı localStorage değeri (null, "x", {}) betiği KIRMAZ: yalnız ref'li nesneler kabul edilir
+  const readQ = () => { try { const a = JSON.parse(localStorage.getItem(OUTBOX) || '[]'); return Array.isArray(a) ? a.filter(x => x && typeof x === 'object' && x.ref) : []; } catch (e) { return []; } };
   const writeQ = q => { try { localStorage.setItem(OUTBOX, JSON.stringify(q)); } catch (e) {} };
   const dropQ = ref => writeQ(readQ().filter(x => x.ref !== ref));
   function post(lead) {
     const ctl = window.AbortController ? new AbortController() : null;
     const t = ctl ? setTimeout(() => ctl.abort(), 12000) : 0;
     return fetch(C.CRM_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), mode: 'cors', signal: ctl ? ctl.signal : undefined })
-      .then(r => { clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return true; }, e => { clearTimeout(t); throw e; });
+      .then(r => { clearTimeout(t); if (!r.ok) { const er = new Error('HTTP ' + r.status); er.status = r.status; throw er; } return true; }, e => { clearTimeout(t); throw e; });
   }
   function queue(lead) { const q = readQ().filter(x => x.ref !== lead.ref); q.push(lead); writeQ(q); }
   let flushing = false;
   function flush() {
-    if (!C.CRM_API_URL || flushing) return; const q = readQ(); if (!q.length) return;
-    flushing = true;
-    q.reduce((pr, lead) => pr.then(() => post(lead).then(() => dropQ(lead.ref)).catch(() => {})), Promise.resolve())
+    if (!C.CRM_API_URL || flushing) return; let q = readQ(); if (!q.length) { try { const raw = localStorage.getItem(OUTBOX); if (raw && raw !== '[]') writeQ([]); } catch (e) {} return; }
+    if (q.some(stale)) { q = q.filter(x => !stale(x)); writeQ(q); toast(Q.drop); }
+    flushing = true; let halt = false;
+    q.reduce((pr, lead) => pr.then(() => halt ? null : post(lead).then(() => dropQ(lead.ref)).catch(e => { if (permanent(e)) { dropQ(lead.ref); toast(Q.drop); } else halt = true; })), Promise.resolve())
       .then(() => { flushing = false; });
   }
   if (C.CRM_API_URL) { flush(); addEventListener('online', flush); setInterval(flush, 60000); }
@@ -96,18 +110,19 @@
       try { const k = 'xp-web-inbox'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(lead); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {}
       return Promise.resolve(true);
     }
-    return post(lead).then(() => { dropQ(lead.ref); return true; }).catch(err => { queue(lead); throw err; });
+    return post(lead).then(() => { dropQ(lead.ref); return true; }).catch(err => { if (permanent(err)) dropQ(lead.ref); else queue(lead); throw err; });
   }
   /* gönder: başarıda "ulaştı" ekranı; hatada hata kutusu (tekrar dene + WhatsApp), "gönderildi" gösterilmez */
   function submitLead(f, lead) {
     const btn = $('button[type=submit]', f); const lbl = btn ? btn.innerHTML : '';
     const old = $('.fail', f.parentElement); if (old) old.parentNode.removeChild(old);
     if (btn) { btn.disabled = true; btn.textContent = F.sending || 'Gönderiliyor…'; }
-    pushLead(lead).then(() => { done(f, lead.ref); }).catch(() => {
+    pushLead(lead).then(() => { done(f, lead.ref); }).catch(err => {
       if (btn) { btn.disabled = false; btn.innerHTML = lbl; }
+      const perm = permanent(err);
       const box = document.createElement('div'); box.className = 'fail'; box.setAttribute('role', 'alert'); box.tabIndex = -1;
       const h = document.createElement('b'); h.textContent = F.fail_h || 'Talebiniz şu an iletilemedi.';
-      const p = document.createElement('p'); p.textContent = F.fail_p || 'Bağlantı sorunu olabilir. Bilgileriniz bu cihazda saklandı ve otomatik olarak yeniden gönderilecek. İsterseniz tekrar deneyin ya da WhatsApp’tan yazın.';
+      const p = document.createElement('p'); p.textContent = perm ? Q.perm : (F.fail_p || 'Bağlantı sorunu olabilir. Bilgileriniz bu cihazda saklandı ve otomatik olarak yeniden gönderilecek. İsterseniz tekrar deneyin ya da WhatsApp’tan yazın.');
       const r = document.createElement('button'); r.type = 'button'; r.className = 'btn btn-p btn-sm'; r.textContent = F.retry || 'Tekrar dene';
       r.addEventListener('click', () => { box.parentNode.removeChild(box); submitLead(f, lead); });
       const w = document.createElement('a'); w.href = '#'; w.className = 'btn btn-o btn-sm'; w.textContent = 'WhatsApp';
@@ -123,7 +138,10 @@
     const chk = (name, fn) => {
       if (only && !only.includes(name)) return;
       const i = f.elements[name]; if (!i) return; const fl = i.closest('.fld'); const good = fn(i.value, i);
-      if (fl) fl.classList.toggle('err', !good); if (!good && ok) { i.focus(); ok = false; }
+      if (fl) fl.classList.toggle('err', !good);
+      // QA-10 O-4: geçersiz telefonda sebep ziyaretçinin dilinde (çok kısa / çok uzun / geçersiz karakter)
+      if (name === 'phone' && fl) { const et = $('.et', fl); if (et) { if (!et.dataset.def) et.dataset.def = et.textContent; et.textContent = (!good && i.xpPhone && i.xpPhone.reason()) || et.dataset.def; } }
+      if (!good && ok) { i.focus(); ok = false; }
     };
     chk('name', isName); chk('phone', (v, i) => i.xpPhone ? i.xpPhone.valid() : isPhoneRaw(v)); chk('email', isMail);
     const k = f.elements.kvkk;
