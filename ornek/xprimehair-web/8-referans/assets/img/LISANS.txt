@@ -1,0 +1,51 @@
+XPRIME Hair — 8-referans görsel kaynakları
+Tüm fotoğraflar gerçek stok fotoğraflardır; YAPAY ZEKÂ GÖRSELİ YOKTUR.
+Pixabay İçerik Lisansı (https://pixabay.com/service/license-summary/) ve Pexels Lisansı (https://www.pexels.com/license/): ticari kullanım serbest, atıf zorunlu değil.
+Görseller web/7-kurumsal ve web/4-klinik prototiplerindeki aynı lisanslı dosyalardan kırpılıp WebP olarak üretildi (src/img_prep.py).
+ÖNCESİ/SONRASI görselleri iki farklı kişinin stok fotoğrafından kurulmuş TEMSİLİ çiftlerdir; gerçek hasta sonucu değildir, sitede "Örnek" etiketiyle gösterilir. Teslimde kliniğin hasta onaylı kendi fotoğrafları konacaktır.
+
+Dosya                 Kaynak
+hero-once, ba1-once   Pixabay 248049 (kalhh) https://pixabay.com/photos/hair-man-hair-loss-head-248049/
+hero-sonra, ba1-sonra Pexels 5485626 https://www.pexels.com/photo/5485626/
+ba2-once              Pixabay 248050 (kalhh) https://pixabay.com/photos/hair-man-hair-loss-head-248050/
+ba2-sonra             Pixabay 10552935 (louiscarter196) https://pixabay.com/photos/haircut-taper-fade-barbershop-10552935/
+ba3-once              Pixabay 248048 (kalhh) https://pixabay.com/photos/hair-man-hair-loss-head-248048/
+ba3-sonra             Pixabay 10552929 (louiscarter196) https://pixabay.com/photos/hairstyle-low-fade-mens-haircut-10552929/
+ba4-once              Pixabay 285994 (Elektro-Plan) https://pixabay.com/photos/head-hair-gray-mind-man-285994/
+ba4-sonra             Pixabay 5914353 (saniusman89) https://pixabay.com/photos/man-glasses-model-back-young-5914353/
+ba5-once              Pexels 12474260 https://www.pexels.com/photo/12474260/
+ba5-sonra, sakal-portre Pixabay 1845166 https://pixabay.com/photos/beard-face-man-model-mustache-1845166/
+ba6-once, kadin-tarak Pixabay 4818761 (slavoljubovski) https://pixabay.com/photos/hair-loss-hair-old-balding-people-4818761/
+ba6-sonra             Pixabay 3972560 (OrnaW) https://pixabay.com/photos/woman-portrait-business-haircut-3972560/
+hekim                 Pexels 37272295 https://www.pexels.com/photo/confident-male-doctor-in-white-lab-coat-portrait-37272295/
+operasyon             Pexels 36963686 https://www.pexels.com/photo/medical-team-performing-hair-transplant-procedure-36963686/
+plan-izgara           Pixabay 8457142 https://pixabay.com/photos/hair-hair-care-hair-transplant-8457142/
+sac-cizgisi           Pexels 12474260 https://www.pexels.com/photo/12474260/
+greft                 Pexels 27138343
+prp                   Pixabay 4944424 (AhmadArdity) https://pixabay.com/photos/sample-lab-laboratory-scientist-4944424/
+sakal                 Pexels 16406343 https://www.pexels.com/photo/portrait-of-bearded-man-16406343/
+kas                   Pexels 3762665 https://www.pexels.com/photo/3762665/
+kas-goz               Pixabay 2340806 https://pixabay.com/photos/eye-iris-macro-natural-girl-2340806/
+kadin                 Pexels 40594081
+dhi                   Pexels 32260064 (önlükteki isim bulanıklaştırılmış)
+fue                   Pexels 4297520
+koridor               Pixabay 2607295 (StockSnap) https://pixabay.com/photos/doctors-hospital-people-health-2607295/
+transfer              Pexels 8425057 https://www.pexels.com/photo/close-up-shot-of-a-person-opening-the-door-of-a-black-car-8425057/
+otel                  Pixabay 4416515 (Engin_Akyurt) https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/
+konsultasyon          Pixabay 5710152 https://pixabay.com/photos/doctor-patient-consultation-5710152/
+online                Pixabay 7520691 https://pixabay.com/photos/telemedicine-telehealth-7520691/
+galata                Pexels 37044493
+mikroskop             Pixabay 1332343 https://pixabay.com/photos/scientist-pathologist-1332343/
+kahve                 Pixabay 3803551 https://pixabay.com/photos/man-coffee-outdoors-lake-lakeside-3803551/
+tepe                  Pixabay 248049
+analiz                Pixabay 10514568 https://pixabay.com/photos/doctor-medication-consultation-10514568/
+kan                   Pixabay 2346235 https://pixabay.com/photos/doctor-life-veins-ache-withdrawal-2346235/
+cerrah                Pexels 17792878
+el-sikisma            Pixabay 5835367 https://pixabay.com/photos/doctor-patient-handshake-5835367/
+kiz-kulesi            Pixabay 4873198 https://pixabay.com/photos/river-sunset-maidens-tower-views-4873198/
+av1..av4              Pexels 30782417, 2379005, 8367711, 14622878 (yüz kırpımı, küçük avatar)
+planner-still         Sitedeki 3D planlayıcının kendi ekran görüntüsü (3D baş modeli aşağıda)
+
+3D baş modeli: "Lee Perry-Smith head", Infinite-Realities, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), three.js örnek deposu üzerinden.
+Yazı tipleri: Outfit, Caveat — SIL Open Font License 1.1. Kütüphane: three.js (MIT).
+Logo: müşterinin kendi logosu (marka/).
