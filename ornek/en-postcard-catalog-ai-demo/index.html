@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Postcard Catalog - AI-assisted demo</title>
+<style>
+:root{--ink:#2a2118;--paper:#f6efe1;--card:#fffaf0;--line:#d9ccb2;--red:#a8432c;--green:#3f6b4f;--blue:#2c5878}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Georgia,serif;background:var(--paper);color:var(--ink)}
+.sans,button,input,select,label{font-family:'Segoe UI',Arial,sans-serif}
+header{background:var(--ink);color:#f6efe1;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header b{font-size:1.25rem;letter-spacing:.04em}header nav{display:flex;gap:6px;margin-left:auto}
+header nav button{background:none;border:1px solid #6d5f4b;color:#f6efe1;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:.88rem}
+header nav button.on{background:#f6efe1;color:var(--ink)}
+.demo{background:#fff3c9;color:#6b5200;text-align:center;font:600 .82rem 'Segoe UI',Arial;padding:7px}
+main{max-width:1180px;margin:0 auto;padding:22px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:22px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;align-self:start}
+aside h3{font:700 .8rem 'Segoe UI';letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;color:var(--red)}
+aside label{display:block;font-size:.78rem;margin:10px 0 3px;color:#6b5d48}
+aside input,aside select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:.88rem}
+.btn{background:var(--red);color:#fff;border:0;padding:10px 16px;border-radius:7px;cursor:pointer;font-weight:600;font-size:.9rem}.btn.g{background:var(--green)}.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:.15s}.pc:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(42,33,24,.15)}
+.pc svg{width:100%;display:block}.pc div{padding:10px 12px;font-size:.88rem}.pc small{color:#7a6c55;font-family:'Segoe UI'}
+.ad{border:2px dashed #b9a97f;background:repeating-linear-gradient(45deg,#fbf3dc,#fbf3dc 10px,#f5ebcb 10px,#f5ebcb 20px);color:#8a7a50;text-align:center;font:600 .78rem 'Segoe UI';padding:20px;border-radius:8px;margin:16px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:'Segoe UI';font-size:.9rem;color:#6b5d48;flex-wrap:wrap;gap:8px}
+.menu{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.menu button{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:99px;cursor:pointer;font-size:.82rem}.menu button.on{background:var(--ink);color:#fff}
+.detail{display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
+.detail .imgs svg{width:100%;border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:7px 4px;border-bottom:1px solid var(--line)}td:first-child{color:#7a6c55;width:36%;font-family:'Segoe UI';font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tag{display:inline-block;background:#eadfc4;border-radius:99px;padding:3px 10px;font:.78rem 'Segoe UI';margin:2px 3px 2px 0}
+.drop{border:3px dashed var(--line);background:var(--card);border-radius:12px;padding:34px;text-align:center;font-family:'Segoe UI';color:#6b5d48;margin-bottom:16px}
+.drop.h{border-color:var(--red);background:#fdf0ea}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f2 label{font-size:.76rem;color:#6b5d48;display:block}.f2 input,.f2 select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:.88rem;font-family:'Segoe UI'}
+.ai{background:#e9f1ec;border:1px solid #b6cdbd;border-radius:8px;padding:10px 12px;font:.82rem 'Segoe UI';color:#2c4a38;margin-bottom:12px}
+.warn{background:#fdeee9;border:1px solid #e3b3a4;color:#7a2d1a;border-radius:8px;padding:12px;font:.88rem 'Segoe UI';margin-bottom:12px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:grid;place-items:center;overflow:hidden}
+.wm span{font:900 clamp(56px,11vw,160px)/1 'Segoe UI',Arial;color:rgba(168,67,44,.14);transform:rotate(-24deg);white-space:nowrap;text-align:center}
+.wm span small{display:block;font-size:.3em;letter-spacing:.3em;color:rgba(42,33,24,.2)}
+.hide{display:none}.est li{margin:6px 0 6px 20px}
+@media(max-width:820px){.layout,.detail,.f2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wm"><span>DIJITABELA &middot; SAMPLE<small>WORKING DEMO &middot; NOT FOR PUBLICATION</small></span></div>
+<div class="demo">Working demo prototype. Postcards, text and the AI/OCR step are simulated sample data; the real build uses real OCR and vision models.</div>
+<header><b>The Postcard Archive</b><span class="sans" style="font-size:.8rem;color:#c9b99a" id="cnt"></span>
+<nav><button class="on" data-v="cat">Public catalog</button><button data-v="adm">Admin (private)</button><button data-v="est">Hours &amp; needs</button></nav></header>
+<main>
+<div id="v-cat"><div class="layout"><aside>
+<h3>Search &amp; filter</h3>
+<label>Keyword / text on card</label><input id="q" placeholder="e.g. greetings, harbour, 1912">
+<label>Country</label><select id="fCountry"></select><label>State / region</label><select id="fState"></select>
+<label>Period</label><select id="fPeriod"></select><label>Publisher</label><select id="fPub"></select>
+<label>Subject</label><select id="fSub"></select><label>Card type</label><select id="fType"></select>
+<label>Condition</label><select id="fCond"></select><label>Card number</label><input id="fNum" placeholder="e.g. 1042">
+<button class="btn l" style="width:100%;margin-top:14px" id="reset">Reset filters</button></aside>
+<section><div class="menu" id="menu"></div><div class="bar"><span id="res"></span><span>Sorted by year</span></div>
+<div class="grid" id="grid"></div><div class="ad">ADVERTISING SPACE &middot; Google AdSense / ad network slot (728x90)</div></section></div></div>
+
+<div id="v-det" class="hide"><button class="btn l" id="back">&larr; Back to catalog</button><div class="ad" style="margin-top:14px">ADVERTISING SPACE &middot; top banner</div><div class="detail" id="det"></div></div>
+
+<div id="v-adm" class="hide">
+<div class="panel"><b>Admin area</b> <span class="sans" style="font-size:.82rem;color:#6b5d48">&mdash; login protected in the real site (only you can access it).</span></div>
+<div class="drop" id="drop"><b>Drag &amp; drop FRONT and BACK images here</b><br>or <button class="btn l" id="pick">choose files</button><input type="file" id="file" multiple accept="image/*" class="hide"><br><span style="font-size:.8rem">Demo: any two images, or click &quot;Use sample scan&quot;</span><br><button class="btn" style="margin-top:10px" id="sample">Use sample scan</button> <button class="btn g" style="margin-top:10px" id="dupsample">Use sample that duplicates #1042</button></div>
+<div id="proc" class="hide"></div></div>
+
+<div id="v-est" class="hide"><div class="panel"><h2 style="margin-bottom:10px">Estimated effort (example)</h2><p class="sans" style="margin-bottom:8px">Roughly 70-90 hours for the scope in your brief.</p>
+<ul class="est sans"><li>Database design, import, scalable search (10,000+ cards): 14 h</li><li>Public catalog, menus, filters, SEO card pages, ad slots: 20 h</li><li>Private admin, drag-and-drop upload, review/approve: 16 h</li><li>AI + OCR pipeline (printed and handwritten text, keywords): 16 h</li><li>Duplicate detection, replace/discard flow: 8 h</li><li>Testing, deployment, documentation: 8 h</li></ul>
+<h2 style="margin:18px 0 8px">What we need from you</h2><ul class="est sans"><li>Domain name and hosting access (or we recommend a host)</li><li>Preferred database (MySQL/MariaDB is our default) and whether WordPress must be used</li><li>Your ad network choice (AdSense or other) and publisher ID</li><li>A sample batch of 50-100 scans and any existing spreadsheet</li><li>Your preferred field list and wording for card conditions</li></ul></div></div>
+</main>
+<script>
+const P=[['Greetings from Lake Garda','Italy','Lombardy','1908','Alterocca','Landscape','Greetings','Used','1042','#2c5878','#f1c76b','lake'],
+['Harbour at Dusk','Norway','Vestland','1912','Mittet & Co','Linen','Harbour','Mint','2210','#6a4c7d','#f4a261','harbour'],
+['Main Street, Market Day','USA','Ohio','1926','Curt Teich','Linen','Street scene','Used','318','#8a5a3b','#e9d8a6','street'],
+['Alpine Chalet in Snow','Switzerland','Valais','1931','Photoglob','Real photo','Mountains','Good','775','#4a6d8c','#f8f9fa','alps'],
+['Lighthouse on the Cliff','England','Cornwall','1919','Valentine & Sons','Divided back','Lighthouse','Used','5521','#3d5a40','#f2e8cf','light'],
+['Christmas Greetings','Germany','Bavaria','1905','Meissner & Buch','Embossed','Holiday','Mint','90','#7b2d26','#e5b869','holiday'],
+['Grand Hotel Terrace','France','Provence','1923','Levy Fils','Divided back','Hotel','Good','4012','#c76b4a','#f7e1b5','hotel'],
+['Steam Train at the Pass','Austria','Tyrol','1914','Stengel','Undivided','Transport','Used','2231','#40536b','#d9c9a3','train'],
+['Fishing Boats, Evening','Portugal','Algarve','1937','Lusocolor','Linen','Harbour','Mint','612','#356a73','#f4d58d','harbour'],
+['Old Town Gate','Czechia','Bohemia','1910','Brunner','Divided back','Architecture','Fair','1387','#6b5b3e','#e8dcb5','street'],
+['Lake Cottage Greetings','USA','Michigan','1943','Curt Teich','Linen','Greetings','Used','3350','#2f6b5e','#f2d479','lake'],
+['Cathedral Square','Spain','Andalusia','1928','Hauser y Menet','Real photo','Architecture','Good','884','#a05a2c','#f5e6c8','street']];
+const D=P.map((p,i)=>({id:i+1,title:p[0],country:p[1],state:p[2],year:+p[3],pub:p[4],type:p[5],subject:p[6],cond:p[7],num:p[8],c1:p[9],c2:p[10],motif:p[11],
+ text:['Greetings from '+p[0].split(',')[0],'Dear Anna, weather is lovely here. Wish you were with us. Love, Tom','Mrs. E. Hall, 14 Elm Road'][i%3]+(i%2?' (handwritten, pencil)':' (printed)'),
+ kw:[p[1].toLowerCase(),p[6].toLowerCase(),p[11],p[5].toLowerCase(),String(Math.floor(p[3]/10)*10)+'s']}));
+const per=y=>y<1915?'1900-1914':y<1930?'1915-1929':y<1945?'1930-1944':'1945+';
+function art(c,back,bad){const w=420,h=270;let s=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+ if(back){s+=`<rect width="${w}" height="${h}" fill="#efe4c8"/><line x1="210" y1="30" x2="210" y2="240" stroke="#b9a97f"/><rect x="330" y="24" width="64" height="76" fill="none" stroke="#a8432c" stroke-width="2" stroke-dasharray="4 3"/><text x="362" y="66" text-anchor="middle" font-family="Georgia" font-size="12" fill="#a8432c">STAMP</text><g stroke="#b9a97f">${[130,160,190,220].map(y=>`<line x1="232" y1="${y}" x2="388" y2="${y}"/>`).join('')}</g><text x="30" y="70" font-family="cursive,Georgia" font-style="italic" font-size="15" fill="#2c3d5a">Dear Anna,</text><text x="30" y="100" font-family="cursive,Georgia" font-style="italic" font-size="15" fill="#2c3d5a">weather is lovely here.</text><text x="30" y="130" font-family="cursive,Georgia" font-style="italic" font-size="15" fill="#2c3d5a">Wish you were with us.</text><text x="30" y="160" font-family="cursive,Georgia" font-style="italic" font-size="15" fill="#2c3d5a">Love, Tom</text><text x="240" y="150" font-family="Georgia" font-size="13" fill="#2c3d5a">Mrs. E. Hall</text></svg>`;return s}
+ s+=`<defs><linearGradient id="g${c.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c2}"/><stop offset="1" stop-color="${c.c1}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${c.id})"/><circle cx="330" cy="70" r="34" fill="${c.c2}" opacity=".85"/>`;
+ const m=c.motif;
+ if(m==='lake'||m==='harbour')s+=`<path d="M0 150 L90 90 L170 140 L260 70 L420 150V270H0Z" fill="${c.c1}" opacity=".8"/><rect y="170" width="${w}" height="100" fill="${c.c1}"/><g stroke="${c.c2}" opacity=".5"><path d="M20 200h90M140 220h120M280 195h110"/></g>`+(m==='harbour'?'<path d="M90 190l40-30 40 30z M250 200l50-12 20 12z" fill="#1c2b36"/>':'');
+ else if(m==='alps')s+=`<path d="M0 220 L110 70 L190 170 L270 50 L420 220V270H0Z" fill="#dfe8ee"/><path d="M110 70l-30 50 30-15 25 22zM270 50l-34 62 34-18 30 26z" fill="#fff"/><rect y="220" width="420" height="50" fill="#e9eef1"/><path d="M180 220v-34l30-22 30 22v34z" fill="#7a4a2a"/>`;
+ else if(m==='light')s+=`<path d="M0 200 Q100 160 220 190 T420 180V270H0Z" fill="#2a4a2c"/><path d="M0 235 Q200 215 420 235V270H0Z" fill="#274b63"/><path d="M190 190l12-90h26l12 90z" fill="#f4efe2"/><rect x="198" y="120" width="40" height="10" fill="#a8432c"/><rect x="200" y="86" width="36" height="16" fill="#1c2b36"/>`;
+ else if(m==='holiday')s+=`<path d="M210 60l-60 120h120z M210 100l-80 110h160z" fill="#2f5a3a"/><rect x="200" y="210" width="20" height="30" fill="#5a3a22"/><g fill="#f1c76b">${[[190,120],[230,150],[170,180],[250,190],[210,90]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')}</g>`;
+ else if(m==='train')s+=`<path d="M0 190 L100 90 L200 170 L320 70 L420 180V270H0Z" fill="${c.c1}" opacity=".7"/><path d="M0 225h420" stroke="#222" stroke-width="3"/><rect x="90" y="190" width="150" height="34" fill="#2b2b2b"/><rect x="90" y="176" width="50" height="14" fill="#3c3c3c"/><circle cx="120" cy="228" r="9" fill="#555"/><circle cx="200" cy="228" r="9" fill="#555"/><path d="M110 170q10-20 25-30" stroke="#fff" stroke-width="7" opacity=".6" fill="none"/>`;
+ else s+=`<rect y="180" width="420" height="90" fill="#6c5a44" opacity=".6"/><g fill="#2a2118" opacity=".85"><rect x="30" y="100" width="70" height="100"/><rect x="110" y="70" width="60" height="130"/><rect x="180" y="110" width="90" height="90"/><rect x="280" y="80" width="80" height="120"/></g><g fill="${c.c2}">${[40,60,120,140,190,215,290,320].map((x,i)=>`<rect x="${x}" y="${110+(i%3)*24}" width="12" height="14"/>`).join('')}</g>`;
+ s+=`<rect x="14" y="14" width="${w-28}" height="${h-28}" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><text x="28" y="${h-30}" font-family="Georgia" font-style="italic" font-size="24" fill="#fff" stroke="#00000055" stroke-width=".6">${c.title}</text></svg>`;return s}
+const $=id=>document.getElementById(id);
+const F={country:'fCountry',state:'fState',period:'fPeriod',pub:'fPub',subject:'fSub',type:'fType',cond:'fCond'};
+const val=(c,k)=>k==='period'?per(c.year):c[k];
+function fill(){for(const k in F){const s=$(F[k]);const lab={country:'Country',state:'State',period:'Period',pub:'Publisher',subject:'Subject',type:'Type',cond:'Condition'}[k];s.innerHTML='<option value="">All</option>'+[...new Set(D.map(c=>val(c,k)))].sort().map(v=>`<option>${v}</option>`).join('');s.onchange=render}}
+let menuSel='';
+function menu(){const m=[...new Set(D.map(c=>c.country))].sort();$('menu').innerHTML=['All'].concat(m).map(x=>`<button class="${(menuSel||'All')===x?'on':''}" data-m="${x}">${x}</button>`).join('');$('menu').querySelectorAll('button').forEach(b=>b.onclick=()=>{menuSel=b.dataset.m==='All'?'':b.dataset.m;$('fCountry').value=menuSel;render()})}
+function render(){const q=$('q').value.toLowerCase().trim(),n=$('fNum').value.trim();menuSel=$('fCountry').value;
+ const r=D.filter(c=>{for(const k in F){const v=$(F[k]).value;if(v&&val(c,k)!==v)return false}
+ if(n&&!c.num.includes(n))return false;
+ if(q&&!(c.title+' '+c.text+' '+c.kw.join(' ')+' '+c.year+' '+c.pub+' '+c.state).toLowerCase().includes(q))return false;return true}).sort((a,b)=>a.year-b.year);
+ $('res').textContent=r.length+' postcards found';$('cnt').textContent=D.length+' sample cards (built for 10,000+)';menu();
+ $('grid').innerHTML=r.map(c=>`<div class="pc" data-id="${c.id}">${art(c)}<div><b>${c.title}</b><br><small>${c.state}, ${c.country} &middot; ${c.year}</small></div></div>`).join('')||'<p class="sans">No postcards match these filters.</p>';
+ $('grid').querySelectorAll('.pc').forEach(e=>e.onclick=()=>open(+e.dataset.id))}
+['q','fNum'].forEach(i=>$(i).oninput=render);$('reset').onclick=()=>{$('q').value='';$('fNum').value='';for(const k in F)$(F[k]).value='';render()};
+function show(v){['cat','det','adm','est'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('header nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='det'?'cat':v)))}
+function open(id){const c=D.find(x=>x.id===id);location.hash='card/'+id;
+ $('det').innerHTML=`<div class="imgs">${art(c)}${art(c,true)}<div class="ad">ADVERTISING SPACE &middot; in-article</div></div><div><h1 style="font-size:1.7rem;margin-bottom:6px">${c.title}</h1><p class="sans" style="color:#6b5d48;margin-bottom:12px">Unique SEO page &middot; /postcard/${c.id}-${c.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}</p><table>
+ <tr><td>Place</td><td>${c.state}, ${c.country}</td></tr><tr><td>Year</td><td>${c.year} (${per(c.year)})</td></tr><tr><td>Publisher</td><td>${c.pub}</td></tr><tr><td>Card no.</td><td>${c.num}</td></tr><tr><td>Subject</td><td>${c.subject}</td></tr><tr><td>Type</td><td>${c.type}</td></tr><tr><td>Condition</td><td>${c.cond}</td></tr><tr><td>Text on card</td><td>${c.text}</td></tr></table><p style="margin-top:12px">${c.kw.map(k=>`<span class="tag">${k}</span>`).join('')}</p></div>`;show('det');window.scrollTo(0,0)}
+$('back').onclick=()=>{history.replaceState(null,'',location.pathname);show('cat')};
+document.querySelectorAll('header nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+// admin
+$('pick').onclick=()=>$('file').click();$('file').onchange=e=>analyse(e.target.files.length?'upload':'');
+$('sample').onclick=()=>analyse('new');$('dupsample').onclick=()=>analyse('dup');
+const dr=$('drop');['dragover','dragenter'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('h')}));['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.remove('h')}));dr.addEventListener('drop',e=>{if(e.dataTransfer.files.length)analyse('upload')});
+function analyse(mode){const p=$('proc');p.classList.remove('hide');
+ const c=mode==='dup'?D[0]:{id:99,title:'Sunset over the Bay',country:'Greece',state:'Attica',year:1934,pub:'Mavroidis',type:'Linen',subject:'Harbour',cond:'Good',num:'7781',c1:'#7b4a5e',c2:'#f4a261',motif:'harbour',text:'Kind regards from Athens, we sail tomorrow. (handwritten, ink)',kw:['greece','harbour','sunset','linen','1930s']};
+ p.innerHTML='<div class="panel"><div class="ai">Step 1/3 &middot; Reading front and back with OCR ...</div></div>';
+ setTimeout(()=>p.innerHTML='<div class="panel"><div class="ai">Step 2/3 &middot; AI vision suggesting metadata and keywords ...</div></div>',900);
+ setTimeout(()=>{const dup=D.find(x=>x.num===c.num&&x.pub===c.pub);
+ p.innerHTML=`<div class="panel"><div class="ai">AI suggestions are saved as DRAFT. Nothing is published until you approve. (Simulated in this demo)</div>
+ ${dup?`<div class="warn"><b>Possible duplicate found:</b> &quot;${dup.title}&quot; (card no. ${dup.num}, ${dup.pub}) already exists - match 97% (image fingerprint + card number + publisher).<br><br><button class="btn" id="rep">Replace existing</button> <button class="btn l" id="dis">Discard new entry</button></div>`:''}
+ <div class="detail"><div class="imgs">${art(c)}${art(c,true)}</div><div><div class="f2"><div><label>Title</label><input value="${c.title}"></div><div><label>Country</label><input value="${c.country}"></div><div><label>State / region</label><input value="${c.state}"></div><div><label>Year</label><input value="${c.year}"></div><div><label>Publisher</label><input value="${c.pub}"></div><div><label>Card number</label><input value="${c.num}"></div><div><label>Type</label><input value="${c.type}"></div><div><label>Condition</label><input value="${c.cond}"></div></div>
+ <label class="sans" style="font-size:.76rem;color:#6b5d48;display:block;margin-top:10px">Text read by OCR (editable)</label><textarea rows="3">${c.text}</textarea>
+ <label class="sans" style="font-size:.76rem;color:#6b5d48;display:block;margin-top:10px">Suggested keywords</label><p>${c.kw.map(k=>`<span class="tag">${k} &times;</span>`).join('')}</p>
+ <p style="margin-top:14px"><button class="btn g" id="pub">Approve &amp; publish</button> <button class="btn l" id="draft">Save as draft</button></p></div></div></div>`;
+ const done=m=>p.innerHTML=`<div class="panel"><b>${m}</b></div>`;
+ if($('rep'))$('rep').onclick=()=>done('Existing entry replaced (demo).');if($('dis'))$('dis').onclick=()=>done('New entry discarded (demo).');
+ $('pub').onclick=()=>{if(c.id===99&&!D.find(x=>x.id===99)){D.push(c)}done('Published. It now appears in the public catalog with its own page.');render()};$('draft').onclick=()=>done('Saved as draft for later review.')},1900)}
+fill();render();
+if(/card\/(\d+)/.test(location.hash))open(+RegExp.$1);
+</script></body></html>
