@@ -1,3 +1,3 @@
-# Önizleme: arama motorlarına kapalı. Yayında Disallow kaldırılıp Sitemap satırı eklenecek.
+# Önizleme: arama motorlarına kapalı. Yayına alırken: SITE_URL=https://alanadi/ INDEXABLE=1 python src/build.py
 User-agent: *
 Disallow: /

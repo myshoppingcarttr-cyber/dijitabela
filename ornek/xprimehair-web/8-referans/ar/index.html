@@ -128,7 +128,7 @@
 
 <section class="sec" id="hizmetler"><div class="wrap">
  <div class="feat"><div class="txt"><span class="label">علاجاتنا</span><h2 class="h2">زراعة الشعر</h2><p class="lead">إجراء دائم تُنقل فيه البصيلات من مؤخرة الرأس واحدة تلو الأخرى إلى المناطق الخفيفة أو الصلعاء.</p><a class="more" href="#hizmetler">اقرأ المزيد<span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
-  <div class="collage"><img src="../assets/img/operasyon.webp" alt="عملية زراعة الشعر" width="1100" height="900" class="big" loading="lazy" decoding="async"><div class="small"><div class="split"><img class="b" src="../assets/img/ba2-once.webp" alt="Öncesi (temsili)" width="900" height="1000" loading="lazy"><img class="a" src="../assets/img/ba2-sonra.webp" alt="Sonrası (temsili)" width="900" height="1000" loading="lazy"></div></div></div></div>
+  <div class="collage"><img src="../assets/img/operasyon.webp" alt="عملية زراعة الشعر" width="1100" height="900" class="big" loading="lazy" decoding="async"><div class="small"><div class="split"><img class="b" src="../assets/img/ba2-once.webp" alt="قبل — مثال" width="900" height="1000" loading="lazy"><img class="a" src="../assets/img/ba2-sonra.webp" alt="بعد — مثال" width="900" height="1000" loading="lazy"></div></div></div></div>
  <div class="ilist"><a href="../safir-fue.html"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-fue"/></svg></span><span><h3>FUE بالياقوت</h3><p>قنوات دقيقة بشفرات الياقوت لشفاء أسرع وكثافة أعلى.</p></span></a><a href="../dhi-sac-ekimi.html"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-dhi"/></svg></span><span><h3>تقنية DHI</h3><p>زراعة مباشرة بأقلام Choi، مناسبة دون حلاقة.</p></span></a><a href="../kadinlarda-sac-ekimi.html"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-woman"/></svg></span><span><h3>زراعة الشعر للنساء</h3><p>يُبحث السبب أولاً ثم تُكثف المناطق الخفيفة دون حلاقة.</p></span></a></div>
 </div></section>
 
@@ -228,6 +228,6 @@
 (function(){function miss(){var m=[];if(!window.XP_PHONE_UI)m.push('xp-phone.js');if(!window.XP_SITE_BOOT)m.push('site.js');return m}
 function fix(){var m=miss();for(var i=0;i<m.length;i++){var o=document.querySelector('script[src*="'+m[i]+'"]');if(!o)continue;var s=document.createElement('script');s.src=o.src.replace(/[?&]r=\d+/,'')+(o.src.indexOf('?')<0?'?':'&')+'r='+Date.now();s.async=false;document.head.appendChild(s)}}
 addEventListener('load',function(){if(!window.XP_CONFIG){try{var n=+sessionStorage.getItem('xp-bt')||0;if(n<2){sessionStorage.setItem('xp-bt',n+1);location.reload();return}}catch(e){}}
-fix();setTimeout(function(){if(miss().length)fix();else{try{sessionStorage.removeItem('xp-bt')}catch(e){}}},2500)})})();</script>
+fix();setTimeout(function(){if(miss().length)fix();else if(window.XP_CONFIG){try{sessionStorage.removeItem('xp-bt')}catch(e){}}},2500)})})();</script>
 </body>
 </html>

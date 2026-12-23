@@ -69,10 +69,10 @@
   const asc = v => String(v).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) >= 0x06F0 ? c.charCodeAt(0) - 0x06F0 : c.charCodeAt(0) - 0x0660));
   const isPhoneRaw = v => asc(v).replace(/[^\d]/g, '').length >= 10; // ülke seçici yoksa yedek kural (Arapça-Hint rakamlar dahil)
   const QT = {
-    tr: { perm: 'Başvurunuz kabul edilmedi. Lütfen telefon/e-posta bilgilerinizi kontrol edip tekrar deneyin ya da WhatsApp’tan yazın.', drop: 'Daha önce gönderilemeyen bir başvurunuz kabul edilmedi ve silindi. Lütfen formu yeniden doldurun ya da WhatsApp’tan yazın.' },
-    en: { perm: 'Your request was not accepted. Please check your phone/email details and try again, or write to us on WhatsApp.', drop: 'A request that could not be sent earlier was rejected and removed. Please fill in the form again or write to us on WhatsApp.' },
-    de: { perm: 'Ihre Anfrage wurde nicht angenommen. Bitte prüfen Sie Telefonnummer/E-Mail und versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.', drop: 'Eine zuvor nicht gesendete Anfrage wurde abgelehnt und entfernt. Bitte füllen Sie das Formular erneut aus oder schreiben Sie uns per WhatsApp.' },
-    ar: { perm: 'لم يتم قبول طلبك. يرجى التحقق من رقم الهاتف/البريد الإلكتروني والمحاولة مجددًا أو مراسلتنا عبر واتساب.', drop: 'تم رفض طلب لم يُرسل سابقًا وتمت إزالته. يرجى تعبئة النموذج مجددًا أو مراسلتنا عبر واتساب.' }
+    tr: { no_crm: 'Başvuru sistemi şu an bağlı değil (önizleme sürümü): talebiniz İLETİLMEDİ. Lütfen WhatsApp’tan yazın ya da telefonla arayın.', perm: 'Başvurunuz kabul edilmedi. Lütfen telefon/e-posta bilgilerinizi kontrol edip tekrar deneyin ya da WhatsApp’tan yazın.', drop: 'Daha önce gönderilemeyen bir başvurunuz kabul edilmedi ve silindi. Lütfen formu yeniden doldurun ya da WhatsApp’tan yazın.' },
+    en: { no_crm: 'The request system is not connected right now (preview version): your request was NOT sent. Please write to us on WhatsApp or call us.', perm: 'Your request was not accepted. Please check your phone/email details and try again, or write to us on WhatsApp.', drop: 'A request that could not be sent earlier was rejected and removed. Please fill in the form again or write to us on WhatsApp.' },
+    de: { no_crm: 'Das Anfragesystem ist derzeit nicht verbunden (Vorschauversion): Ihre Anfrage wurde NICHT gesendet. Bitte schreiben Sie uns per WhatsApp oder rufen Sie uns an.', perm: 'Ihre Anfrage wurde nicht angenommen. Bitte prüfen Sie Telefonnummer/E-Mail und versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.', drop: 'Eine zuvor nicht gesendete Anfrage wurde abgelehnt und entfernt. Bitte füllen Sie das Formular erneut aus oder schreiben Sie uns per WhatsApp.' },
+    ar: { no_crm: 'نظام الطلبات غير متصل حاليًا (نسخة تجريبية): لم يتم إرسال طلبك. يرجى مراسلتنا عبر واتساب أو الاتصال بنا هاتفيًا.', perm: 'لم يتم قبول طلبك. يرجى التحقق من رقم الهاتف/البريد الإلكتروني والمحاولة مجددًا أو مراسلتنا عبر واتساب.', drop: 'تم رفض طلب لم يُرسل سابقًا وتمت إزالته. يرجى تعبئة النموذج مجددًا أو مراسلتنا عبر واتساب.' }
   };
   const Q = QT[I.lang] || QT.tr;
   // QA-10 D-5: kalıcı 4xx (408/429 hariç) yeniden denemekle düzelmez → kuyruğa alınmaz/atılır ve bildirilir; 5xx/ağ/429 yeniden denenir; 7 günden eski kayıt atılır
@@ -81,7 +81,7 @@
   // telefon: ülke seçici (xp-phone.js) varsa "+4915123456789" + ISO-2 ülke gönderilir; yoksa yazıldığı gibi
   const phoneOf = f => { const i = f.elements.phone; return i && i.xpPhone ? { phone: i.xpPhone.value(), country: i.xpPhone.iso() } : { phone: i ? i.value.trim() : '', country: '' }; };
   const isMail = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-  const refNo = () => 'XP-' + Date.now().toString(36).toUpperCase().slice(-6);
+  const refNo = () => { let r = ''; try { const a = new Uint32Array(2); crypto.getRandomValues(a); r = (a[0].toString(36) + a[1].toString(36)).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); } catch (e) {} if (r.length < 6) r = (Math.random().toString(36) + '000000').slice(2, 8).toUpperCase(); return 'XP-' + Date.now().toString(36).toUpperCase().slice(-6) + '-' + r; }; // QA-11 D-3: zaman + rastgele bileşen (aynı milisaniyede iki ziyaretçi çakışmaz)
   /* Gönderim: CRM_API_URL boşsa yalnız xp-web-inbox (eski davranış). Doluysa POST; hata olursa
      kayıt xp-web-outbox kuyruğunda bekler; çevrim içi olunca, sayfa açılınca ve 60 sn'de bir yeniden denenir. */
   const OUTBOX = 'xp-web-outbox';
@@ -108,7 +108,8 @@
   function pushLead(lead) {
     if (!C.CRM_API_URL) {
       try { const k = 'xp-web-inbox'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(lead); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {}
-      return Promise.resolve(true);
+      // QA-11 O-3: CRM adresi tanımlı değilse "gönderildi" DENMEZ (talep yalnız bu tarayıcıya yazılır); ziyaretçi WhatsApp/telefona yönlendirilir
+      const ne = new Error('CRM_API_URL tanımlı değil'); ne.noCrm = true; return Promise.reject(ne);
     }
     return post(lead).then(() => { dropQ(lead.ref); return true; }).catch(err => { if (permanent(err)) dropQ(lead.ref); else queue(lead); throw err; });
   }
@@ -122,7 +123,7 @@
       const perm = permanent(err);
       const box = document.createElement('div'); box.className = 'fail'; box.setAttribute('role', 'alert'); box.tabIndex = -1;
       const h = document.createElement('b'); h.textContent = F.fail_h || 'Talebiniz şu an iletilemedi.';
-      const p = document.createElement('p'); p.textContent = perm ? Q.perm : (F.fail_p || 'Bağlantı sorunu olabilir. Bilgileriniz bu cihazda saklandı ve otomatik olarak yeniden gönderilecek. İsterseniz tekrar deneyin ya da WhatsApp’tan yazın.');
+      const p = document.createElement('p'); p.textContent = err && err.noCrm ? Q.no_crm + (C.PHONE ? ' ' + C.PHONE : '') + (C.EMAIL ? ' · ' + C.EMAIL : '') : perm ? Q.perm : (F.fail_p || 'Bağlantı sorunu olabilir. Bilgileriniz bu cihazda saklandı ve otomatik olarak yeniden gönderilecek. İsterseniz tekrar deneyin ya da WhatsApp’tan yazın.');
       const r = document.createElement('button'); r.type = 'button'; r.className = 'btn btn-p btn-sm'; r.textContent = F.retry || 'Tekrar dene';
       r.addEventListener('click', () => { box.parentNode.removeChild(box); submitLead(f, lead); });
       const w = document.createElement('a'); w.href = '#'; w.className = 'btn btn-o btn-sm'; w.textContent = 'WhatsApp';
