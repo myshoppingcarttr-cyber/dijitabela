@@ -6,7 +6,7 @@
   var K = FIYAT.KALEMLER, TL = FIYAT.TL, e = window.esc;
   var SEKTOR = ["Oto servis / galeri", "Klinik / sağlık", "Güzellik / kuaför", "Restoran / kafe", "Emlak", "Eğitim / kurs", "Spor salonu", "Diğer"];
   var HEDEF = [
-    ["bulunma", "Google'da bulunmak", "Aramalarda ve haritada görünmek", ["site", "seo"]],
+    ["bulunma", "Google'da bulunmak", "Aramalarda ve haritada görünmek", ["tekSayfa", "yillik"]],
     ["musteri", "Müşteri takibi", "Kayıt, geçmiş, geri çağırma", ["crm", "uygulama"]],
     ["mesaj", "Mesajlara otomatik cevap", "WhatsApp'ta 7/24 asistan", ["wa"]],
     ["sosyal", "Sosyal medya", "Paylaşımlar kendiliğinden hazırlansın", ["icerik"]],
@@ -39,7 +39,7 @@
   function dukkan(h) {
     [].slice.call(document.querySelectorAll("[data-kalem]")).forEach(function (el) { el.classList.toggle("on", el.dataset.kalem.split(" ").some(function (k) { return S.secim.indexOf(k) > -1; })); });
     var sek = { Oto: "SERVİS", Klinik: "KLİNİK", "Güzellik": "KUAFÖR", Restoran: "LOKANTA", Emlak: "EMLAK", "Eğitim": "KURS", Spor: "SPOR" }[(S.sektor || "").split(/[ /]/)[0]] || "AÇIK";
-    nokta(LEDC, S.secim.indexOf("site") > -1 ? sek : "", 44, 15, "#FFB000");
+    nokta(LEDC, ["tekSayfa", "site", "eticaret", "sinematik"].some(function (k) { return S.secim.indexOf(k) > -1; }) ? sek : "", 44, 15, "#FFB000");
     var n = S.secim.length; kepHedef = n ? 1 : 0; requestAnimationFrame(kepenkCiz);
     if (USTA) USTA.src = "assets/img/sahne/usta-" + (n === 0 ? 1 : n < 3 ? 4 : 5) + ".webp";
     var t = h.tek ? TL(h.tek).replace(/\s?TL/, "") + " TL" : "0 TL"; if (t !== sonToplam) { sonToplam = t; nokta(TOP, t, 0, 11, "#FFB000"); }
@@ -52,9 +52,9 @@
       ? h.satirlar.map(function (r) { return '<div class="row"><span>' + e(r.ad) + '</span><span>' + (r.tek ? TL(r.tek) : "") + (r.ay ? (r.tek ? " + " : "") + TL(r.ay) + "/ay" : "") + "</span></div>"; }).join("") +
         (h.carpan !== 1 ? '<div class="row"><span>Ölçek / aciliyet katsayısı</span><span>×' + h.carpan.toFixed(2).replace(".", ",") + "</span></div>" : "") +
         '<div class="tot"><span>Başlangıç toplamı</span><b>' + TL(h.tek) + "</b></div>" +
-        (h.ay ? '<div class="row" style="border:0"><span>Aylık (isteğe bağlı)</span><span>' + TL(h.ay) + " / ay</span></div>" : "") +
+        (h.ay ? '<div class="row" style="border:0"><span>Aylık</span><span>' + TL(h.ay) + " / ay</span></div>" : "") +
         '<p class="small">KDV hariç · %50 başlangıçta: <b>' + TL(h.kapora) + "</b></p>" +
-        (h.secim.indexOf("reklam") >= 0 ? '<p>İlk ay reklam yönetimi dahildir. Devamında 7.490 TL/ay. Medya bütçesi ayrıca ödenir.</p>' : "") +
+        (h.secim.indexOf("reklam") >= 0 ? '<p>Medya bütçesi ayrıca ödenir.</p>' : "") +
         (h.indirim ? '<div class="save">Paket avantajı: ' + TL(h.indirim) + " tasarruf</div>" : "")
       : '<p class="empty">Hizmet seçtikçe fiyat burada oluşur.</p>');
   }
@@ -74,7 +74,7 @@
         '</div><p class="err" id="er" hidden></p>' + NAVB() + "</div>";
     } else if (S.adim === 2) {
       var grup = {};
-      Object.keys(K).forEach(function (k) { (grup[K[k].grup] = grup[K[k].grup] || []).push(k); });
+      Object.keys(K).filter(function (k) { return !K[k].gizli; }).forEach(function (k) { (grup[K[k].grup] = grup[K[k].grup] || []).push(k); });
       h = BAR() + '<div class="q"><h2>Hizmetleri netleştirin</h2><p>İhtiyacınıza göre ekleyip çıkarın; fiyat sağda anında güncellenir.</p>' +
         Object.keys(grup).map(function (g) {
           return '<div class="grp-t">' + g + '</div><div class="opts">' + grup[g].map(function (k) {
