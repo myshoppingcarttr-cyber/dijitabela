@@ -2,9 +2,7 @@
 (function () {
   "use strict";
   // tek: tek seferlik (TL, KDV hariç) · ay: aylık (TL, KDV hariç)
-  // 25 Ara 2026 Patron onayı: tek sayfa 8.900, 5 sayfa 19.900, e-ticaret 27.900, 1 yıllık Google SEO 8.300, Esnaf Paketi 13.900 (hepsi + KDV). Aşağıdaki eski liste tarihseldir.
-  // 2 Ara 2026 Patron onaylı liste (DIJITABELA\FIYAT-0212\ONERILEN-LISTE.md; sunucu SIRKET/fiyat-tek-kaynak.json): tek sayfa 10.900 · 5 sayfa 24.900 ·
-  // logo dahil 5 sayfa 28.900 · sinematik 44.900 · e-ticaret 32.900 · Google profil 2.490 · logo 2.990 · Dijital Vitrin 12.900 · Dijital İşletme 36.900 (hepsi + KDV).
+  // 25 Ara 2026 Patron onayı: tek sayfa 8.900, 5 sayfa 19.900, e-ticaret 27.900, 1 yıllık Google SEO 8.300, Esnaf Paketi 13.900 (hepsi + KDV).
   // Yerel SEO 5.000/ay ve reklam yönetimi 7.490/ay DEĞİŞMEZ. Yedekler: fiyat.js.yedek-0112-fiyat, fiyat.js.yedek-0212-fiyat
   var KALEMLER = {
     tekSayfa:  { ad: "Tek sayfalık web sitesi", acik: "Mobil uyumlu tek sayfa, arama ve WhatsApp düğmesi, temel SEO", tek: 8900, grup: "Görünürlük" },
@@ -80,7 +78,7 @@
     secim.forEach(function (k) { ay += KALEMLER[k].ay || 0; });
     if (paket) ay -= topla(paket, "ay") - paket.ay;
     var carpan = ko * ka;
-    // çarpan yoksa liste fiyatı aynen kalır (12.900 gibi); çarpan varsa 500 TL'ye yuvarlanır
+    // çarpan yoksa liste fiyatı aynen kalır (8.900 gibi); çarpan varsa 500 TL'ye yuvarlanır
     if (carpan !== 1) tek = Math.round(tek * carpan / 500) * 500;
     var liste = satirlar.reduce(function (s, r) { return s + (r.liste || r.tek); }, 0);
     return {
