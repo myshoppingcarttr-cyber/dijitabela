@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dijitabela · Size özel rapor</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#16181D">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob: 'self';font-src data:;media-src blob:;connect-src 'self';base-uri 'none';form-action 'none'">
+<meta property="og:title" content="Size özel rapor"><meta property="og:description" content="Dijitabela tarafından yalnız sizin için hazırlandı."><meta property="og:site_name" content="Dijitabela">
+<link rel="icon" href="/favicon.svg">
+<style>body{margin:0;background:#16181D;color:#fff;font-family:system-ui,sans-serif}#bek{min-height:100vh;min-height:100svh;display:grid;place-content:center;text-align:center;padding:24px;gap:10px}#bek b{font-size:1.3rem}#bek p{margin:0;color:#c9ccd3;line-height:1.5}#bek a{color:#FFB000}</style></head>
+<body><div id="bek"><b>Dijitabela</b><p id="d">Raporunuz açılıyor…</p></div><noscript>Raporu görmek için tarayıcınızda JavaScript açık olmalı.</noscript>
+<script>
+// İçerik şifrelidir (AES-GCM). Anahtar adresin # sonrasındadır; sunucuya ve depoya hiç gitmez.
+(async function(){
+ var d=document.getElementById('d'),k=decodeURIComponent(location.hash.slice(1)).replace(/[^A-Za-z0-9]/g,'');
+ function hata(m){d.innerHTML=m+'<br><a href="https://wa.me/905019452184">WhatsApp’tan bize yazın</a>'}
+ if(k.length<20)return hata('Bağlantı eksik kopyalanmış. Size gönderdiğimiz mesajdaki bağlantıya dokunun.');
+ try{
+  var a=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),'AES-GCM',false,['decrypt']);
+  var coz=async function(u){var r=await fetch(u);if(!r.ok)throw 0;var b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},a,b.slice(12))};
+  var h=new TextDecoder().decode(await coz('p.bin?s=12260242'));
+ }catch(e){return hata('Rapor açılamadı. Bağlantıyı yeniden deneyin.')}
+ document.body.innerHTML=h;document.body.className='r';
+ document.addEventListener('click',function(e){var g=e.target.closest('[data-git]');if(g){document.getElementById(g.dataset.git).scrollIntoView({behavior:'smooth'})}});
+ var v=document.querySelector('video'),o=document.getElementById('oynat');if(!v)return;var hazir=false,iste=false;
+ function cal(){o.hidden=true;v.controls=true;v.play().catch(function(){})}
+ o.onclick=function(){if(hazir)cal();else{iste=true;o.classList.add('y');o.lastChild.textContent='Video yükleniyor'}};
+ try{v.src=URL.createObjectURL(new Blob([await coz('v.bin?s=12260242')],{type:'video/mp4'}));hazir=true;
+  if(iste){o.classList.remove('y');o.lastChild.textContent='Videoyu izleyin'}}
+ catch(e){o.disabled=true;o.lastChild.textContent='Video açılamadı, rapor aşağıda'}
+})();
+</script></body></html>
