@@ -16,14 +16,14 @@
  try{
   var a=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),'AES-GCM',false,['decrypt']);
   var coz=async function(u){var r=await fetch(u);if(!r.ok)throw 0;var b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},a,b.slice(12))};
-  var h=new TextDecoder().decode(await coz('p.bin?s=12261531'));
+  var h=new TextDecoder().decode(await coz('p.bin?s=12262041'));
  }catch(e){return hata('Rapor açılamadı. Bağlantıyı yeniden deneyin.')}
  document.body.innerHTML=h;document.body.className='r';
  document.addEventListener('click',function(e){var g=e.target.closest('[data-git]');if(g){document.getElementById(g.dataset.git).scrollIntoView({behavior:'smooth'})}});
  var v=document.querySelector('video'),o=document.getElementById('oynat');if(!v)return;var hazir=false,iste=false;
  function cal(){o.hidden=true;v.controls=true;v.play().catch(function(){})}
  o.onclick=function(){if(hazir)cal();else{iste=true;o.classList.add('y');o.lastChild.textContent='Video yükleniyor'}};
- try{v.src=URL.createObjectURL(new Blob([await coz('v.bin?s=12261531')],{type:'video/mp4'}));hazir=true;
+ try{v.src=URL.createObjectURL(new Blob([await coz('v.bin?s=12262041')],{type:'video/mp4'}));hazir=true;
   if(iste){o.classList.remove('y');o.lastChild.textContent='Videoyu izleyin'}}
  catch(e){o.disabled=true;o.lastChild.textContent='Video açılamadı, rapor aşağıda'}
 })();
