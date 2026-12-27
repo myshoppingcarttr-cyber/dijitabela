@@ -27,11 +27,11 @@
     // ve Safari'nin alt çubuğunun üstüne biniyordu. Telefonda kompakt bant (12 Kas'tan beri ALTTA, aşağıya bakın) (düğmeler ilk ekranın altında kalır),
     // çentik/ada için safe-area payı alır. Metin ve iki düğme aynen kalır. Masaüstü yukarıdaki gibi değişmez.
     if (window.matchMedia && matchMedia("(max-width:768px)").matches) {
-      b.style.cssText = "position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;background:#16181D;color:#fff;border:1px solid #2C3038;border-radius:10px;padding:8px 10px;font:12.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);display:flex;gap:8px;align-items:center";
-      b.innerHTML = '<span style="flex:1 1 auto;min-width:0">Reklam ölçümü için Meta (Facebook/Instagram) çerezi kullanmak istiyoruz. <a href="gizlilik.html#cerezler" style="color:#FFB000">Gizlilik politikası</a>.</span>' +
-        '<span style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto">' +
-        '<button type="button" data-s="evet" style="background:#16181D;color:#fff;border:1.5px solid #fff;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;padding:0 12px;min-height:40px">Kabul et</button>' +
-        '<button type="button" data-s="hayir" style="background:#16181D;color:#fff;border:1.5px solid #fff;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;padding:0 12px;min-height:40px">Reddet</button></span>';
+      b.style.cssText = "position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;background:#16181D;color:#fff;border:1px solid #2C3038;border-radius:10px;padding:6px 8px 6px 10px;font:12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);display:flex;gap:8px;align-items:center";
+      b.innerHTML = '<span style="flex:1 1 auto;min-width:0">Reklam ölçümü için Meta (Facebook/Instagram) çerezine izin verir misiniz? <a href="gizlilik.html#cerezler" style="color:#FFB000">Gizlilik politikası</a>.</span>' +
+        '<span style="display:flex;gap:6px;flex:0 0 auto">' +
+        '<button type="button" data-s="evet" style="background:#16181D;color:#fff;border:1.5px solid #fff;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;padding:0 9px;min-height:44px">Kabul et</button>' +
+        '<button type="button" data-s="hayir" style="background:#16181D;color:#fff;border:1.5px solid #fff;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;padding:0 9px;min-height:44px">Reddet</button></span>';
     }
     b.addEventListener("click", function (e) { var s = e.target.getAttribute && e.target.getAttribute("data-s"); if (s) sec(s); });
     document.body.appendChild(b);

@@ -5,9 +5,11 @@
 (function () {
   if (window.__dmMenu) return; window.__dmMenu = 1;
   var LINKLER = [
+    ["/#ajanlar", "Ajanlar"],
     ["/hangi-hizmet.html", "Hizmetler"],
     ["/calismalarimiz.html", "Çalışmalarımız"],
     ["/ekibimiz.html", "Ekibimiz"],
+    ["/kampanyalar.html", "Kampanyalar"],
     ["/#teklif", "Fiyatlar"],
     ["/ekspertiz.html", "Ücretsiz Ekspertiz"],
     ["/blog.html", "Blog"],
@@ -28,6 +30,7 @@
       "@media (max-width:600px){.dm-ac{flex-direction:column;gap:2px;min-width:48px;padding:3px 6px;margin-left:6px;font-size:10.5px;letter-spacing:.02em}.dm-ac svg{width:20px;height:20px}" +
       ".dm-t-ust .sar{gap:10px}.dm-t-ust .logo{height:30px}.dm-t-ust .sar>.dugme{padding:8px 12px;font-size:14px}" +
       ".dm-t-hdr .nav{gap:8px}.dm-t-hdr .nav>.btn{padding:9px 11px;font-size:13.5px;white-space:nowrap;margin-left:auto}.dm-t-hdr .logo{gap:8px;font-size:1.02rem}.dm-t-hdr .logo-m svg{width:30px;height:30px}}" +
+      "@media (max-width:430px){.dm-t-hdr .nav{gap:6px}.dm-t-hdr .nav>.btn{padding:8px 8px;font-size:12.5px}.dm-t-hdr .logo{gap:6px;font-size:.95rem}.dm-t-hdr .logo-m svg{width:26px;height:26px}.dm-t-hdr .dm-ac{margin-left:0;min-width:44px;padding:3px 4px}}" +
       "@media (max-width:380px){.dm-t-ust .logo{height:26px}.dm-t-ust .sar>.dugme{padding:8px 9px;font-size:13px}.dm-ac{margin-left:4px;min-width:44px;padding:3px 4px}" +
       ".dm-t-hdr .nav{gap:6px}.dm-t-hdr .nav>.btn{padding:8px 8px;font-size:12.5px}.dm-t-hdr .logo{gap:6px;font-size:.95rem}.dm-t-hdr .logo-m svg{width:26px;height:26px}}" +
       ".dm-panel{position:fixed;left:0;right:0;z-index:10000;background:#111316;color:#F3F1EA;border-top:3px solid #FFB000;box-shadow:0 22px 50px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain;padding:6px 16px 18px}" +
