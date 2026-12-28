@@ -9,8 +9,8 @@
   <meta property="og:title" content="Anahtarlıklar | Moraca 3D">
   <meta property="og:image" content="https://dijitabela.com/3d/media/ahtapot-mavi-temiz.webp">
   <link rel="canonical" href="https://dijitabela.com/3d/anahtarliklar.html">
-  <link rel="stylesheet" href="store.css?v=atolye-dergisi-1">
-  <script type="module" src="store.js?v=atolye-dergisi-1"></script>
+  <link rel="stylesheet" href="store.css?v=uc-boyut-1">
+  <script type="module" src="store.js?v=uc-boyut-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -63,5 +63,19 @@
       <a href="mailto:info@dijitabela.com">İletişim</a>
     </div>
   </footer>
+  <dialog class="model-dialog" id="model-dialog" aria-labelledby="model-title">
+    <div class="model-heading">
+      <h2 id="model-title">3D görünüm</h2>
+      <form method="dialog"><button type="submit" class="button-outline" autofocus>Kapat</button></form>
+    </div>
+    <div class="model-stage" id="model-stage"></div>
+    <div class="model-footer">
+      <p id="model-status" role="status"></p>
+      <div class="model-actions">
+        <button type="button" class="button-outline" id="model-zoom" aria-pressed="false" hidden>Yakınlaştır</button>
+        <button type="button" class="button-outline" id="model-spin" hidden>Döndür</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

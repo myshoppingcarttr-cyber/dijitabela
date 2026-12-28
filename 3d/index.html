@@ -12,8 +12,8 @@
   <meta property="og:description" content="Hareketli anahtarlıklar, mıknatıslı fotoğraf çerçeveleri ve 3D baskı dekor.">
   <meta property="og:image" content="https://dijitabela.com/3d/media/asili-figur-studyo.webp">
   <link rel="canonical" href="https://dijitabela.com/3d/">
-  <link rel="stylesheet" href="store.css?v=atolye-dergisi-1">
-  <script type="module" src="store.js?v=atolye-dergisi-1"></script>
+  <link rel="stylesheet" href="store.css?v=uc-boyut-1">
+  <script type="module" src="store.js?v=uc-boyut-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -44,7 +44,7 @@
         <img src="media/asili-figur-studyo.webp" alt="Siyah stand üzerinde iplerle asılı beyaz dekoratif figür" width="1024" height="1280" fetchpriority="high">
         <div class="hero-product-actions">
           <a href="#asili-figur">İplerle asılı figür</a>
-          <button type="button" class="button-light" data-open-model hidden>3D’de incele <span aria-hidden="true">↗</span></button>
+          <button type="button" class="button-light" data-open-model="asili-figur" aria-label="İplerle asılı figür, 3D’de incele" hidden>3D’de incele <span aria-hidden="true">↗</span></button>
         </div>
       </div>
     </section>
@@ -99,15 +99,16 @@
   </footer>
   <dialog class="model-dialog" id="model-dialog" aria-labelledby="model-title">
     <div class="model-heading">
-      <div><h2 id="model-title">Mıknatıslı Instax çerçeve</h2><p>Çevirmek için sürükle. Klavyede yön tuşlarını kullan.</p></div>
+      <h2 id="model-title">3D görünüm</h2>
       <form method="dialog"><button type="submit" class="button-outline" autofocus>Kapat</button></form>
     </div>
-    <div class="model-stage" id="model-stage">
-      <img src="media/cerceve.webp" alt="Mıknatıslı çerçevenin ürün fotoğrafı" loading="lazy">
-    </div>
+    <div class="model-stage" id="model-stage"></div>
     <div class="model-footer">
-      <p id="model-status" role="status">3D model yükleniyor.</p>
-      <button type="button" class="button-outline" id="model-spin" hidden>Döndür</button>
+      <p id="model-status" role="status"></p>
+      <div class="model-actions">
+        <button type="button" class="button-outline" id="model-zoom" aria-pressed="false" hidden>Yakınlaştır</button>
+        <button type="button" class="button-outline" id="model-spin" hidden>Döndür</button>
+      </div>
     </div>
   </dialog>
 </body>

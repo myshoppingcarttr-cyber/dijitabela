@@ -214,3 +214,20 @@ h1, h2, .brand { font-family:Georgia,"Times New Roman",serif; font-weight:500; l
   .hero-product,.collection-photo { grid-column:1; grid-row:2; }
   .hero-product > img { height:clamp(260px,78vw,460px); }
 }
+
+/* 3D inceleme */
+.model-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.5rem; }
+.model-heading form { flex:none; }
+.spin-view { container-type:size; position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; }
+.spin-view:active { cursor:grabbing; }
+.spin-view:focus-visible { outline-offset:-3px; }
+.spin-picture { width:min(100cqw,100cqh); aspect-ratio:1; background-size:600% 400%; background-repeat:no-repeat; transition:scale .2s ease-out; }
+.spin-view.is-zoomed .spin-picture { scale:1.85; }
+.product-gallery { flex-wrap:wrap; }
+#dukkan-stand > img, #marka-stand > img, #instagram-stand > img { aspect-ratio:1; object-fit:cover; }
+.card > img[src*="/kullanim/"] { object-fit:cover; }
+.case-cards .card > img[src*="/kullanim/"] { aspect-ratio:1; }
+@media (min-width:981px) { .wholesale .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.wholesale .button-light { background:var(--paper); }
+.wholesale .button-light:hover { background:var(--accent); }
+.spin-picture { -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent) intersect,linear-gradient(#000 97%,transparent); mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent) intersect,linear-gradient(#000 97%,transparent); }

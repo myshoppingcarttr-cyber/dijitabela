@@ -1,4 +1,4 @@
-import {products,quote} from "./catalog.mjs?v=atolye-dergisi-1";
+import {products,quote} from "./catalog.mjs?v=uc-boyut-1";
 
 const storageKey = "moraca-shop-basket-v1";
 const money = new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
@@ -127,6 +127,34 @@ function addProductRequest(body, product) {
   body.append(details);
 }
 
+function addGallery(body, product) {
+  if (!product.photos) return;
+  const gallery = element("div",null,"product-gallery");
+  for (const photo of product.photos) {
+    const link = element("a");
+    const thumbnail = element("img");
+    link.href = photo.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.title = photo.label;
+    thumbnail.src = photo.url;
+    thumbnail.alt = photo.label;
+    thumbnail.loading = "lazy";
+    link.append(thumbnail);
+    gallery.append(link);
+  }
+  body.append(gallery);
+}
+function addModelButton(body, product) {
+  if (!product.model) return;
+  const button = element("button","3D’de incele","button-light");
+  button.type = "button";
+  button.dataset.openModel = product.id;
+  button.setAttribute("aria-label",product.name + ", 3D’de incele");
+  button.hidden = true;
+  body.append(button);
+}
+
 function renderProducts() {
   const categoryGrid = byId("keychain-products");
   const destinations = {keys:"anahtarliklar",business:"business-products",cases:"case-products"};
@@ -144,22 +172,8 @@ function renderProducts() {
     const body = element("div",null,"card-body");
     if (!product.variants.length) {
       body.append(element("h3",product.name),element("p",product.description));
-      if (product.photos) {
-        const gallery = element("div",null,"product-gallery");
-        for (const photo of product.photos) {
-          const link = element("a");
-          const thumbnail = element("img");
-          link.href = photo.url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          thumbnail.src = photo.url;
-          thumbnail.alt = photo.label;
-          thumbnail.loading = "lazy";
-          link.append(thumbnail);
-          gallery.append(link);
-        }
-        body.append(gallery);
-      }
+      addGallery(body,product);
+      addModelButton(body,product);
       if (product.caption) body.append(element("p",product.caption,"product-note"));
       if (product.standardPricing) body.append(element("strong",display(4800) + " / adet"));
       if (product.volume) {
@@ -219,13 +233,8 @@ function renderProducts() {
       }
     });
     body.append(element("h3",product.name),element("p",product.description));
-    if (product.id === "cerceve") {
-      const modelButton = element("button","Çerçeveyi 3D’de incele","button-light");
-      modelButton.type = "button";
-      modelButton.dataset.openModel = "";
-      modelButton.hidden = true;
-      body.append(modelButton);
-    }
+    addGallery(body,product);
+    addModelButton(body,product);
     body.append(...fields,price,qtyLabel,button);
     if (categoryGrid) body.append(announcement);
     article.append(img,body);
@@ -312,72 +321,142 @@ if (collectionSearch) {
 }
 
 const dialog = byId("model-dialog");
-const spin = byId("model-spin");
-const modelStatus = byId("model-status");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const modelStage = byId("model-stage");
-let viewer;
+const modelStatus = byId("model-status");
+const spinButton = byId("model-spin");
+const zoomButton = byId("model-zoom");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let current;
 let opener;
-let loadingModel;
 
-function setSpin(enabled) {
-  viewer?.toggleAttribute("auto-rotate", enabled);
-  spin.textContent = enabled ? "Durdur" : "Döndür";
+function stageImage(product) {
+  const image = element("img");
+  image.src = product.image;
+  image.alt = product.name;
+  return image;
+}
+function showSpinState(enabled) {
+  spinButton.textContent = enabled ? "Durdur" : "Döndür";
 }
 
-async function buildViewer() {
-  try {
-    await import("./vendor/model-viewer-4.4.0.min.js");
-    await customElements.whenDefined("model-viewer");
-    viewer = document.createElement("model-viewer");
-    for (const [name, value] of Object.entries({
-      alt: "Turuncu mıknatıslı Instax çerçevenin üç boyutlu modeli",
-      "camera-controls": "",
-      "camera-orbit": "28deg 53deg auto",
-      exposure: "1.12",
-      "shadow-intensity": "1.1",
-      "interaction-prompt": "none",
-      "auto-rotate-delay": "0",
-      "rotation-per-second": "27deg",
-      "touch-action": "pan-y",
-    })) viewer.setAttribute(name,value);
-    viewer.addEventListener("load",() => {
-      viewer.dataset.ready = "";
-      modelStage.firstElementChild.hidden = true;
-      modelStatus.textContent = "3D model hazır.";
-      spin.hidden = reduceMotion.matches;
-      if (dialog.open && !reduceMotion.matches) setSpin(true);
-    }, {once:true});
-    viewer.addEventListener("error",() => {
-      viewer.remove();
-      viewer = undefined;
-      modelStage.firstElementChild.hidden = false;
-      modelStatus.textContent = "Bu cihazda 3D görünüm açılamadı.";
-      spin.hidden = true;
-    }, {once:true});
-    modelStage.append(viewer);
-    viewer.src = "./media/cerceve-3d.glb";
-  } catch {
-    modelStatus.textContent = "3D görünüm açılamadı.";
+// 24 açıdan çizilmiş görünüm: tek resimde 6 × 4 kare
+function openSpin(product) {
+  const frames = 24, columns = 6, rows = 4;
+  const view = element("div",null,"spin-view");
+  const picture = element("div",null,"spin-picture");
+  let position = 0, timer, drag, alive = true;
+  view.tabIndex = 0;
+  view.setAttribute("role","slider");
+  view.setAttribute("aria-label",product.name + ", dönüş açısı");
+  view.setAttribute("aria-valuemin","0");
+  view.setAttribute("aria-valuemax","345");
+  view.append(picture);
+  function show(value) {
+    position = (value % frames + frames) % frames;
+    const frame = Math.floor(position) % frames;
+    picture.style.backgroundPosition = (frame % columns) * 100 / (columns - 1) + "% " + Math.floor(frame / columns) * 100 / (rows - 1) + "%";
+    view.setAttribute("aria-valuenow",String(frame * 15));
+    view.setAttribute("aria-valuetext",frame * 15 + " derece");
   }
+  function rotate(enabled) {
+    clearInterval(timer);
+    timer = enabled ? setInterval(() => show(position + 1),190) : undefined;
+    showSpinState(enabled);
+  }
+  view.addEventListener("pointerdown",event => {
+    drag = {x:event.clientX,from:position};
+    view.setPointerCapture(event.pointerId);
+    rotate(false);
+  });
+  view.addEventListener("pointermove",event => {
+    if (drag) show(drag.from - (event.clientX - drag.x) / view.clientWidth * frames);
+  });
+  for (const name of ["pointerup","pointercancel"]) view.addEventListener(name,() => { drag = undefined; });
+  view.addEventListener("keydown",event => {
+    const step = {ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    rotate(false);
+    show(position + step);
+  });
+  const sheet = new Image();
+  sheet.onload = () => {
+    if (!alive) return;
+    picture.style.backgroundImage = 'url("' + sheet.src + '")';
+    show(0);
+    modelStage.replaceChildren(view);
+    modelStatus.textContent = "Sağa sola sürükleyerek çevir.";
+    spinButton.hidden = zoomButton.hidden = false;
+    if (!reduceMotion.matches) rotate(true);
+  };
+  sheet.onerror = () => { if (alive) modelStatus.textContent = "3D görünüm açılamadı."; };
+  sheet.src = product.model.spin;
+  return {
+    toggle:() => rotate(!timer),
+    zoom:enabled => view.classList.toggle("is-zoomed",enabled),
+    close() { alive = false; clearInterval(timer); }
+  };
+}
+
+function openGlb(product) {
+  let viewer, alive = true;
+  const rotate = enabled => { viewer?.toggleAttribute("auto-rotate",enabled); showSpinState(enabled); };
+  const fail = () => { if (alive) { viewer?.remove(); modelStatus.textContent = "Bu cihazda 3D görünüm açılamadı."; } };
+  (async () => {
+    try {
+      await import("./vendor/model-viewer-4.4.0.min.js");
+      await customElements.whenDefined("model-viewer");
+      if (!alive) return;
+      viewer = document.createElement("model-viewer");
+      for (const [name,value] of Object.entries({
+        alt:product.name + ", üç boyutlu model", "camera-controls":"", "camera-orbit":product.model.orbit || "20deg 76deg auto", exposure:"1.12",
+        "shadow-intensity":"1.1", "interaction-prompt":"none", "auto-rotate-delay":"0", "rotation-per-second":"27deg", "touch-action":"pan-y"
+      })) viewer.setAttribute(name,value);
+      viewer.addEventListener("load",() => {
+        if (!alive) return;
+        viewer.dataset.ready = "";
+        modelStage.firstElementChild.hidden = true;
+        modelStatus.textContent = "Her yöne çevir, iki parmakla ya da fare tekeriyle yaklaş.";
+        spinButton.hidden = false;
+        rotate(!reduceMotion.matches);
+      },{once:true});
+      viewer.addEventListener("error",fail,{once:true});
+      modelStage.append(viewer);
+      viewer.src = "./" + product.model.glb;
+    } catch { fail(); }
+  })();
+  return {toggle:() => rotate(!viewer?.hasAttribute("auto-rotate")), zoom() {}, close() { alive = false; }};
+}
+
+function openModel(product) {
+  byId("model-title").textContent = product.name;
+  modelStage.replaceChildren(stageImage(product));
+  modelStatus.textContent = "3D görünüm yükleniyor.";
+  spinButton.hidden = zoomButton.hidden = true;
+  zoomButton.setAttribute("aria-pressed","false");
+  zoomButton.textContent = "Yakınlaştır";
+  dialog.showModal();
+  current = product.model.spin ? openSpin(product) : openGlb(product);
 }
 
 if (typeof dialog?.showModal === "function") {
   for (const button of document.querySelectorAll("[data-open-model]")) {
+    const product = products.find(item => item.id === button.dataset.openModel);
+    if (!product?.model) continue;
     button.hidden = false;
-    button.addEventListener("click",() => {
-      opener = button;
-      dialog.showModal();
-      if (!loadingModel) loadingModel = buildViewer();
-    });
+    button.addEventListener("click",() => { opener = button; openModel(product); });
   }
-  spin.addEventListener("click",() => setSpin(!viewer?.hasAttribute("auto-rotate")));
-  dialog.addEventListener("close",() => {
-    setSpin(false);
-    opener?.focus();
+  spinButton.addEventListener("click",() => current?.toggle());
+  zoomButton.addEventListener("click",() => {
+    const enabled = zoomButton.getAttribute("aria-pressed") !== "true";
+    zoomButton.setAttribute("aria-pressed",String(enabled));
+    zoomButton.textContent = enabled ? "Uzaklaştır" : "Yakınlaştır";
+    current?.zoom(enabled);
   });
-  reduceMotion.addEventListener("change",event => {
-    if (event.matches) setSpin(false);
-    spin.hidden = event.matches || !viewer?.hasAttribute("data-ready");
+  dialog.addEventListener("close",() => {
+    current?.close();
+    current = undefined;
+    modelStage.replaceChildren();
+    opener?.focus();
   });
 }
