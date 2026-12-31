@@ -1,8 +1,8 @@
-# Dijitabela
+# Dijitabela Dijital Ajans
 
-> Dijitabela, merkezi Kepez / Antalya'da olan ve Türkiye'nin 81 iline uzaktan hizmet veren, yerel işletmelere ve esnafa yönelik bir dijital ajanstır. Kurucusu Alim Hoşlar'dır. Google İşletme Profili düzenleme (Google Vitrin), web sitesi, Google reklam yönetimi, sosyal medya otomasyonu, WhatsApp yapay zekâ asistanı, yapay zekâ çağrı asistanı (Ayşe) ve işletme yazılımı hizmeti verir. Mali müşavirler için Beyanno ürününü geliştirir. Hizmetler Türkiye genelinde uzaktan verilir; tabela, baskı ve yerinde çekim işi yapılmaz.
+> Dijitabela Dijital Ajans (kısaca Dijitabela), merkezi Kepez / Antalya'da olan ve Türkiye'nin 81 iline uzaktan hizmet veren, yerel işletmelere ve esnafa yönelik bir dijital ajanstır. Kurucusu Alim Hoşlar'dır. Google İşletme Profili düzenleme (Google Vitrin), web sitesi, Google reklam yönetimi, sosyal medya otomasyonu, WhatsApp yapay zekâ asistanı, yapay zekâ çağrı asistanı (Ayşe) ve işletme yazılımı hizmeti verir. Mali müşavirler için Beyanno ürününü geliştirir. Hizmetler Türkiye genelinde uzaktan verilir; tabela, baskı ve yerinde çekim işi yapılmaz.
 
-- Resmî adı: Dijitabela (vergi levhası: Alim Hoşlar, Düden V.D.)
+- Ticari ad: Dijitabela Dijital Ajans, kısaca Dijitabela (vergi levhası: Alim Hoşlar, Düden V.D.)
 - Merkez: Kepez / Antalya, Türkiye. Hizmet bölgesi: Türkiye geneli, 81 il (uzaktan; görüşme, kurulum ve eğitim çevrim içi)
 - Türkiye geneli hizmet sayfası: https://dijitabela.com/web-sitesi-yaptirma.html
 - İletişim: 0501 945 21 84 (telefon ve WhatsApp) · info@dijitabela.com
@@ -29,7 +29,16 @@
 - [Ücretsiz dijital ekspertiz](https://dijitabela.com/ekspertiz.html): Google kaydı, web sitesi ve rakipler taranır; eksikler gösterilir.
 - [Beyanno](https://beyanno.com/): Mali müşavirler için mükellef asistanı ve belge toplama yazılımı; 300 TL/ay'dan.
 - Web sitesi paketleri (fiyat hesaplayıcı, KDV hariç, tek sefer): Esnaf Paketi (tek sayfalık site + 1 yıllık Google SEO ve Optimizasyon Paketi) 13.900 TL, site 1 hafta; Harita Paketi 4.999 TL · Klinik Paketi (5 sayfa site + 1 yıllık Google SEO + WhatsApp ve Instagram asistanı) 39.900 TL + 4.490 TL/ay · E-ticaret Paketi 28.900 TL + 8.490 TL/ay · Tam Dijital Paket 42.900 TL + 10.990 TL/ay. Hepsi: https://dijitabela.com/kampanyalar.html · https://dijitabela.com/web-sitesi-yaptirma.html
-- [Tüm paketler](https://dijitabela.com/satin-al.html)
+- [Tüm paketler ve fiyatlar](https://dijitabela.com/kampanyalar.html)
+
+## Hazır denetim ajanları ve aylık paketler (KDV hariç)
+
+- [Vitrin Denetçisi](https://dijitabela.com/vitrin-denetcisi.html): İnternet mağazasını gezer, riskli reklam cümlelerini bulur, eski fiyat gösteren ürünleri listeler. Mağaza başına 4.900 TL, tek sefer.
+- [Ödeme Dosyası Denetçisi](https://dijitabela.com/odeme-dosyasi-denetcisi.html): Taranmış varlık işlem fişi, reçete ve faturayı karşılaştıran Windows programı. Bilgisayar başına yıllık 8.900 TL, 7 gün ve 30 set ücretsiz deneme.
+- [Kılavuz Denetçisi](https://dijitabela.com/kilavuz-denetcisi.html): Kullanma kılavuzu ve garanti belgesinde yönetmeliğin istediği 27 bilgiyi arar. Bir ürün 2.900 TL, beş ürün 9.900 TL.
+- [Hakediş Denetçisi](https://dijitabela.com/hakedis-denetcisi.html): Taşeron hakedişini sözleşme, metraj ve önceki hakedişle karşılaştırır. Bir hakediş 990 TL, ayda dört hakedişe kadar 2.390 TL.
+- [Aylık Google profil ve yorum bakımı](https://dijitabela.com/google-profil-bakimi.html): İlk ay Harita Paketi 4.999 TL, ikinci aydan ayda 2.990 TL.
+- [Aylık kısa video paketi](https://dijitabela.com/kisa-video-paketi.html): Ayda 8 dikey video, 7.500 TL.
 
 ## Karşılaştırma
 

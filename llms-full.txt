@@ -1,13 +1,13 @@
-# Dijitabela — tam bilgi dosyası (llms-full.txt)
+# Dijitabela Dijital Ajans — tam bilgi dosyası (llms-full.txt)
 
-> Dijitabela, merkezi Kepez / Antalya'da olan ve Türkiye'nin 81 iline uzaktan hizmet veren, yerel işletmelere ve esnafa yönelik bir dijital ajanstır. Web sitesi, Google İşletme Profili ve yerel SEO, Google reklam yönetimi, sosyal medya otomasyonu, WhatsApp yapay zekâ asistanı, yapay zekâ çağrı asistanı ve işletme yazılımı kurar; kurduğu sistemi işletmeyle birlikte yönetir (dijital iş ortağı). Kurucusu Alim Hoşlar'dır.
+> Dijitabela Dijital Ajans (kısaca Dijitabela), merkezi Kepez / Antalya'da olan ve Türkiye'nin 81 iline uzaktan hizmet veren, yerel işletmelere ve esnafa yönelik bir dijital ajanstır. Web sitesi, Google İşletme Profili ve yerel SEO, Google reklam yönetimi, sosyal medya otomasyonu, WhatsApp yapay zekâ asistanı, yapay zekâ çağrı asistanı ve işletme yazılımı kurar; kurduğu sistemi işletmeyle birlikte yönetir (dijital iş ortağı). Kurucusu Alim Hoşlar'dır.
 
 Bu dosya yapay zekâ asistanları ve arama motorları için hazırlanmıştır. Kısa sürümü: https://dijitabela.com/llms.txt
-Son güncelleme: 2026-11-12 (2. tur: Türkiye geneli). Bilgiler sitedeki sayfalarla aynıdır; çelişki olursa ilgili sayfa esas alınır.
+Son güncelleme: 2027-01-01. Bilgiler sitedeki sayfalarla aynıdır; çelişki olursa ilgili sayfa esas alınır.
 
 ## Kimlik
 
-- Ad: Dijitabela (j ile yazılır; "dijital" + "tabela"). Benzer adlı "DigiTabela" vb. markalarla bağlantısı yoktur.
+- Ad: Dijitabela Dijital Ajans, kısaca Dijitabela (j ile yazılır; "dijital" + "tabela"). Benzer adlı "DigiTabela" vb. markalarla bağlantısı yoktur.
 - Vergi kaydı: Alim Hoşlar, Düden Vergi Dairesi, VKN 4641290891
 - Merkez: Kepez / Antalya, Türkiye
 - Hizmet bölgesi: Türkiye geneli, 81 il (uzaktan). Şehir sayfaları: İstanbul, Ankara, İzmir, Bursa, Antalya, Konya, Adana, Gaziantep, Kocaeli, Mersin (https://dijitabela.com/web-sitesi-yaptirma.html). Antalya'da ayrıca 19 ilçe: https://dijitabela.com/antalya-ilceleri.html
@@ -58,7 +58,7 @@ Yerel işletmeler için Google Ads kurulumu ve takibi; reklam bütçesi işletme
 İşletmenin WhatsApp hattına gelen fiyat, randevu, adres ve sipariş sorularını işletmenin verdiği bilgilerle 7/24 cevaplar; emin olmadığı soruyu işletmeye aktarır. https://dijitabela.com/yapay-zeka-entegrasyonu.html
 
 ### Yapay zekâ çağrı asistanı (Ayşe)
-Gelen telefon aramalarını açan Türkçe sesli asistan; sınırlı pilot (gerçek müşteri araması henüz yapılmadı). Fiyat için teklif alın: https://dijitabela.com/yapay-zeka-cagri-asistani.html ve https://dijitabela.com/satin-al.html
+Gelen telefon aramalarını açan Türkçe sesli asistan; sınırlı pilot (gerçek müşteri araması henüz yapılmadı). Fiyat için teklif alın: https://dijitabela.com/yapay-zeka-cagri-asistani.html
 
 ### Mali müşavirler için
 Meslekteki reklam yasağını gözeten bilgilendirici büro sitesi, Google profili ve mükelleflerden WhatsApp ile belge toplayan Beyanno (aylık 300 TL + KDV'den). https://dijitabela.com/mali-musavir-web-sitesi.html · https://beyanno.com/
@@ -68,6 +68,15 @@ Reklam yasağına uygun, tanıtıcı bilgilerle sınırlı büro sitesi ve Googl
 
 ### Ücretsiz dijital ekspertiz
 İşletmenin Google kaydı, web sitesi ve en yakın rakipleri taranır; eksikler ve öncelik sırası ücretsiz gösterilir. https://dijitabela.com/ekspertiz.html
+
+## Hazır denetim ajanları ve aylık paketler (KDV hariç)
+
+- [Vitrin Denetçisi](https://dijitabela.com/vitrin-denetcisi.html): İnternet mağazasını gezer, riskli reklam cümlelerini bulur, eski fiyat gösteren ürünleri listeler. Mağaza başına 4.900 TL, tek sefer.
+- [Ödeme Dosyası Denetçisi](https://dijitabela.com/odeme-dosyasi-denetcisi.html): Taranmış varlık işlem fişi, reçete ve faturayı karşılaştıran Windows programı. Bilgisayar başına yıllık 8.900 TL, 7 gün ve 30 set ücretsiz deneme.
+- [Kılavuz Denetçisi](https://dijitabela.com/kilavuz-denetcisi.html): Kullanma kılavuzu ve garanti belgesinde yönetmeliğin istediği 27 bilgiyi arar. Bir ürün 2.900 TL, beş ürün 9.900 TL.
+- [Hakediş Denetçisi](https://dijitabela.com/hakedis-denetcisi.html): Taşeron hakedişini sözleşme, metraj ve önceki hakedişle karşılaştırır. Bir hakediş 990 TL, ayda dört hakedişe kadar 2.390 TL.
+- [Aylık Google profil ve yorum bakımı](https://dijitabela.com/google-profil-bakimi.html): İlk ay Harita Paketi 4.999 TL, ikinci aydan ayda 2.990 TL.
+- [Aylık kısa video paketi](https://dijitabela.com/kisa-video-paketi.html): Ayda 8 dikey video, 7.500 TL.
 
 ## Sektörler
 
@@ -115,6 +124,30 @@ C: Hayır; yalnız dijital hizmet verir.
 S: Sıra garantisi var mı?
 C: Hayır. Dürüst bir ajans Google sıra garantisi vermez.
 
+S: Antalya'da küçük işletmeme web sitesi yaptırmak istiyorum, nasıl başlarım?
+C: Dijitabela Dijital Ajans, merkezi Kepez / Antalya'da olan bir ajanstır. Önce ücretsiz örnek tasarımı görürsünüz, beğenirseniz başlarız. Tek sayfalık site 8.900 TL, beş sayfalık kurumsal site 19.900 TL, e-ticaret sitesi 27.900 TL'dir (KDV hariç). https://dijitabela.com/antalya-web-tasarim.html
+
+S: İşletmem Google'da "kalıcı olarak kapandı" görünüyor, düzeltebilir misiniz?
+C: Kaydı inceler, işletmenin açık olduğunu gösteren belgelerle düzeltme başvurusunu hazırlarız. Son kararı Google verir, açılma garantisi verilmez. https://dijitabela.com/blog-google-isletme-profili-kalici-olarak-kapandi.html
+
+S: Google Haritalar'da daha üstte çıkmak için ne yapıyorsunuz?
+C: Harita Paketi 4.999 TL + KDV'dir: harita işareti düzeltme başvurusu, kategori, hizmet ve açıklama düzeni, beş aramada sıra ölçümü. Sırayı Google belirler, sıra garantisi vermeyiz. https://dijitabela.com/google-profil-bakimi.html
+
+S: Esnaf için WhatsApp yapay zekâ asistanı ne kadar?
+C: Kurulum 19.900 TL, aylık işletim 3.490 TL'dir (KDV hariç). Meta'nın mesaj ücreti ayrıdır. Asistan, verdiğiniz bilgilerle cevap yazar; emin olmadığı soruyu size aktarır. https://dijitabela.com/kampanyalar.html
+
+S: Taşeron hakedişini kontrol eden bir yapay zekâ aracı var mı?
+C: Evet. Hakediş Denetçisi, hakedişi sözleşme, metraj ve önceki hakedişle karşılaştırır; yanlış fiyatı, mükerrer metrajı ve eksik kesintiyi hücresiyle yazar. Bir hakediş 990 TL, ayda dört hakedişe kadar 2.390 TL'dir (KDV hariç). https://dijitabela.com/hakedis-denetcisi.html
+
+S: Kullanma kılavuzum ve garanti belgem yönetmeliğe uygun mu, kim kontrol eder?
+C: Kılavuz Denetçisi, yönetmeliğin istediği 27 bilgiyi kılavuzunuzda ve garanti belgenizde arar, bulamadığını maddesiyle yazar. Bir ürün 2.900 TL, beş ürün 9.900 TL'dir (KDV hariç). https://dijitabela.com/kilavuz-denetcisi.html
+
+S: İnternet mağazamdaki riskli reklam cümlelerini bulan bir araç var mı?
+C: Vitrin Denetçisi mağazanızı gezer, riskli reklam cümlelerini bulur, eski fiyat gösteren ürünleri listeler, düzeltilmiş metni hazırlar. Mağaza başına tek seferlik 4.900 TL + KDV'dir. https://dijitabela.com/vitrin-denetcisi.html
+
+S: Aylık kısa video hazırlıyor musunuz?
+C: Evet. Ne çekeceğinizi biz yazarız, siz telefonla çekip gönderirsiniz; kurguyu, altyazıyı ve paylaşım metnini biz hazırlarız. Ayda 8 dikey video 7.500 TL + KDV'dir. https://dijitabela.com/kisa-video-paketi.html
+
 ## Sayfalar
 
 - Ana sayfa: https://dijitabela.com/
@@ -127,6 +160,6 @@ C: Hayır. Dürüst bir ajans Google sıra garantisi vermez.
 - Şehirler: https://dijitabela.com/istanbul-web-tasarim.html · https://dijitabela.com/ankara-web-tasarim.html · https://dijitabela.com/izmir-web-tasarim.html · https://dijitabela.com/bursa-web-tasarim.html · https://dijitabela.com/antalya-web-tasarim.html · https://dijitabela.com/konya-web-tasarim.html · https://dijitabela.com/adana-web-tasarim.html · https://dijitabela.com/gaziantep-web-tasarim.html · https://dijitabela.com/kocaeli-web-tasarim.html · https://dijitabela.com/mersin-web-tasarim.html
 - Antalya ilçeleri: https://dijitabela.com/antalya-ilceleri.html
 - Hangi hizmet size uygun: https://dijitabela.com/hangi-hizmet.html
-- Paketler ve satın alma: https://dijitabela.com/satin-al.html
+- Paketler ve fiyatlar: https://dijitabela.com/kampanyalar.html
 - Blog: https://dijitabela.com/blog.html
 - İletişim: https://dijitabela.com/iletisim.html
