@@ -36,7 +36,7 @@
 
   var PAKETLER = [
     { id: "reklam-profil", ad: "Profil + reklam başlangıç", kisa: "Profil kurulumu ve tek platformda reklam yönetimi. İlk ay toplam 9.490 TL.", kalemler: ["profil", "reklam"], fiyat: 2000, ay: 7490, sure: "1 ay", destek: "1 ay" },
-    { id: "harita", ad: "Harita Paketi", kisa: "Harita konumu düzeltme ve bölgesel optimizasyon.", kalemler: ["konum", "bolge"], fiyat: 5990, ay: 0, sure: "Google onayına bağlı", destek: "1 ay" },
+    { id: "harita", ad: "Harita Paketi", kisa: "Harita konumu düzeltme ve bölgesel optimizasyon.", kalemler: ["konum", "bolge"], fiyat: 4999, ay: 0, sure: "Google onayına bağlı", destek: "1 ay" },
     { id: "vitrin", ad: "Esnaf Paketi", kisa: "Tek sayfalık site ve 1 yıllık Google SEO ve Optimizasyon Paketi.", kalemler: ["tekSayfa", "yillik"], fiyat: 13900, ay: 0, sure: "site 1 hafta", destek: "12 ay Google çalışması", onerilen: true },
     { id: "klinik", ad: "Klinik Paketi", kisa: "Beş sayfalık site, 1 yıllık Google SEO, WhatsApp ve Instagram asistanı. Ücretli reklam içermez.", kalemler: ["site", "yillik", "wa", "ig"], fiyat: 39900, ay: 4490, sure: "2–3 hafta", destek: "12 ay Google çalışması" },
     { id: "eticaret", ad: "E-ticaret Paketi", kisa: "E-ticaret sitesi, Instagram asistanı ve tek platformda reklam yönetimi.", kalemler: ["eticaret", "ig", "reklam"], fiyat: 28900, ay: 8490, sure: "2–3 hafta", destek: "aylık yönetim" },
