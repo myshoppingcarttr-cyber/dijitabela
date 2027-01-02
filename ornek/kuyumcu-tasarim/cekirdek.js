@@ -189,5 +189,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){cekKapat();modalKap
 window.KY={satisKapali,FIRMA,POS,KART,kilitHtml,satirAd,S,D,K,O,$,$$,esc,tl,say,fiyat,urun,urunler,gorsel,ayarAd,dokum,ekle,bildir,modal,modalKapat,kaydet,ciz,git,yenile,hasKur,kurObj,kurDurum,saat,siparisler,toplam,DURUM,KARGO,YASAL,waAc,kurCek,MIL,VARS,AN};
 window.addEventListener('hashchange',ciz);
 document.addEventListener('DOMContentLoaded',()=>{ciz();kurCek(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&K.okuma&&Date.now()-K.okuma>6e4)kurCek()});setTimeout(cerez,2500);setInterval(kurCek,6e4);setInterval(geri,1000);
- const r=document.createElement('div');r.className='ky-ornek';r.innerHTML='<b>Örnek site</b> Gerçek satış ve ödeme yok.';document.body.append(r)});
+ const r=document.createElement('div');r.className='ky-ornek';r.innerHTML='<b>Örnek site</b> Gerçek satış ve ödeme yok.';document.body.prepend(r)});
 })();
