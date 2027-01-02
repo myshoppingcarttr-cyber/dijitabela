@@ -95,3 +95,7 @@ body[data-r=panel].kapali::before{display:none}
 #ky-cerez{bottom:76px}#ky-bildir{bottom:140px}body[data-r=panel]{padding:0}}
 /* ornek uyarisi sayfanin ustunde serit: hicbir yazinin ve alanin ustune binmez */
 body .ky-ornek{position:static;border-radius:0;text-align:center;padding:7px 12px;font:500 13px/1.3 var(--govde)}
+.kt .g a,.ufo .ana,.uc3 a{position:relative}.ufo .ana{display:block}.oyna{position:absolute;pointer-events:none;border-radius:var(--kose)}
+.glyok .kt .g img{transition:transform .6s}.glyok .kt .g:hover img{transform:scale(1.07)}
+.uku{display:flex;gap:10px;margin-top:10px}.uku button{width:72px;border:1px solid var(--cizgi);border-radius:var(--kose);padding:3px;background:#fff;cursor:pointer}.uku [aria-pressed=true]{border-color:var(--vurgu);box-shadow:inset 0 0 0 1px var(--vurgu)}.uku img{aspect-ratio:4/5;border-radius:1px}.ufo .ana img{max-height:calc(100vh - 240px)}
+@media(max-width:900px){.uku{padding:0 18px}.ufo .ana img{max-height:none}}
