@@ -150,6 +150,15 @@ function altyazi(s,t){
 function bekle(){g.fillStyle='#000';g.fillRect(0,0,1080,1920);g.textAlign='center';g.fillStyle='#9aa3ad';g.font='600 56px Archivo, sans-serif';g.fillText('Videonuz burada oynayacak',540,960)}
 bekle();document.fonts.ready.then(bekle);
 let tts;
+// iPhone/Safari (createWritable yok): ses kütüphanesi depoya boş dosya bırakıp "JSON Parse error" veriyor.
+// Depo kapatılır, model bu oturumda bellekte tutulur.
+if(!window.FileSystemFileHandle?.prototype?.createWritable&&navigator.storage?.getDirectory){
+  navigator.storage.getDirectory=()=>Promise.reject(new Error('depo kapalı'));
+  const F=window.fetch.bind(window),bellek=new Map();
+  window.fetch=async(u,o)=>{if(!String(u).startsWith('https://huggingface.co'))return F(u,o);
+    if(!bellek.has(u))bellek.set(u,F(u,o).then(r=>{if(!r.ok)throw new Error('Ses modeli indirilemedi');return r.blob()}).catch(e=>{bellek.delete(u);throw e}));
+    return new Response(await bellek.get(u))};
+}
 $('#uret').onclick=async()=>{
   if(mesgul)return;mesgul=true;$('#uret').disabled=true;$('#bol').disabled=true;$('#indirme').textContent='';
   const ac=new AudioContext();
