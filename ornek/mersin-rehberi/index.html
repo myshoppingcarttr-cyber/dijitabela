@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mersin Rehberi | Örnek çalışma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--deniz:#06425c;--kopuk:#fbf6ea;--narenciye:#e8720c;--limon:#f6c526;--cam:#2e6b3f;--murekkep:#102a33;--cizgi:#e6dcc4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;background:var(--kopuk);color:var(--murekkep)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+.serit{background:var(--murekkep);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.serit a{color:#ffc285;font-weight:700}
+header{background:var(--deniz);color:#fff;position:relative;overflow:hidden}
+.ic{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:18px;align-items:center;padding-top:18px;flex-wrap:wrap}
+nav b{font:800 22px Fraunces,serif;margin-right:auto}
+nav b i{color:var(--narenciye);font-style:normal}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:99px;padding:4px 12px;cursor:pointer;font:700 13px Figtree}
+h1{font-size:clamp(34px,6.4vw,68px);font-weight:800;margin:44px 0 12px;max-width:15ch}
+.alt{max-width:54ch;color:#cfe3e8;font-size:18px}
+.ara{display:flex;gap:8px;background:#fff;border-radius:14px;padding:8px;margin:26px 0 8px;max-width:760px;flex-wrap:wrap}
+.ara input,.ara select{border:0;font:500 16px Figtree;padding:12px;background:transparent;color:var(--murekkep);min-width:0}
+.ara input{flex:2 1 220px}.ara select{flex:1 1 150px;border-left:1px solid var(--cizgi)}
+.ara button{background:var(--narenciye);border:0;border-radius:10px;color:#fff;font:700 16px Figtree;padding:12px 22px;cursor:pointer}
+.kiyi{display:block;width:100%;height:auto;margin-top:18px}
+.kiyi .n{cursor:pointer}.kiyi circle{fill:var(--kopuk);stroke:var(--narenciye);stroke-width:3;transition:r .18s}
+.kiyi .n:hover circle,.kiyi .n.sec circle{r:11;fill:var(--narenciye)}
+.kiyi text{fill:#fff;font:700 13px Figtree;text-anchor:middle}.kiyi text.say{fill:#9fc3cc;font-weight:500;font-size:11px}
+.sayilar{display:flex;gap:40px;flex-wrap:wrap;padding:22px 20px;border-bottom:1px solid var(--cizgi)}
+.sayilar b{font:800 30px Fraunces,serif;color:var(--deniz);display:block}
+section{padding:46px 0 10px}
+h2{font-size:clamp(26px,4vw,40px);margin-bottom:18px}
+.cipler{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cipler button{border:1px solid var(--cizgi);background:#fff;border-radius:99px;padding:8px 14px;font:500 14px Figtree;cursor:pointer;color:var(--murekkep)}
+.cipler button.sec{background:var(--deniz);border-color:var(--deniz);color:#fff}
+.iki{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+#liste{display:grid;gap:10px;min-width:0}
+.kart{background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:14px 16px;min-width:0;overflow-wrap:anywhere}
+.kart h3{font-size:18px;font-weight:800}
+.kart small{color:var(--cam);font-weight:700}
+.kart p{font-size:14px;color:#51636a}
+.kart .bag{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.kart .bag a,.kart .bag button{font:700 13px Figtree;text-decoration:none;border:1px solid var(--cizgi);border-radius:8px;padding:6px 11px;background:var(--kopuk);cursor:pointer;color:var(--murekkep)}
+#harita{position:sticky;top:12px;height:560px;border-radius:14px;border:1px solid var(--cizgi);z-index:0}
+.daha{border:0;background:var(--deniz);color:#fff;border-radius:10px;padding:13px;font:700 15px Figtree;cursor:pointer}
+.gez{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.gez article{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--cizgi)}
+.gez .foto{height:170px;background:linear-gradient(160deg,var(--cam),var(--deniz)) center/cover}
+.gez div.y{padding:14px 16px}.gez h3{font-size:19px}.gez small{color:var(--narenciye);font-weight:700}
+.gez p{font-size:14px;color:#51636a;margin-top:6px}
+.bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bilgi .kart b{font:800 26px Fraunces;color:var(--deniz)}
+footer{margin-top:60px;background:var(--murekkep);color:#cfdadd;padding:34px 0;font-size:14px}
+footer a{color:#ffc285}
+@media(max-width:820px){.iki{grid-template-columns:1fr}#harita{position:static;height:300px;order:-1}.kiyi{min-width:760px}.kaydir{overflow-x:auto}.ara select{border-left:0;flex:1 1 100%}nav{gap:10px 14px}nav b{flex:1 0 60%}nav a{font-size:14px}.ara button{flex:1}}
+
+header{min-height:640px;display:flex;flex-direction:column}
+.slayt{position:absolute;inset:0;z-index:0}.slayt div{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity 1.4s}.slayt div.gor{opacity:1}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#052a3bcc 0,#052a3b55 38%,#052a3b33 62%,#052a3be6 100%)}
+header .ic{position:relative;z-index:2;width:100%}header .alt{color:#fff}
+h1{font-weight:900;text-shadow:0 2px 24px #0008}h1 em{font-style:normal;color:var(--limon)}
+nav b i{color:var(--limon)}
+.yer{margin-top:auto;display:flex;justify-content:space-between;gap:12px;padding-top:40px;padding-bottom:16px;font-size:13px;flex-wrap:wrap}
+.yer b{background:var(--limon);color:var(--murekkep);padding:5px 12px;border-radius:99px;font-size:14px}.yer a{color:#ffffffcc;font-size:12px}
+.ara button{background:var(--narenciye)}
+.bant{height:10px;background:linear-gradient(90deg,var(--limon) 0 33%,var(--narenciye) 33% 66%,var(--cam) 66%)}
+.rota{display:grid;grid-auto-flow:column;grid-auto-columns:215px;gap:14px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory}
+.durak{position:relative;height:290px;border-radius:110px 110px 14px 14px;overflow:hidden;border:0;cursor:pointer;scroll-snap-align:start;background:var(--deniz) center/cover;color:#fff;text-align:left;font-family:Figtree}
+.durak::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#041f2be0)}
+.durak span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}.durak strong{display:block;font:900 24px Fraunces,serif}.durak i{font-style:normal;color:var(--limon);font-weight:700;font-size:13px}
+.durak small{position:absolute;left:14px;right:8px;bottom:4px;z-index:1;font:500 9px Figtree;color:#ffffffb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.durak span{bottom:18px!important}
+.durak.sec{outline:4px solid var(--narenciye);outline-offset:-4px}
+.tat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tat figure,.gez .foto{position:relative}.tat figure{height:300px;border-radius:16px;overflow:hidden;background:center/cover}
+.tat figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;background:linear-gradient(transparent,#041f2bee);font:900 22px Fraunces,serif}.tat figcaption small{display:block;font:500 13px Figtree}
+.kunye{position:absolute;right:6px;top:6px;z-index:2;font:500 10px Figtree;background:#0007;color:#fff;border-radius:6px;padding:2px 6px;text-decoration:none;max-width:80%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gez .foto{height:200px}
+.sayilar{border-bottom:0;gap:14px 26px}.sayilar b{color:var(--narenciye)}
+@media(max-width:820px){header{min-height:600px}.tat{grid-template-columns:1fr 1fr}.tat figure{height:200px}.rota{grid-auto-columns:165px}.durak{height:240px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="serit">Bu sayfa teklif için hazırlanmış örnek çalışmadır. Hazırlayan: Dijitabela · <a href="tel:+905019452184">0501 945 21 84</a></div>
+<header>
+ <div class="slayt"></div>
+ <div class="ic">
+  <nav><b>Mersin<i>Rehberi</i></b><a href="#rehber" data-t="isletmeler">İşletmeler</a><a href="#gez" data-t="gezilecek">Gezilecek yerler</a><a href="#etkinlik" data-t="etkinlik">Etkinlikler</a><a href="#onemli" data-t="onemli">Önemli noktalar</a><button id="dil">EN</button></nav>
+  <h1 data-t="baslik">Toroslar'dan Akdeniz'e, <em>Mersin</em> burada.</h1>
+  <p class="alt" data-t="alt">13 ilçedeki işletmeler, gezilecek yerler ve önemli noktalar tek rehberde.</p>
+  <div class="ara"><input id="q" type="search" placeholder="İşletme adı ya da ne arıyorsunuz?" aria-label="Arama"><select id="ilce" aria-label="İlçe"></select><select id="kat" aria-label="Kategori"></select><button id="git" data-t="ara">Ara</button></div>
+ </div>
+ <div class="ic yer"><b id="yerad"></b><a id="yerk" target="_blank" rel="noopener"></a></div>
+</header>
+<div class="bant"></div>
+<div class="ic sayilar" id="sayilar"></div>
+<main class="ic">
+ <section id="kiyi"><h2 data-t="rota">Kıyı boyunca 13 ilçe</h2><div class="rota" id="rota"></div></section>
+ <section id="tat"><h2 data-t="tat">Mersin'in tadı</h2><div class="tat" id="tatl"></div></section>
+ <section id="rehber"><h2 data-t="isletmeler">İşletmeler</h2>
+  <div class="cipler" id="cipler"></div>
+  <p id="sonuc" style="margin-bottom:12px;font-weight:700"></p>
+  <div class="iki"><div id="liste"></div><div id="harita"></div></div>
+ </section>
+ <section id="gez"><h2 data-t="gezilecek">Gezilecek yerler</h2><div class="gez" id="gezl"></div></section>
+ <section id="etkinlik"><h2 data-t="etkinlik">Etkinlikler</h2><div class="bilgi" id="etk"></div></section>
+ <section id="onemli"><h2 data-t="onemli">Önemli noktalar</h2><div class="bilgi" id="onm"></div></section>
+</main>
+<footer><div class="ic">
+ <p>İşletme verisi: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanlar</a> (ODbL), 2 Ocak 2027 tarihinde alındı. Yayın öncesi kayıtlar kontrol edilip tamamlanır. Fotoğraflar: Wikimedia Commons, her fotoğrafın eser sahibi ve lisansı üzerinde yazılıdır.</p>
+ <p style="margin-top:8px">Örnek çalışma: <strong>Dijitabela</strong> · <a href="https://wa.me/905019452184">WhatsApp 0501 945 21 84</a></p>
+</div></footer>
+<script src="veri.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const V=window.VERI, $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EN={isletmeler:"Businesses",gezilecek:"Places to see",etkinlik:"Events",onemli:"Essentials",baslik:"From the Taurus to the Mediterranean: this is Mersin.",rota:"13 districts along the coast",tat:"Tastes of Mersin",alt:"Businesses in 13 districts, sights and essentials in one guide.",ara:"Search"};
+const KEN={"Yeme & içme":"Food & drink","Alışveriş":"Shopping","Sağlık":"Health","Konaklama":"Stay","Hizmet & ofis":"Services","Oto & ulaşım":"Auto & transport","Eğitim":"Education","Banka & ATM":"Banks & ATM","Güzellik & bakım":"Beauty","Gezi & eğlence":"Leisure","Kamu & ibadet":"Public & worship"};
+let en=false, kat="", n=12;
+const TR={};document.querySelectorAll('[data-t]').forEach(e=>TR[e.dataset.t]=e.textContent);
+const KA=k=>en?KEN[k]||k:k;
+const norm=s=>s.toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c]));
+V.k.forEach(k=>k.s=norm([k.a,k.t,k.r||'',k.i,V.kat[k.c]].join(' ')));
+const say=(f)=>V.k.filter(f).length;
+const map=window.L?L.map('harita').setView([36.6,34.1],8):null;
+let grup=null,isaret=[];
+if(map){L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);grup=L.layerGroup().addTo(map)}
+const F=V.foto;
+const kunye=f=>f?`<a class="kunye" href="${esc(f.page)}" target="_blank" rel="noopener">${esc(f.who)} · ${esc(f.lic)}</a>`:'';
+const bg=f=>f?`style="background-image:url('${f.u.replace(/'/g,'%27')}')"`:'';
+const HERO=[["hero1","Kızkalesi, Erdemli"],["hero2","Aydıncık"],["hero3","Anamur kıyısı"],["hero4","Mersin, gece"]];
+let h=0;
+function slayt(){
+ $('.slayt').innerHTML=HERO.map(([k])=>`<div ${bg(F[k])}></div>`).join('');
+ const goster=()=>{const[k,ad]=HERO[h];document.querySelectorAll('.slayt div').forEach((d,i)=>d.classList.toggle('gor',i===h));$('#yerad').textContent=ad;$('#yerk').textContent='Fotoğraf: '+F[k].who+' · '+F[k].lic;$('#yerk').href=F[k].page};
+ goster();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{h=(h+1)%HERO.length;goster()},5000)
+}
+const SIRA=["Anamur","Bozyazı","Aydıncık","Gülnar","Silifke","Mut","Erdemli","Mezitli","Yenişehir","Toroslar","Akdeniz","Çamlıyayla","Tarsus"];
+function rota(){$('#rota').innerHTML=SIRA.map(a=>`<div class="durak n" data-i="${a}" role="button" tabindex="0" ${bg(F[a])}>${F[a]?`<small>${esc(F[a].who)} · ${esc(F[a].lic)}</small>`:''}<span><strong>${a}</strong><i>${say(k=>k.i===a).toLocaleString('tr')} ${en?'listings':'kayıt'}</i></span></div>`).join('')}
+function tat(){$('#tatl').innerHTML=[["tantuni","Tantuni",'Sacda pişen, lavaşa sarılan','Seared on a griddle, wrapped in lavash'],["cezerye","Cezerye",'Havuçtan yapılan Mersin tatlısı','A Mersin sweet made from carrot'],["muz","Anamur muzu",'Küçük, kokulu yerli muz','Small, fragrant local bananas'],["narenciye","Narenciye",'Bahçeden limon ve portakal','Lemons and oranges from the groves']].map(([k,a,t,e])=>`<figure ${bg(F[k])}>${kunye(F[k])}<figcaption>${a}<small>${en?e:t}</small></figcaption></figure>`).join('')}
+function doldur(){
+ rota();tat();
+ const i=$('#ilce').value;
+ $('#ilce').innerHTML=`<option value="">${en?'All districts':'Bütün ilçeler'}</option>`+V.ilce.map(x=>`<option>${x}</option>`).join('');$('#ilce').value=i;
+ $('#kat').innerHTML=`<option value="">${en?'All categories':'Bütün kategoriler'}</option>`+V.kat.map(x=>`<option value="${x}">${KA(x)}</option>`).join('');$('#kat').value=kat;
+ $('#cipler').innerHTML=[""].concat(V.kat).map(x=>`<button data-k="${x}" class="${x===kat?'sec':''}">${x?KA(x):(en?'All':'Tümü')} · ${say(k=>!x||V.kat[k.c]===x).toLocaleString('tr')}</button>`).join('');
+ const s=[[V.k.length,en?'listings':'kayıt'],[V.ilce.length,en?'districts':'ilçe'],[V.kat.length,en?'categories':'kategori'],[say(k=>k.p),en?'with phone':'telefonlu kayıt']];
+ $('#sayilar').innerHTML=s.map(([a,b])=>`<div><b>${a.toLocaleString('tr')}</b>${b}</div>`).join('');
+ $('#gezl').innerHTML=V.gez.map(g=>`<article><div class="foto" ${bg(g.f)}>${kunye(g.f)}</div><div class="y"><small>${g.i}</small><h3>${g.a}</h3><p>${en?g.en:g.m}</p></div></article>`).join('');
+ $('#etk').innerHTML=V.etk.map(e=>`<div class="kart"><small>${e.i}</small><h3>${e.a}</h3><p>${en?e.en:e.m}</p></div>`).join('');
+ $('#onm').innerHTML=V.onm.map(o=>`<div class="kart"><b>${o.n.toLocaleString('tr')}</b><h3>${en?o.en:o.a}</h3><div class="bag"><button data-o="${o.q}" data-k="${o.k}">${en?'Show':'Listele'}</button></div></div>`).join('');
+}
+function ciz(){
+ const q=norm($('#q').value.trim()),i=$('#ilce').value;
+ const r=V.k.filter(k=>(!i||k.i===i)&&(!kat||V.kat[k.c]===kat)&&(!q||q.split(/\s+/).every(w=>k.s.includes(w))));
+ $('#sonuc').textContent=r.length.toLocaleString('tr')+(en?' results':' sonuç')+(i?' · '+i:'');
+ const g=r.slice(0,n);
+ $('#liste').innerHTML=g.map((k,x)=>`<div class="kart"><small>${esc(KA(V.kat[k.c]))} · ${esc(k.i)}</small><h3>${esc(k.a)}</h3><p>${esc([k.t,k.r,k.h].filter(Boolean).join(' · '))}</p><div class="bag">${k.p?`<a href="tel:${esc(k.p.replace(/[^\d+]/g,''))}">${esc(k.p)}</a>`:''}${k.w?`<a href="${esc(k.w)}" target="_blank" rel="noopener nofollow">${en?'Website':'Web sitesi'}</a>`:''}<button data-x="${x}">${en?'Show on map':'Haritada göster'}</button></div></div>`).join('')+(r.length>n?`<button class="daha">${en?'Show more':'Daha fazla göster'}</button>`:'')+(r.length?'':`<div class="kart">${en?'No results. Try another word or district.':'Sonuç yok. Başka bir kelime ya da ilçe deneyin.'}</div>`);
+ if(map){grup.clearLayers();isaret=g.map(k=>L.circleMarker([k.y,k.x],{radius:7,color:'#e8720c',fillColor:'#e8720c',fillOpacity:.85}).bindPopup(`<b>${esc(k.a)}</b><br>${esc(k.t)}`).addTo(grup));if(g.length)map.fitBounds(g.map(k=>[k.y,k.x]),{maxZoom:15,padding:[30,30],animate:false})}
+ document.querySelectorAll('.durak').forEach(e=>e.classList.toggle('sec',e.dataset.i===i));
+}
+const git=()=>$('#rehber').scrollIntoView({behavior:'smooth'});
+document.addEventListener('click',e=>{const t=e.target.closest('button,.n');if(!t)return;
+ if(t.id==='dil'){en=!en;t.textContent=en?'TR':'EN';document.documentElement.lang=en?'en':'tr';document.querySelectorAll('[data-t]').forEach(x=>x.textContent=en?EN[x.dataset.t]:TR[x.dataset.t]);$('#q').placeholder=en?'Business name or what you need':'İşletme adı ya da ne arıyorsunuz?';doldur();ciz()}
+ else if(t.id==='git'){n=12;ciz();git()}
+ else if(t.classList.contains('n')){$('#ilce').value=$('#ilce').value===t.dataset.i?'':t.dataset.i;n=12;ciz();git()}
+ else if(t.dataset.o!==undefined){kat=t.dataset.k;$('#q').value=t.dataset.o;$('#kat').value=kat;n=12;doldur();ciz();git()}
+ else if(t.dataset.k!==undefined){kat=t.dataset.k;n=12;doldur();ciz()}
+ else if(t.classList.contains('daha')){n+=12;ciz()}
+ else if(t.dataset.x!==undefined&&map){const m=isaret[+t.dataset.x];map.setView(m.getLatLng(),17);m.openPopup();$('#harita').scrollIntoView({behavior:'smooth',block:'nearest'})}
+});
+$('#q').addEventListener('input',()=>{n=12;ciz()});
+$('#ilce').addEventListener('change',()=>{n=12;ciz()});
+$('#kat').addEventListener('change',e=>{kat=e.target.value;n=12;doldur();ciz()});
+slayt();doldur();ciz();
+</script>
+</body>
+</html>
